@@ -1,0 +1,21 @@
+# Raw and derived data: never committed (licence and size)
+data/
+*.duckdb
+*.duckdb.wal
+*.parquet
+
+# Environments and caches
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+node_modules/
+.next/
+
+# Local, secret and temporary files
+.env
+.env.*
+logs/
+*.tmp
+.pbi/
