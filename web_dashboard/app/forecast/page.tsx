@@ -45,7 +45,7 @@ export default function Forecast() {
               </div>
               <Panel title={`${METRICS[metric].label}: ${current}`} note="Solid line: recorded. Points with bars: forecast and its 80% range from past errors.">
                 <Chart height={340} label="Recorded values and forecasts" option={{
-                  grid: { left: 8, right: 24, top: 36, bottom: 8, containLabel: true },
+                  grid: { left: 8, right: 32, top: 64, bottom: 8, containLabel: true },
                   legend: { top: 0, left: 0 },
                   tooltip: { trigger: "axis", valueFormatter: (v) => (v == null || Array.isArray(v) ? "–" : num(v as number)) },
                   xAxis: { type: "category", data: months.map(monthName), ...AXIS },

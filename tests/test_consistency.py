@@ -58,7 +58,7 @@ def test_yield_recomputes_from_fact_tables(db):
     keys = ["area_key", "home_type", "bedrooms", "band"]
     s = sales.groupby(keys).price_aed.agg(["median", "size"])
     r = rents.groupby(keys).annual_aed.agg(["median", "size"])
-    both = s.join(r, how="inner", lsuffix="_s", rsuffix="_r")
+    both = s.join(r, how="inner", suffixes=("_s", "_r"))
     both = both[(both.size_s >= 30) & (both.size_r >= 30)]
     both["weighted"] = 100 * both.median_r / both.median_s * both.size_s
     totals = both.groupby(["area_key", "home_type"])[["weighted", "size_s"]].sum()

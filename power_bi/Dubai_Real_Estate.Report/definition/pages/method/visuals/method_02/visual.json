@@ -1,0 +1,92 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "method_02",
+  "position": {
+    "x": 650,
+    "y": 80,
+    "z": 200,
+    "width": 610,
+    "height": 630,
+    "tabOrder": 200
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Rules",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#0F2436"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Gross yield = median annual rent / median ready-home price, matched segments, 30 records of each. Not net of costs.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#0F2436"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Score = 30% price growth, 25% yield, 20% rent growth, 15% activity, 10% stability. Weights are assumptions.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#0F2436"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Limits",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#0F2436"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Villa sizes changed basis in 2026. Rent records have no contract ID and are dated by lease start. Floor, view and condition are unknown.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#0F2436"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Power BI measures have not yet been reconciled with SQL until the refresh check in power_bi/README.md is done.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#0F2436"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -8,11 +8,11 @@ Median area yield is 6.90% for apartments (n=41 areas) and 5.02% for villas (n=1
 
 ## Off-plan versus ready apartments (same area and bedrooms)
 
-Across 115 matched segments the median off-plan price per sq ft is 38.4% above ready (95% CI 29.0% to 45.5%). Wilcoxon p = 1.3e-20.
+Across 115 matched segments the median off-plan price per sq ft is 38.4% above ready (95% CI 29.4% to 45.5%). Wilcoxon p = 1.3e-20.
 
 ## Association: median_psf and gross_yield_pct (apartment areas)
 
-Spearman rho = -0.73 (95% CI -0.88 to -0.47, p = 5.7e-08, n = 41). Association only, not cause.
+Spearman rho = -0.73 (95% CI -0.88 to -0.50, p = 5.7e-08, n = 41). Association only, not cause.
 
 ## Association: rent_growth_pct and price_growth_pct (apartment areas)
 
@@ -20,11 +20,11 @@ Spearman rho = -0.06 (95% CI -0.30 to 0.20, p = 0.69, n = 52). Association only,
 
 ## Association: sales and median_psf (apartment areas)
 
-Spearman rho = 0.05 (95% CI -0.22 to 0.30, p = 0.7, n = 65). Association only, not cause.
+Spearman rho = 0.05 (95% CI -0.24 to 0.31, p = 0.7, n = 65). Association only, not cause.
 
 ## Association: volatility_pct and price_growth_pct (apartment areas)
 
-Spearman rho = -0.16 (95% CI -0.45 to 0.17, p = 0.29, n = 47). Association only, not cause.
+Spearman rho = -0.16 (95% CI -0.46 to 0.17, p = 0.29, n = 47). Association only, not cause.
 
 ## Regression on apartment sale price (last 12 months)
 

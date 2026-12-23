@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "forecast_02",
+  "position": {
+    "x": 640,
+    "y": 70,
+    "z": 200,
+    "width": 610,
+    "height": 64,
+    "tabOrder": 200
+  },
+  "visual": {
+    "visualType": "slicer",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "forecast_line"
+                    }
+                  },
+                  "Property": "series"
+                }
+              },
+              "queryRef": "forecast_line.series",
+              "nativeQueryRef": "series"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Series'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

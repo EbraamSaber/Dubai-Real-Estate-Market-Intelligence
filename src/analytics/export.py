@@ -43,7 +43,7 @@ def web(con) -> None:
     one = lambda sql: con.execute(sql).fetchall()[0]
     as_of = one("SELECT as_of_month, min_sample FROM config")
     write("meta", {
-        "asOf": as_of[0].strftime("%Y-%m"), "minSample": as_of[1], "retrieved": "2026-12-24",
+        "asOf": as_of[0].strftime("%Y-%m"), "minSample": as_of[1], "retrieved": sorted((ROOT / "data" / "raw" / "sales_hf").glob("*/*.parquet"))[-1].parent.name,
         "sales": one("SELECT count(*) FROM fact_sale")[0], "rents": one("SELECT count(*) FROM fact_rent")[0],
         "salesTo": str(one("SELECT max(sale_date) FROM fact_sale")[0]),
         "areas": one("SELECT count(*) FROM dim_area")[0],

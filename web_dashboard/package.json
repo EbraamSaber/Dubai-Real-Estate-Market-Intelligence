@@ -8,7 +8,8 @@
     "prebuild": "node copy-map-worker.mjs",
     "build": "next build",
     "serve": "node serve.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "postbuild": "node fix-export.mjs"
   },
   "dependencies": {
     "echarts": "6.1.0",

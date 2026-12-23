@@ -22,6 +22,7 @@ STEPS = [
     "src/geospatial/boundaries.py",
     "src/validation/quality.py",
     "src/analytics/export.py",
+    "src/validation/model_report.py",
 ]
 
 

@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "forecast_05",
+  "position": {
+    "x": 970,
+    "y": 450,
+    "z": 500,
+    "width": 290,
+    "height": 260,
+    "tabOrder": 500
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "How to read this",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#0F2436"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "A forecast is published only if it beat a 'no change' guess on two separate past periods and typically missed by 10% or less.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#0F2436"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Most series failed. With many tests, some passes may be luck. Forecasts are not guarantees.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#0F2436"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

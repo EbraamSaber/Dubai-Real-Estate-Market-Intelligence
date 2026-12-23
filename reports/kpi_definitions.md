@@ -9,13 +9,15 @@ One definition set for SQL, Python, Power BI and the web dashboard. All KPIs use
 | Median Sale Price | Median of price_aed | AED | Registration date | 30 |
 | Median Price per Sq Ft | Median of price_aed / size in sq ft | AED per sq ft | Registration date | 30 |
 | Median Annual Rent | Median of annual_aed, single-unit contracts | AED per year | Lease start | 30 |
-| Gross Rental Yield | Median annual rent / median sale price x 100, **within the same segment** | % | Same 12-month window | 30 sales and 30 rents |
+| Gross Rental Yield | Median annual rent / median **ready-home** sale price x 100, within the same segment | % | Same 12-month window | 30 sales and 30 rents |
 | YoY Price Growth | Median price per sq ft, period / same period a year earlier - 1 | % | Registration date | 30 in each |
 | YoY Rent Growth | Median annual rent, period / same period a year earlier - 1 | % | Lease start | 30 in each |
 | Off-plan Share | Off-plan sales / all qualifying sales | % | Registration date | 30 |
 | Market Activity | Qualifying sales in the last 12 months; also shown per month | sales | Registration date | none |
 
-**Segment:** area + home type + bedrooms + size band, over a stated window. If a segment is too small, roll up to area + home type + bedrooms and label the figure as broader.
+**Segment:** area + home type + bedrooms + size band (apartments only; villa size records are not comparable), over a stated window. Segments that are too small are left out. An area with no qualifying segment shows no yield.
+
+**Growth:** compared within bedrooms (and ready or off-plan for prices), weighted by current volume. Apartments use price per sq ft; villas use price.
 
 **Area-level yield:** weighted average of segment yields by sales count, so that a change in property mix does not distort it.
 

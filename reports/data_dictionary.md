@@ -1,6 +1,6 @@
-# Data Dictionary (draft)
+# Data Dictionary
 
-Drafted before full download, from file footers and two sample months. Meanings marked "to confirm" are inferred from names and values. It will be finalised in Phase 2.
+Checked against the full files on 24 December 2026. Meanings marked "to confirm" are still inferred from names and values, because the publishers do not define them. Missing values for residential homes are in [data_quality_report.md](data_quality_report.md).
 
 ## 1. Sales: dubairealestatedata (primary)
 
@@ -53,15 +53,24 @@ There is no contract identifier and no registration date.
 
 Fields: day, type (S sale, M mortgage, G gift), project, project_number, building, area, community, rooms, subtype, ptype, usage, offplan, sqft, amount_aed, aed_sqft, parking, metro. Only type S is compared with the primary sales source.
 
-## 4. Proposed residential rules (version 0)
+## 4. Residential rules (version 1)
 
-To be tested against every period of the full data.
+As implemented in `sql/cleaning.sql`.
 
 | Data | Include | Exclude or quarantine |
 |---|---|---|
-| Sales | usage Residential **and** (subtype Flat, Stacked Townhouses or Villa, **or** type Villa) | Land, other buildings, offices, shops, hotel units, usage Commercial or Other, blank or unclear type |
+| Sales | usage Residential, type not Land, **and** (Unit: Flat or Stacked Townhouses; Villa; or Building: Villa) | Land, other buildings, offices, shops, hotel units, usage Commercial or Other, blank or unclear type |
 | Rents | usage Residential **and** type Flat, Studio or Villa **and** units = 1 | Complex Villas, Penthouse, Arabian House, Villa addendum (quarantine until verified); labour camps, staff housing and all non-residential types; multi-unit contracts |
 
-Home type in analysis: Flat and Studio are **Apartment**; Villa is **Villa** (may include unlabelled townhouses); Stacked Townhouses are **Townhouse**.
+Home type in analysis: Flat and Studio are **Apartment**; Villa and Stacked Townhouses are **Villa** (may include townhouses, per approved decision P2).
+
+## 5. Analytical tables
+
+| Table | Grain | Main fields |
+|---|---|---|
+| fact_sale | one sale | month, area_key, home_type, bedrooms (0-5, 5 = 5 or more), sqft, price_aed, price_psf, band, reg_type, price_ok, psf_ok |
+| fact_rent | one contract | month, area_key, home_type, bedrooms, sqft, annual_aed, renewal, band, rent_ok |
+| dim_area | one DLD area | area_key, area_name, community, community_share, label |
+| area_kpi | area and home type | 12-month counts, medians, yield, growth, volatility |
 
 The sales and rent sources use different size units. Sales are converted to square feet.

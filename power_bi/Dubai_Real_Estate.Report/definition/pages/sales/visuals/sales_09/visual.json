@@ -1,0 +1,102 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "sales_09",
+  "position": {
+    "x": 790,
+    "y": 410,
+    "z": 900,
+    "width": 470,
+    "height": 300,
+    "tabOrder": 900
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_area"
+                    }
+                  },
+                  "Property": "area"
+                }
+              },
+              "queryRef": "dim_area.area",
+              "nativeQueryRef": "area"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_sale"
+                    }
+                  },
+                  "Property": "Sales (12M)"
+                }
+              },
+              "queryRef": "fact_sale.Sales (12M)",
+              "nativeQueryRef": "Sales (12M)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_sale"
+                    }
+                  },
+                  "Property": "Median Price Change YoY"
+                }
+              },
+              "queryRef": "fact_sale.Median Price Change YoY",
+              "nativeQueryRef": "Median Price Change YoY"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_sale"
+                    }
+                  },
+                  "Property": "Off-plan Share (12M)"
+                }
+              },
+              "queryRef": "fact_sale.Off-plan Share (12M)",
+              "nativeQueryRef": "Off-plan Share (12M)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Activity and price change'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

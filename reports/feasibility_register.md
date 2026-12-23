@@ -1,26 +1,26 @@
 # Feasibility Register
 
-As of 23 December 2026, based on file footers and two sample months. Every "Supported" is provisional until the full data is profiled.
+Updated 24 December 2026 after profiling the full data.
 
 | Feature | Class | Reason |
 |---|---|---|
-| Sales volume, value, median price | Supported | Record-level sales, two sources agree closely in samples |
-| Price per sq ft | Partial | Villa area definition (plot or built-up) unconfirmed |
-| Apartment versus villa | Supported | Both identifiable; villa group may include townhouses |
-| Townhouse analysis | Not feasible as a full segment | Only stacked townhouses are labelled, very few rows |
+| Sales volume, value, median price | Supported | 1,122,208 residential sales since 2004 |
+| Price per sq ft, apartments | Supported | Size basis stable |
+| Price per sq ft, villas | Partial | Size basis changed in 2026; not compared over time |
+| Apartment versus villa | Supported | Villa group may include townhouses |
+| Townhouse analysis | Not feasible | Only stacked townhouses are labelled |
 | Ready versus off-plan (sales) | Supported | Field present |
-| Bedroom segmentation | Partial | Missing on some sales records |
-| Median rent, rental trends | Partial | One accessible source, no contract ID, no registration date |
-| Gross rental yield | Partial | Depends on matching areas and segments across two publishers |
-| Price history and seasonality | Supported | Sales from 2004; usable start to be tested |
-| Rent history | Partial | Very few records in 2010 files; usable start to be tested |
-| Clustering | Supported | Enough areas expected; quality to be tested |
-| Sale-price forecast | Partial | Decided by backtest |
-| Rental forecast | Partial | Decided by history checks and backtest |
-| Opportunity Score | Partial | Only areas with all five parts |
-| Community maps | Partial | Open boundaries exist; name matching untested |
-| Projects and supply | Partial | Only third-party aggregated project list obtained |
-| Units and buildings enrichment | Not feasible now | No file obtained |
-| Official price index | Not feasible now | No downloadable file obtained |
-| Net yield | Not feasible | No cost data obtained |
+| Bedroom segmentation | Supported | Missing for under 0.1% of homes |
+| Median rent, rental trends | Partial | One publisher, no contract ID, lease start dates |
+| Gross rental yield | Partial | 57 area and home-type rows have a matched segment |
+| Price and rent history | Supported | Sales usable from 2009-2010; rents from about 2012 |
+| Clustering | Partial | Runs, but structure is weak (silhouette 0.23) |
+| Sale-price forecast | Partial | Market level failed; a few areas passed |
+| Rent forecast | Partial | Market 6-month and some areas passed |
+| Opportunity Score | Partial | 53 rows have all five parts; villa ranks unstable |
+| Community maps | Partial | 89 of 193 areas matched, 76% of sales |
+| Projects and supply | Not used | Only a third-party summary list obtained; not analysed |
+| Units and buildings enrichment | Not feasible | No file obtained |
+| Official price index | Not feasible | No file obtained |
+| Net yield | Not feasible | No cost data |
 | Property-level price prediction | Not feasible | Floor, view, condition and unit identity absent |

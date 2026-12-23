@@ -17,3 +17,17 @@
 | P2 | No separate townhouse comparison. State that villas may include townhouses |
 | P3 | Property-level price prediction is not feasible |
 | P4 | Full download of the sources in the acquisition plan |
+
+## Method decisions made during implementation (2026-12-24)
+
+Routine choices, listed so the owner can challenge them.
+
+| Decision | Reason |
+|---|---|
+| Yield uses ready sales only | Off-plan homes cannot be rented |
+| Price growth matches bedrooms and ready or off-plan status | New projects distorted area changes |
+| Villa growth uses price, not price per sq ft | Villa size basis changed |
+| Score and clusters are computed per area and home type; only apartments are clustered | Mixing types hides differences; villa sample too small |
+| Forecasts need a typical miss of 10% or less (added after first results, only removes forecasts) | Wide or biased models are not useful |
+| Seven notebooks instead of fourteen | One per question, no thin notebooks |
+| No FastAPI | The site reads precomputed files |

@@ -1,0 +1,114 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "investment_05",
+  "position": {
+    "x": 20,
+    "y": 450,
+    "z": 500,
+    "width": 800,
+    "height": 260,
+    "tabOrder": 500
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_area"
+                    }
+                  },
+                  "Property": "area"
+                }
+              },
+              "queryRef": "dim_area.area",
+              "nativeQueryRef": "area"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_home_type"
+                    }
+                  },
+                  "Property": "home_type"
+                }
+              },
+              "queryRef": "dim_home_type.home_type",
+              "nativeQueryRef": "home_type"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "area_score"
+                    }
+                  },
+                  "Property": "Area Price Growth %"
+                }
+              },
+              "queryRef": "area_score.Area Price Growth %",
+              "nativeQueryRef": "Area Price Growth %"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "area_score"
+                    }
+                  },
+                  "Property": "Area Gross Yield %"
+                }
+              },
+              "queryRef": "area_score.Area Gross Yield %",
+              "nativeQueryRef": "Area Gross Yield %"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Gross yield against price growth'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

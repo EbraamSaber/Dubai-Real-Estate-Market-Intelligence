@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "overview_09",
+  "position": {
+    "x": 844,
+    "y": 142,
+    "z": 900,
+    "width": 196,
+    "height": 92,
+    "tabOrder": 900
+  },
+  "visual": {
+    "visualType": "card",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_rent"
+                    }
+                  },
+                  "Property": "Median Annual Rent (12M)"
+                }
+              },
+              "queryRef": "fact_rent.Median Annual Rent (12M)",
+              "nativeQueryRef": "Median Annual Rent (12M)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

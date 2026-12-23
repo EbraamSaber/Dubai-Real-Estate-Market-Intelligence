@@ -1,0 +1,932 @@
+{
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-GB",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-GB",
+    "tables": [
+      {
+        "name": "fact_sale",
+        "columns": [
+          {
+            "name": "month",
+            "dataType": "dateTime",
+            "sourceColumn": "month",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "mmm yyyy"
+          },
+          {
+            "name": "area_key",
+            "dataType": "string",
+            "sourceColumn": "area_key",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "home_type",
+            "dataType": "string",
+            "sourceColumn": "home_type",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "bedrooms",
+            "dataType": "int64",
+            "sourceColumn": "bedrooms",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "band",
+            "dataType": "string",
+            "sourceColumn": "band",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "reg_type",
+            "dataType": "string",
+            "sourceColumn": "reg_type",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "price_aed",
+            "dataType": "int64",
+            "sourceColumn": "price_aed",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sqft",
+            "dataType": "double",
+            "sourceColumn": "sqft",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "price_psf",
+            "dataType": "double",
+            "sourceColumn": "price_psf",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "price_ok",
+            "dataType": "boolean",
+            "sourceColumn": "price_ok",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "psf_ok",
+            "dataType": "boolean",
+            "sourceColumn": "psf_ok",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_sale",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Parquet.Document(File.Contents(DataFolder & \"\\fact_sale.parquet\")),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"month\", type date}, {\"area_key\", type text}, {\"home_type\", type text}, {\"bedrooms\", Int64.Type}, {\"band\", type text}, {\"reg_type\", type text}, {\"price_aed\", Int64.Type}, {\"sqft\", type number}, {\"price_psf\", type number}, {\"price_ok\", type logical}, {\"psf_ok\", type logical}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Sales",
+            "expression": [
+              "COUNTROWS ( fact_sale )"
+            ],
+            "formatString": "#,0",
+            "description": "Qualifying residential sales."
+          },
+          {
+            "name": "Sales Value",
+            "expression": [
+              "CALCULATE ( SUM ( fact_sale[price_aed] ), fact_sale[price_ok] = TRUE () )"
+            ],
+            "formatString": "\"AED \"#,0,,,.0\"bn\"",
+            "description": "Sum of recorded values that pass price rules."
+          },
+          {
+            "name": "Median Sale Price",
+            "expression": [
+              "CALCULATE ( MEDIAN ( fact_sale[price_aed] ), fact_sale[price_ok] = TRUE () )"
+            ],
+            "formatString": "\"AED \"#,0",
+            "description": "Median recorded sale price."
+          },
+          {
+            "name": "Median Price per Sq Ft",
+            "expression": [
+              "CALCULATE ( MEDIAN ( fact_sale[price_psf] ), fact_sale[psf_ok] = TRUE () )"
+            ],
+            "formatString": "\"AED \"#,0",
+            "description": "Not comparable across years for villas."
+          },
+          {
+            "name": "Off-plan Share",
+            "expression": [
+              "DIVIDE ( CALCULATE ( COUNTROWS ( fact_sale ), fact_sale[reg_type] = \"Off-Plan\" ), COUNTROWS ( fact_sale ) )"
+            ],
+            "formatString": "0.0%",
+            "description": "Off-plan sales over all sales."
+          },
+          {
+            "name": "Median Price Change YoY",
+            "expression": [
+              "VAR Now = CALCULATE ( [Median Sale Price], dim_date[period] = \"Last 12 months\" )",
+              "VAR Before = CALCULATE ( [Median Sale Price], dim_date[period] = \"Previous 12 months\" )",
+              "RETURN DIVIDE ( Now - Before, Before )"
+            ],
+            "formatString": "+0.0%;-0.0%",
+            "description": "Headline median change. Not mix-adjusted; the score page holds the like-for-like figure."
+          },
+          {
+            "name": "Sales (12M)",
+            "expression": [
+              "CALCULATE ( [Sales], dim_date[period] = \"Last 12 months\" )"
+            ],
+            "formatString": "#,0",
+            "description": "Last 12 complete months."
+          },
+          {
+            "name": "Sales Value (12M)",
+            "expression": [
+              "CALCULATE ( [Sales Value], dim_date[period] = \"Last 12 months\" )"
+            ],
+            "formatString": "\"AED \"#,0,,,.0\"bn\"",
+            "description": "Last 12 complete months."
+          },
+          {
+            "name": "Median Sale Price (12M)",
+            "expression": [
+              "CALCULATE ( [Median Sale Price], dim_date[period] = \"Last 12 months\" )"
+            ],
+            "formatString": "\"AED \"#,0",
+            "description": "Last 12 complete months."
+          },
+          {
+            "name": "Median Price per Sq Ft (12M)",
+            "expression": [
+              "CALCULATE ( [Median Price per Sq Ft], dim_date[period] = \"Last 12 months\" )"
+            ],
+            "formatString": "\"AED \"#,0",
+            "description": "Last 12 complete months."
+          },
+          {
+            "name": "Off-plan Share (12M)",
+            "expression": [
+              "CALCULATE ( [Off-plan Share], dim_date[period] = \"Last 12 months\" )"
+            ],
+            "formatString": "0.0%",
+            "description": "Last 12 complete months."
+          }
+        ]
+      },
+      {
+        "name": "fact_rent",
+        "columns": [
+          {
+            "name": "month",
+            "dataType": "dateTime",
+            "sourceColumn": "month",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "mmm yyyy"
+          },
+          {
+            "name": "area_key",
+            "dataType": "string",
+            "sourceColumn": "area_key",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "home_type",
+            "dataType": "string",
+            "sourceColumn": "home_type",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "bedrooms",
+            "dataType": "int64",
+            "sourceColumn": "bedrooms",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "band",
+            "dataType": "string",
+            "sourceColumn": "band",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "annual_aed",
+            "dataType": "double",
+            "sourceColumn": "annual_aed",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "renewal",
+            "dataType": "int64",
+            "sourceColumn": "renewal",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rent_ok",
+            "dataType": "boolean",
+            "sourceColumn": "rent_ok",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_rent",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Parquet.Document(File.Contents(DataFolder & \"\\fact_rent.parquet\")),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"month\", type date}, {\"area_key\", type text}, {\"home_type\", type text}, {\"bedrooms\", Int64.Type}, {\"band\", type text}, {\"annual_aed\", type number}, {\"renewal\", Int64.Type}, {\"rent_ok\", type logical}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Rent Contracts",
+            "expression": [
+              "COUNTROWS ( fact_rent )"
+            ],
+            "formatString": "#,0",
+            "description": "Single-unit residential contracts."
+          },
+          {
+            "name": "Median Annual Rent",
+            "expression": [
+              "CALCULATE ( MEDIAN ( fact_rent[annual_aed] ), fact_rent[rent_ok] = TRUE () )"
+            ],
+            "formatString": "\"AED \"#,0",
+            "description": "Dated by lease start."
+          },
+          {
+            "name": "Gross Rental Yield",
+            "expression": [
+              "VAR Segments =",
+              "    FILTER (",
+              "        ADDCOLUMNS (",
+              "            SUMMARIZE ( fact_sale, dim_area[area_key], dim_home_type[home_type], dim_bedrooms[bedrooms], dim_band[band] ),",
+              "            \"@Sales\", CALCULATE ( COUNTROWS ( fact_sale ), fact_sale[price_ok] = TRUE (), fact_sale[reg_type] = \"Ready\" ),",
+              "            \"@Price\", CALCULATE ( MEDIAN ( fact_sale[price_aed] ), fact_sale[price_ok] = TRUE (), fact_sale[reg_type] = \"Ready\" ),",
+              "            \"@Contracts\", CALCULATE ( COUNTROWS ( fact_rent ), fact_rent[rent_ok] = TRUE () ),",
+              "            \"@Rent\", CALCULATE ( MEDIAN ( fact_rent[annual_aed] ), fact_rent[rent_ok] = TRUE () )",
+              "        ),",
+              "        [@Sales] >= 30 && [@Contracts] >= 30",
+              "            && NOT ISBLANK ( dim_bedrooms[bedrooms] ) && NOT ISBLANK ( dim_band[band] ) && dim_band[band] <> \"\"",
+              "    )",
+              "RETURN",
+              "    DIVIDE ( SUMX ( Segments, DIVIDE ( [@Rent], [@Price] ) * [@Sales] ), SUMX ( Segments, [@Sales] ) )"
+            ],
+            "formatString": "0.00%",
+            "description": "Ready homes, matched by area, type, bedrooms and size band; 30 of each. Before all costs. Use with the Last 12 months filter."
+          },
+          {
+            "name": "Rent Contracts (12M)",
+            "expression": [
+              "CALCULATE ( [Rent Contracts], dim_date[period] = \"Last 12 months\" )"
+            ],
+            "formatString": "#,0",
+            "description": "Last 12 complete months."
+          },
+          {
+            "name": "Median Annual Rent (12M)",
+            "expression": [
+              "CALCULATE ( [Median Annual Rent], dim_date[period] = \"Last 12 months\" )"
+            ],
+            "formatString": "\"AED \"#,0",
+            "description": "Last 12 complete months."
+          },
+          {
+            "name": "Gross Rental Yield (12M)",
+            "expression": [
+              "CALCULATE ( [Gross Rental Yield], dim_date[period] = \"Last 12 months\" )"
+            ],
+            "formatString": "0.00%",
+            "description": "Matches the SQL definition."
+          }
+        ]
+      },
+      {
+        "name": "dim_area",
+        "columns": [
+          {
+            "name": "area_key",
+            "dataType": "string",
+            "sourceColumn": "area_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "area",
+            "dataType": "string",
+            "sourceColumn": "area",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "area_name",
+            "dataType": "string",
+            "sourceColumn": "area_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "community",
+            "dataType": "string",
+            "sourceColumn": "community",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_area",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Parquet.Document(File.Contents(DataFolder & \"\\dim_area.parquet\")),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"area_key\", type text}, {\"area\", type text}, {\"area_name\", type text}, {\"community\", type text}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_date",
+        "columns": [
+          {
+            "name": "month",
+            "dataType": "dateTime",
+            "sourceColumn": "month",
+            "summarizeBy": "none",
+            "formatString": "mmm yyyy"
+          },
+          {
+            "name": "year",
+            "dataType": "int64",
+            "sourceColumn": "year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "quarter",
+            "dataType": "string",
+            "sourceColumn": "quarter",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "month_no",
+            "dataType": "int64",
+            "sourceColumn": "month_no",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "month_name",
+            "dataType": "string",
+            "sourceColumn": "month_name",
+            "summarizeBy": "none",
+            "sortByColumn": "month"
+          },
+          {
+            "name": "period",
+            "dataType": "string",
+            "sourceColumn": "period",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_date",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Parquet.Document(File.Contents(DataFolder & \"\\dim_date.parquet\")),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"month\", type date}, {\"year\", Int64.Type}, {\"quarter\", type text}, {\"month_no\", Int64.Type}, {\"month_name\", type text}, {\"period\", type text}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_home_type",
+        "columns": [
+          {
+            "name": "home_type",
+            "dataType": "string",
+            "sourceColumn": "home_type",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_home_type",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Parquet.Document(File.Contents(DataFolder & \"\\dim_home_type.parquet\")),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"home_type\", type text}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_bedrooms",
+        "columns": [
+          {
+            "name": "bedrooms",
+            "dataType": "int64",
+            "sourceColumn": "bedrooms",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "bedroom_label",
+            "dataType": "string",
+            "sourceColumn": "bedroom_label",
+            "summarizeBy": "none",
+            "sortByColumn": "bedrooms"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_bedrooms",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Parquet.Document(File.Contents(DataFolder & \"\\dim_bedrooms.parquet\")),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"bedrooms\", Int64.Type}, {\"bedroom_label\", type text}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_band",
+        "columns": [
+          {
+            "name": "band",
+            "dataType": "string",
+            "sourceColumn": "band",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_band",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Parquet.Document(File.Contents(DataFolder & \"\\dim_band.parquet\")),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"band\", type text}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "area_score",
+        "columns": [
+          {
+            "name": "area_key",
+            "dataType": "string",
+            "sourceColumn": "area_key",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "home_type",
+            "dataType": "string",
+            "sourceColumn": "home_type",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "score",
+            "dataType": "double",
+            "sourceColumn": "score",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rank",
+            "dataType": "double",
+            "sourceColumn": "rank",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rank_p05",
+            "dataType": "double",
+            "sourceColumn": "rank_p05",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rank_p95",
+            "dataType": "double",
+            "sourceColumn": "rank_p95",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "gross_yield_pct",
+            "dataType": "double",
+            "sourceColumn": "gross_yield_pct",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "price_growth_pct",
+            "dataType": "double",
+            "sourceColumn": "price_growth_pct",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rent_growth_pct",
+            "dataType": "double",
+            "sourceColumn": "rent_growth_pct",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sales",
+            "dataType": "int64",
+            "sourceColumn": "sales",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "volatility_pct",
+            "dataType": "double",
+            "sourceColumn": "volatility_pct",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "cluster_name",
+            "dataType": "string",
+            "sourceColumn": "cluster_name",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "area_score",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Parquet.Document(File.Contents(DataFolder & \"\\area_score.parquet\")),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"area_key\", type text}, {\"home_type\", type text}, {\"score\", type number}, {\"rank\", type number}, {\"rank_p05\", type number}, {\"rank_p95\", type number}, {\"gross_yield_pct\", type number}, {\"price_growth_pct\", type number}, {\"rent_growth_pct\", type number}, {\"sales\", Int64.Type}, {\"volatility_pct\", type number}, {\"cluster_name\", type text}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Opportunity Score",
+            "expression": [
+              "AVERAGE ( area_score[score] )"
+            ],
+            "formatString": "0.0",
+            "description": "Computed in Python; 30/25/20/15/10 weights."
+          },
+          {
+            "name": "Area Gross Yield %",
+            "expression": [
+              "AVERAGE ( area_score[gross_yield_pct] )"
+            ],
+            "formatString": "0.00",
+            "description": "Precomputed from SQL."
+          },
+          {
+            "name": "Area Price Growth %",
+            "expression": [
+              "AVERAGE ( area_score[price_growth_pct] )"
+            ],
+            "formatString": "0.0",
+            "description": "Like-for-like, from SQL."
+          },
+          {
+            "name": "Area Rent Growth %",
+            "expression": [
+              "AVERAGE ( area_score[rent_growth_pct] )"
+            ],
+            "formatString": "0.0",
+            "description": "Like-for-like, from SQL."
+          },
+          {
+            "name": "Area Volatility %",
+            "expression": [
+              "AVERAGE ( area_score[volatility_pct] )"
+            ],
+            "formatString": "0.0",
+            "description": "Monthly price volatility, 36 months."
+          }
+        ]
+      },
+      {
+        "name": "forecast_line",
+        "columns": [
+          {
+            "name": "metric",
+            "dataType": "string",
+            "sourceColumn": "metric",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "series",
+            "dataType": "string",
+            "sourceColumn": "series",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "month",
+            "dataType": "dateTime",
+            "sourceColumn": "month",
+            "summarizeBy": "none",
+            "formatString": "mmm yyyy"
+          },
+          {
+            "name": "actual",
+            "dataType": "double",
+            "sourceColumn": "actual",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "forecast",
+            "dataType": "double",
+            "sourceColumn": "forecast",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "low_80",
+            "dataType": "double",
+            "sourceColumn": "low_80",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "high_80",
+            "dataType": "double",
+            "sourceColumn": "high_80",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "forecast_line",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Parquet.Document(File.Contents(DataFolder & \"\\forecast_line.parquet\")),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"metric\", type text}, {\"series\", type text}, {\"month\", type date}, {\"actual\", type number}, {\"forecast\", type number}, {\"low_80\", type number}, {\"high_80\", type number}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Actual",
+            "expression": [
+              "AVERAGE ( forecast_line[actual] )"
+            ],
+            "formatString": "#,0",
+            "description": "Recorded monthly value."
+          },
+          {
+            "name": "Forecast",
+            "expression": [
+              "AVERAGE ( forecast_line[forecast] )"
+            ],
+            "formatString": "#,0",
+            "description": "Only series that passed backtests."
+          },
+          {
+            "name": "Forecast Low (80%)",
+            "expression": [
+              "AVERAGE ( forecast_line[low_80] )"
+            ],
+            "formatString": "#,0",
+            "description": "From past errors."
+          },
+          {
+            "name": "Forecast High (80%)",
+            "expression": [
+              "AVERAGE ( forecast_line[high_80] )"
+            ],
+            "formatString": "#,0",
+            "description": "From past errors."
+          }
+        ]
+      },
+      {
+        "name": "forecast_test",
+        "columns": [
+          {
+            "name": "metric",
+            "dataType": "string",
+            "sourceColumn": "metric",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "series",
+            "dataType": "string",
+            "sourceColumn": "series",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "horizon",
+            "dataType": "int64",
+            "sourceColumn": "horizon",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "model",
+            "dataType": "string",
+            "sourceColumn": "model",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "test_mae",
+            "dataType": "double",
+            "sourceColumn": "test_mae",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "naive_test_mae",
+            "dataType": "double",
+            "sourceColumn": "naive_test_mae",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "test_mape",
+            "dataType": "double",
+            "sourceColumn": "test_mape",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "verdict",
+            "dataType": "string",
+            "sourceColumn": "verdict",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "forecast_test",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Parquet.Document(File.Contents(DataFolder & \"\\forecast_test.parquet\")),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"metric\", type text}, {\"series\", type text}, {\"horizon\", Int64.Type}, {\"model\", type text}, {\"test_mae\", type number}, {\"naive_test_mae\", type number}, {\"test_mape\", type number}, {\"verdict\", type text}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "fact_sale_month_dim_date",
+        "fromTable": "fact_sale",
+        "fromColumn": "month",
+        "toTable": "dim_date",
+        "toColumn": "month"
+      },
+      {
+        "name": "fact_sale_area_key_dim_area",
+        "fromTable": "fact_sale",
+        "fromColumn": "area_key",
+        "toTable": "dim_area",
+        "toColumn": "area_key"
+      },
+      {
+        "name": "fact_sale_home_type_dim_home_type",
+        "fromTable": "fact_sale",
+        "fromColumn": "home_type",
+        "toTable": "dim_home_type",
+        "toColumn": "home_type"
+      },
+      {
+        "name": "fact_sale_bedrooms_dim_bedrooms",
+        "fromTable": "fact_sale",
+        "fromColumn": "bedrooms",
+        "toTable": "dim_bedrooms",
+        "toColumn": "bedrooms"
+      },
+      {
+        "name": "fact_sale_band_dim_band",
+        "fromTable": "fact_sale",
+        "fromColumn": "band",
+        "toTable": "dim_band",
+        "toColumn": "band"
+      },
+      {
+        "name": "fact_rent_month_dim_date",
+        "fromTable": "fact_rent",
+        "fromColumn": "month",
+        "toTable": "dim_date",
+        "toColumn": "month"
+      },
+      {
+        "name": "fact_rent_area_key_dim_area",
+        "fromTable": "fact_rent",
+        "fromColumn": "area_key",
+        "toTable": "dim_area",
+        "toColumn": "area_key"
+      },
+      {
+        "name": "fact_rent_home_type_dim_home_type",
+        "fromTable": "fact_rent",
+        "fromColumn": "home_type",
+        "toTable": "dim_home_type",
+        "toColumn": "home_type"
+      },
+      {
+        "name": "fact_rent_bedrooms_dim_bedrooms",
+        "fromTable": "fact_rent",
+        "fromColumn": "bedrooms",
+        "toTable": "dim_bedrooms",
+        "toColumn": "bedrooms"
+      },
+      {
+        "name": "fact_rent_band_dim_band",
+        "fromTable": "fact_rent",
+        "fromColumn": "band",
+        "toTable": "dim_band",
+        "toColumn": "band"
+      },
+      {
+        "name": "area_score_area_key_dim_area",
+        "fromTable": "area_score",
+        "fromColumn": "area_key",
+        "toTable": "dim_area",
+        "toColumn": "area_key"
+      },
+      {
+        "name": "area_score_home_type_dim_home_type",
+        "fromTable": "area_score",
+        "fromColumn": "home_type",
+        "toTable": "dim_home_type",
+        "toColumn": "home_type"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "DataFolder",
+        "kind": "m",
+        "expression": "\"E:\\Dubai Real Estate Market Intelligence\\data\\processed\\powerbi\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"DataFolder\", \"fact_sale\", \"fact_rent\", \"dim_area\", \"dim_date\", \"dim_home_type\", \"dim_bedrooms\", \"dim_band\", \"area_score\", \"forecast_line\", \"forecast_test\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}

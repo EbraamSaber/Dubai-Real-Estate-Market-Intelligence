@@ -52,6 +52,14 @@ export default function AreaMap({ shapes, values, title, digits = 0 }: {
         popup.setLngLat(e.lngLat).setDOMContent(text).addTo(instance);
       });
       instance.on("mouseleave", "fill", () => popup.remove());
+      const bounds = new maplibregl.LngLatBounds();
+      const extend = (c: unknown): void => {
+        if (!Array.isArray(c)) return;
+        if (typeof c[0] === "number") bounds.extend(c as [number, number]);
+        else c.forEach(extend);
+      };
+      shapes.features.forEach((f) => extend((f.geometry as { coordinates?: unknown }).coordinates));
+      if (!bounds.isEmpty()) instance.fitBounds(bounds, { padding: 16, animate: false });
       setReady(true);
     });
     return () => { instance.remove(); setReady(false); };

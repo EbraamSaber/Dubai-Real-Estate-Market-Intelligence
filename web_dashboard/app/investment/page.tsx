@@ -65,8 +65,8 @@ export default function Investment() {
                 note={home === "Apartment" ? `Colours are cluster profiles. Grouping is weak (silhouette ${num(insights.data!.clusterSilhouette, 2)}), so treat it as a rough guide.` : "Villa areas are too few to cluster."}>
                 {scored.length ? (
                   <Chart height={380} label="Scatter of gross yield against price growth" option={{
-                    grid: { left: 8, right: 24, top: 48, bottom: 36, containLabel: true },
-                    legend: home === "Apartment" ? { top: 0, left: 0 } : undefined,
+                    grid: { left: 8, right: 24, top: 72, bottom: 36, containLabel: true },
+                    legend: home === "Apartment" ? { type: "scroll", top: 0, left: 0, right: 0 } : undefined,
                     tooltip: { formatter: (p: unknown) => { const d = (p as { data: [number, number, string] }).data; return `${d[2].replace(/</g, "&lt;")}<br/>Price change ${pct(d[0], 1, true)} · Yield ${pct(d[1], 2)}`; } },
                     xAxis: { type: "value", name: "Price change, year on year (%)", nameLocation: "middle", nameGap: 28, scale: true, ...AXIS },
                     yAxis: { type: "value", name: "Gross yield (%)", scale: true, ...AXIS },

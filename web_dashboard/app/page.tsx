@@ -37,6 +37,7 @@ export default function Overview() {
       <Ready loads={[meta, headline, market, areas]}>
         {() => {
           const { now, before } = headline.data!.All;
+          const flat = headline.data!.Apartment;
           const note = (a: number, b: number) => `${pct(change(a, b), 1, true)} against the previous 12 months`;
           const top = [...areas.data!].sort((a, b) => b.sales - a.sales).slice(0, 10);
           return (
@@ -48,7 +49,7 @@ export default function Overview() {
                 <Kpi label="Home sales" value={num(now.sales)} note={note(now.sales, before.sales)} />
                 <Kpi label="Sales value" value={aed(now.value)} note={note(now.value, before.value)} />
                 <Kpi label="Median sale price" value={aed(now.medianPrice)} note={note(now.medianPrice, before.medianPrice)} />
-                <Kpi label="Median price per sq ft" value={`AED ${num(now.medianPsf)}`} note={note(now.medianPsf, before.medianPsf)} />
+                <Kpi label="Apartment price per sq ft" value={`AED ${num(flat.now.medianPsf)}`} note={`${note(flat.now.medianPsf, flat.before.medianPsf)}. Villas omitted: size basis changed.`} />
                 <Kpi label="Median annual rent" value={aed(now.medianRent)} note={note(now.medianRent, before.medianRent)} />
                 <Kpi label="Gross rental yield" value={pct(headline.data!.All.yield, 2)} note="Matched segments, ready homes. Before all costs." />
                 <Kpi label="Off-plan share of sales" value={pct(now.offplan * 100)} note={`${pct(before.offplan * 100)} a year earlier`} />

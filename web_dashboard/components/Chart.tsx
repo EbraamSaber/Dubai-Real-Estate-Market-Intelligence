@@ -33,7 +33,7 @@ export interface Line { name: string; color: string; data: (number | null)[]; da
 
 export function lineOption(months: string[], lines: Line[], unit: string): echarts.EChartsOption {
   return {
-    grid: { left: 8, right: 16, top: lines.length > 1 ? 40 : 24, bottom: 8, containLabel: true },
+    grid: { left: 8, right: 32, top: lines.length > 1 ? 64 : 32, bottom: 8, containLabel: true },
     legend: lines.length > 1 ? { top: 0, left: 0, textStyle: { color: "#666666" } } : undefined,
     tooltip: { trigger: "axis", valueFormatter: (v) => (v == null ? "too few records" : num(v as number)) },
     xAxis: { type: "category", data: months, boundaryGap: false, ...AXIS },
@@ -51,7 +51,7 @@ export function barOption(names: string[], values: number[], unit: string, color
     tooltip: { trigger: "item", valueFormatter: (v) => `${num(v as number, 1)} ${unit}` },
     xAxis: { type: "value", name: unit, nameLocation: "middle", nameGap: 28, ...AXIS },
     yAxis: { type: "category", data: names, inverse: true, ...AXIS,
-             axisLabel: { color: "#666666", width: 210, overflow: "truncate" } },
+             axisLabel: { color: "#666666", width: 210, overflow: "break", lineHeight: 13 } },
     series: [{ type: "bar", data: values, barMaxWidth: 16, itemStyle: { color, borderRadius: [0, 4, 4, 0] } }],
   };
 }

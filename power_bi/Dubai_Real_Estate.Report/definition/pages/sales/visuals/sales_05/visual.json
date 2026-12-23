@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "sales_05",
+  "position": {
+    "x": 1012,
+    "y": 70,
+    "z": 500,
+    "width": 238,
+    "height": 64,
+    "tabOrder": 500
+  },
+  "visual": {
+    "visualType": "slicer",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_sale"
+                    }
+                  },
+                  "Property": "reg_type"
+                }
+              },
+              "queryRef": "fact_sale.reg_type",
+              "nativeQueryRef": "reg_type"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Ready / off-plan (sales)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

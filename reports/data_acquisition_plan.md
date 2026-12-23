@@ -3,7 +3,7 @@
 **Project:** Dubai Real Estate Market Intelligence (residential only)
 **Owner:** Ebraam Saber
 **Research date:** 23 December 2026
-**Status:** Awaiting approval. No full dataset has been downloaded into the project.
+**Status:** Approved and carried out on 24 December 2026: 428 files, no failures. Sections 3 to 5 record what was known at planning time; measured results are in [data_quality_report.md](data_quality_report.md).
 
 ## 1. Summary
 

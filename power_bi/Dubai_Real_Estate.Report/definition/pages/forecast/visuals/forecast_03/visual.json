@@ -1,0 +1,120 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "forecast_03",
+  "position": {
+    "x": 20,
+    "y": 142,
+    "z": 300,
+    "width": 1240,
+    "height": 300,
+    "tabOrder": 300
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "forecast_line"
+                    }
+                  },
+                  "Property": "month"
+                }
+              },
+              "queryRef": "forecast_line.month",
+              "nativeQueryRef": "month"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "forecast_line"
+                    }
+                  },
+                  "Property": "Actual"
+                }
+              },
+              "queryRef": "forecast_line.Actual",
+              "nativeQueryRef": "Actual"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "forecast_line"
+                    }
+                  },
+                  "Property": "Forecast"
+                }
+              },
+              "queryRef": "forecast_line.Forecast",
+              "nativeQueryRef": "Forecast"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "forecast_line"
+                    }
+                  },
+                  "Property": "Forecast Low (80%)"
+                }
+              },
+              "queryRef": "forecast_line.Forecast Low (80%)",
+              "nativeQueryRef": "Forecast Low (80%)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "forecast_line"
+                    }
+                  },
+                  "Property": "Forecast High (80%)"
+                }
+              },
+              "queryRef": "forecast_line.Forecast High (80%)",
+              "nativeQueryRef": "Forecast High (80%)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Recorded, forecast and 80% range'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
