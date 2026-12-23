@@ -32,7 +32,7 @@ export const screen = (name: string) => find(screens, name) ?? "";
 /** Pull a quoted figure out of the generated statistical findings; fail loudly if the wording changes. */
 export function finding(pattern: RegExp): string {
   for (const f of insights.findings) {
-    const match = f.finding.match(pattern);
+    const match = `${f.topic} ${f.finding}`.match(pattern);
     if (match) return match[1];
   }
   throw new Error(`finding not found: ${pattern}`);
