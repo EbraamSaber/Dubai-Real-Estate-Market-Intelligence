@@ -1,0 +1,13 @@
+{
+  "name": "dubai-market-intelligence-workspace",
+  "private": true,
+  "workspaces": ["web_dashboard", "presentation"],
+  "scripts": {
+    "web:dev": "npm run dev -w web_dashboard",
+    "web:build": "npm run build -w web_dashboard",
+    "web:serve": "npm run serve -w web_dashboard",
+    "deck:dev": "npm run dev -w presentation",
+    "deck:build": "npm run build -w presentation",
+    "typecheck": "npm run typecheck --workspaces"
+  }
+}

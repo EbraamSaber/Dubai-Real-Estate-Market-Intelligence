@@ -1,0 +1,13 @@
+[
+  {"key": "sales", "label": "Home sales", "unit": "sales", "definition": "Count of registered residential sales."},
+  {"key": "value_aed", "label": "Sales value", "unit": "AED", "definition": "Sum of sale prices that pass the price rules."},
+  {"key": "median_price", "label": "Median sale price", "unit": "AED", "definition": "Median registered sale price; at least 30 records."},
+  {"key": "median_psf", "label": "Median price per sq ft", "unit": "AED per sq ft", "definition": "Median of price divided by size. Villa size records changed basis in 2026, so villa values are not compared over time."},
+  {"key": "median_rent", "label": "Median annual rent", "unit": "AED per year", "definition": "Median annual rent of single-unit residential contracts, dated by lease start."},
+  {"key": "contracts", "label": "Rent contracts", "unit": "contracts", "definition": "Count of single-unit residential rent contracts."},
+  {"key": "gross_yield_pct", "label": "Gross rental yield", "unit": "%", "definition": "Median annual rent divided by median ready-home sale price, matched by area, home type, bedrooms and (apartments) size band, 30 of each. Before service charges, vacancy, financing and fees."},
+  {"key": "price_growth_pct", "label": "Price change, year on year", "unit": "%", "definition": "Last 12 months against the 12 before, compared like for like by bedrooms and ready or off-plan status. Apartments use price per sq ft, villas use price."},
+  {"key": "rent_growth_pct", "label": "Rent change, year on year", "unit": "%", "definition": "Median annual rent, last 12 months against the 12 before, compared within bedrooms."},
+  {"key": "offplan_share", "label": "Off-plan share", "unit": "%", "definition": "Off-plan sales divided by all sales."},
+  {"key": "score", "label": "Opportunity Score", "unit": "0 to 100", "definition": "30% price growth, 25% yield, 20% rent growth, 15% activity, 10% stability, each a percentile within the home type. Weights are assumptions. Missing parts mean no score."}
+]

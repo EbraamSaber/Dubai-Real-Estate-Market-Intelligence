@@ -1,0 +1,24 @@
+/* Design tokens shared by the presentation and the web dashboard.
+   Colours are taken from the presentation's Market Performance slide and deck stylesheet.
+   The Power BI theme (power_bi/theme) uses the same values. */
+:root {
+  --navy: #0f2438;
+  --navy-deep: #0b1622;
+  --navy-soft: #1d3147;
+  --cream: #f8f7f3;
+  --card: #ffffff;
+  --line: #e3e0d8;
+  --line-soft: #efece4;
+  --gold: #c9a45c;          /* accents and text on navy */
+  --gold-ink: #8a6a2b;      /* gold text on light backgrounds (contrast) */
+  --muted: #5d6670;
+  --mist: #c8d1db;          /* secondary text on navy */
+  --blue: #257de0;          /* apartments, first series */
+  --orange: #f47230;        /* villas, second series */
+  --aqua: #00b894;          /* third series */
+  --grid: #e4e4e4;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(15, 36, 56, .06), 0 10px 28px rgba(15, 36, 56, .07);
+}
