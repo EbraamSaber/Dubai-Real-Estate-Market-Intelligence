@@ -1,6 +1,7 @@
-"""Export aggregated results for the web dashboard (JSON) and model tables for Power BI (Parquet).
+"""Export the one set of results used by every product.
 
-The web files hold statistics only, never individual records.
+shared/data and shared/geography feed the web dashboard and the presentation (statistics only,
+never individual records). Parquet model tables feed Power BI.
 """
 from __future__ import annotations
 
@@ -14,7 +15,8 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 DATABASE = ROOT / "data" / "processed" / "dubai.duckdb"
-WEB = ROOT / "web_dashboard" / "public" / "data"
+WEB = ROOT / "shared" / "data"
+GEOGRAPHY = ROOT / "shared" / "geography"
 POWERBI = ROOT / "data" / "processed" / "powerbi"
 
 
@@ -39,6 +41,32 @@ def write(name: str, data) -> None:
                                       encoding="utf-8")
 
 
+UNMAPPED_REASON = "No boundary, outline or place point with a matching name in the OpenStreetMap extract"
+
+
+def geography(con) -> dict:
+    """Copy the map shapes, list unmapped areas and return coverage counts."""
+    GEOGRAPHY.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(ROOT / "data" / "processed" / "areas.geojson", GEOGRAPHY / "areas.geojson")
+    sales = """(SELECT area_key, sum(sales) AS sales FROM area_kpi GROUP BY area_key)"""
+    write("unmapped", records(con, f"""
+        SELECT d.area_key, d.label, coalesce(k.sales, 0) AS sales FROM dim_area d LEFT JOIN {sales} k USING (area_key)
+        WHERE d.area_key NOT IN (SELECT area_key FROM geo_match) ORDER BY sales DESC, label"""))
+    counts = dict(con.execute("SELECT kind, count(*) FROM geo_match GROUP BY 1").fetchall())
+    share = con.execute(f"""SELECT sum(sales) FILTER (area_key IN (SELECT area_key FROM geo_match WHERE kind <> 'point'))
+                            / sum(sales) FROM {sales}""").fetchall()[0][0]
+    total = con.execute("SELECT count(*) FROM dim_area").fetchall()[0][0]
+    return {"boundary": counts.get("boundary", 0), "outline": counts.get("outline", 0), "point": counts.get("point", 0),
+            "unmapped": total - sum(counts.values()), "shapeSalesShare": round(share, 4)}
+
+
+def time_stability(con) -> dict:
+    """Rank correlation between the current score and the window ending six months earlier."""
+    frame = con.execute("SELECT home_type, rank, rank_6m_earlier FROM score_area WHERE rank_6m_earlier IS NOT NULL").df()
+    return {home: round(float(g["rank"].corr(g["rank_6m_earlier"], method="spearman")), 2)
+            for home, g in frame.groupby("home_type")}
+
+
 def web(con) -> None:
     one = lambda sql: con.execute(sql).fetchall()[0]
     as_of = one("SELECT as_of_month, min_sample FROM config")
@@ -47,6 +75,12 @@ def web(con) -> None:
         "sales": one("SELECT count(*) FROM fact_sale")[0], "rents": one("SELECT count(*) FROM fact_rent")[0],
         "salesTo": str(one("SELECT max(sale_date) FROM fact_sale")[0]),
         "areas": one("SELECT count(*) FROM dim_area")[0],
+        "rawSales": one("SELECT count(*) FROM stg_sale")[0], "rawRents": one("SELECT count(*) FROM stg_rent")[0],
+        "homeSales": one("SELECT count(*) FROM sale_classified WHERE scope_status = 'home'")[0],
+        "homeRents": one("SELECT count(*) FROM rent_classified WHERE scope_status = 'home'")[0],
+        "forecastTests": one("SELECT count(*) FROM forecast_selection")[0],
+        "forecastPassed": one("SELECT sum(reliable::INT) FROM forecast_selection")[0],
+        "map": geography(con),
     })
     # trailing-12-month headline figures, computed from records (never from monthly medians)
     window = ("FROM {t}, config WHERE month > as_of_month - INTERVAL {a} MONTH "
@@ -87,10 +121,12 @@ def web(con) -> None:
     write("areas", records(con, """
         SELECT k.*, s.score, s.rank, s.rank_p05, s.rank_p95, s.rank_6m_earlier,
                s.part_price_growth, s.part_yield, s.part_rent_growth, s.part_activity, s.part_stability,
-               c.cluster_name
+               c.cluster_name, y.matched_sales, g.kind AS map_kind
         FROM area_kpi k
         LEFT JOIN score_area s USING (area_key, home_type)
         LEFT JOIN cluster_area c USING (area_key, home_type)
+        LEFT JOIN yield_area y USING (area_key, home_type)
+        LEFT JOIN geo_match g USING (area_key)
         WHERE k.sales >= 30 OR k.contracts >= 30
         ORDER BY k.sales DESC"""))
     write("series", records(con, """
@@ -140,8 +176,8 @@ def web(con) -> None:
         "clusterSilhouette": one("SELECT silhouette FROM cluster_comparison, (SELECT count(*) k FROM cluster_profile) c "
                                  "WHERE method='kmeans' AND cluster_comparison.k = c.k")[0],
         "sensitivity": records(con, "SELECT * FROM score_sensitivity", digits=3),
+        "timeStability": time_stability(con),
     })
-    shutil.copyfile(ROOT / "data" / "processed" / "areas.geojson", WEB / "areas.geojson")
 
 
 def powerbi(con) -> None:
@@ -154,7 +190,8 @@ def powerbi(con) -> None:
         "fact_rent": """SELECT month, area_key, home_type, bedrooms,
                                CASE WHEN home_type = 'Villa' THEN 'any' ELSE band END AS band, annual_aed, renewal, rent_ok
                         FROM fact_rent WHERE month <= (SELECT as_of_month FROM config) AND month >= DATE '2015-01-01'""",
-        "dim_area": "SELECT area_key, label AS area, area_name, community FROM dim_area",
+        "dim_area": """SELECT d.area_key, d.label AS area, d.area_name, d.community,
+                              coalesce(g.kind, 'unmapped') AS map_kind FROM dim_area d LEFT JOIN geo_match g USING (area_key)""",
         "dim_date": """SELECT month, year, 'Q' || quarter AS quarter, month_no, strftime(month, '%b %Y') AS month_name,
                               CASE WHEN month > (SELECT as_of_month FROM config) - INTERVAL 12 MONTH THEN 'Last 12 months'
                                    WHEN month > (SELECT as_of_month FROM config) - INTERVAL 24 MONTH THEN 'Previous 12 months'
@@ -194,5 +231,5 @@ def run(database: Path = DATABASE) -> None:
 
 if __name__ == "__main__":
     run()
-    for path in sorted(WEB.glob("*")) + sorted(POWERBI.glob("*")):
+    for path in sorted(WEB.glob("*")) + sorted(GEOGRAPHY.glob("*")) + sorted(POWERBI.glob("*")):
         print(f"{path.relative_to(ROOT).as_posix()}: {path.stat().st_size / 1e6:.2f} MB")

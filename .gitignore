@@ -23,3 +23,6 @@ web_dashboard/public/maplibre/
 web_dashboard/out/
 web_dashboard/next-env.d.ts
 *.tsbuildinfo
+
+# local backups
+backups/

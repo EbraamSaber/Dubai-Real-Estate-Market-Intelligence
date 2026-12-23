@@ -1,7 +1,11 @@
-"""Match DLD areas to OpenStreetMap community boundaries by name and write a GeoJSON file.
+"""Match DLD areas to OpenStreetMap geography by name and write a GeoJSON file.
 
-Boundaries are used exactly as mapped in OpenStreetMap (ODbL). Unmatched areas are left off
-the map and counted; no shape or coordinate is ever invented.
+Three classes, recorded on every feature and never mixed up:
+  boundary  - administrative or place boundary mapped in OpenStreetMap
+  outline   - named residential footprint; the DLD area may extend beyond it
+  point     - a place point; a location only, not a boundary
+Shapes are used as mapped in OpenStreetMap (ODbL). Unmatched areas are left off the map and
+counted; no shape or coordinate is ever invented.
 """
 from __future__ import annotations
 
@@ -12,7 +16,7 @@ from pathlib import Path
 import duckdb
 import geopandas as gpd
 import pandas as pd
-from shapely.geometry import LineString
+from shapely.geometry import LineString, Point
 from shapely.ops import polygonize, unary_union
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -44,55 +48,92 @@ def to_polygon(element: dict):
     return unary_union(shapes) if shapes else None
 
 
-def read_boundaries() -> dict:
-    path = sorted((ROOT / "data" / "raw" / "osm").glob("*/dubai_communities_overpass.json"))[-1]
-    shapes: dict = {}
-    for element in json.loads(path.read_text(encoding="utf-8"))["elements"]:
+KM2_PER_SQUARE_DEGREE = 12_300 * 0.906  # near 25 degrees north
+MIN_OUTLINE_KM2 = 0.2                     # smaller footprints are single compounds, not communities
+
+
+def elements(name: str) -> list[dict]:
+    path = sorted((ROOT / "data" / "raw" / "osm").glob(f"*/{name}"))[-1]
+    return json.loads(path.read_text(encoding="utf-8"))["elements"]
+
+
+def index(items: list[dict], kind: str) -> dict:
+    """name key -> (geometry, OSM name, OSM id)."""
+    found: dict = {}
+    for element in items:
         tags = element.get("tags", {})
-        names = [tags.get(k) for k in ("name:en", "alt_name:en", "official_name:en", "name", "alt_name")]
-        polygon = to_polygon(element)
-        if polygon is None or polygon.is_empty:
-            continue
-        for name in filter(None, names):
-            key = normalise(name)
-            # keep the largest shape when several share a name
-            if key and (key not in shapes or polygon.area > shapes[key][0].area):
-                shapes[key] = (polygon, tags.get("name:en") or name, f"{element['type']}/{element['id']}")
-    return shapes
+        if kind == "point":
+            if element["type"] != "node":
+                continue
+            geometry = Point(element["lon"], element["lat"])
+        else:
+            if element["type"] == "node":
+                continue
+            geometry = to_polygon(element)
+            if geometry is None or geometry.is_empty:
+                continue
+            if kind == "outline" and geometry.area * KM2_PER_SQUARE_DEGREE < MIN_OUTLINE_KM2:
+                continue
+        for name in filter(None, (tags.get(k) for k in ("name:en", "alt_name:en", "official_name:en", "name", "alt_name"))):
+            keys = [normalise(name)]
+            if kind != "boundary" and keys[0].endswith("dubai"):
+                keys.append(keys[0][: -len("dubai")])
+            for key in filter(None, keys):
+                # keep the largest shape when several share a name
+                if key not in found or geometry.area > found[key][0].area:
+                    found[key] = (geometry, tags.get("name:en") or name, f"{element['type']}/{element['id']}")
+    return found
+
+
+def layers() -> list[tuple[str, dict]]:
+    """In order of preference."""
+    outlines = elements("dubai_outlines_overpass.json")
+    return [("boundary", index(elements("dubai_communities_overpass.json"), "boundary")),
+            ("outline", index(outlines, "outline")),
+            ("point", index(outlines + elements("dubai_communities_overpass.json"), "point"))]
 
 
 def run(database: Path = DATABASE):
-    shapes = read_boundaries()
+    available = layers()
     with duckdb.connect(str(database)) as con:
         areas = con.execute("""SELECT d.area_key, d.area_name, d.community, d.community_share, d.label,
                                  coalesce(sum(k.sales), 0) AS sales
                                FROM dim_area d LEFT JOIN area_kpi k USING (area_key)
                                GROUP BY ALL""").df()
         rows, used = [], set()
-        # busiest areas first, so a shared community name goes to the area with most sales
-        for area in areas.sort_values("sales", ascending=False).itertuples():
-            candidates = [("DLD area name", area.area_name)]
-            if isinstance(area.community, str) and area.community_share >= 0.6:
-                candidates.append(("community name", area.community))
-            for method, name in candidates:
-                key = normalise(name)
-                if key in shapes and shapes[key][2] not in used:
-                    polygon, osm_name, osm_id = shapes[key]
-                    used.add(osm_id)
-                    rows.append({"area_key": area.area_key, "label": area.label, "matched_by": method,
-                                 "osm_name": osm_name, "osm_id": osm_id, "geometry": polygon})
-                    break
+        ordered = list(areas.sort_values(["sales", "area_key"], ascending=[False, True]).itertuples())
+        matched_keys: set = set()
+        # every area gets a chance at a better class before any area takes a weaker one
+        for kind, shapes in available:
+            # busiest areas first, so a shared community name goes to the area with most sales
+            for area in ordered:
+                if area.area_key in matched_keys:
+                    continue
+                candidates = [("DLD area name", area.area_name)]
+                if isinstance(area.community, str) and area.community_share >= 0.6:
+                    candidates.append(("community name", area.community))
+                for method, name in candidates:
+                    key = normalise(name)
+                    if key in shapes and shapes[key][2] not in used:
+                        geometry, osm_name, osm_id = shapes[key]
+                        used.add(osm_id)
+                        matched_keys.add(area.area_key)
+                        rows.append({"area_key": area.area_key, "label": area.label, "kind": kind,
+                                     "matched_by": method, "osm_name": osm_name, "osm_id": osm_id,
+                                     "geometry": geometry})
+                        break
         matched = gpd.GeoDataFrame(rows, geometry="geometry", crs="EPSG:4326")
         matched["geometry"] = matched.geometry.simplify(0.0002, preserve_topology=True)
         OUTPUT.write_text(matched.to_json(drop_id=True), encoding="utf-8")
         table = pd.DataFrame(matched.drop(columns="geometry"))
         con.register("frame", table)
         con.execute("CREATE OR REPLACE TABLE geo_match AS SELECT * FROM frame")
-    share = areas[areas.area_key.isin(table.area_key)].sales.sum() / areas.sales.sum()
+    shaped = table[table.kind != "point"].area_key
+    share = areas[areas.area_key.isin(shaped)].sales.sum() / areas.sales.sum()
     return table, len(areas), float(share)
 
 
 if __name__ == "__main__":
     table, total, share = run()
-    print(f"matched {len(table)} of {total} areas, covering {share:.1%} of last-12-month sales")
-    print(table.matched_by.value_counts().to_string())
+    print(f"matched {len(table)} of {total} areas; boundaries and outlines cover {share:.1%} of last-12-month sales")
+    print(table.groupby(["kind", "matched_by"]).size().to_string())

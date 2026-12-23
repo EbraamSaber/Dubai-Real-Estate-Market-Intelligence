@@ -38,6 +38,13 @@ area["ISO3166-2"="AE-DU"]["admin_level"="4"]->.d;
  relation(area.d)["place"~"suburb|neighbourhood|quarter"];
  way(area.d)["place"~"suburb|neighbourhood|quarter"];);
 out geom;"""
+# Named residential outlines and place points, used only where no administrative boundary matches.
+OSM_OUTLINE_QUERY = """[out:json][timeout:180];
+area["ISO3166-2"="AE-DU"]["admin_level"="4"]->.d;
+(way(area.d)["landuse"="residential"]["name"];
+ relation(area.d)["landuse"="residential"]["name"];
+ node(area.d)["place"~"suburb|neighbourhood|quarter"];);
+out geom;"""
 
 
 def month_range(first: str, last: str):
@@ -63,6 +70,8 @@ def sources(today: dt.date):
     yield "aggregates_hf", "README.md", f"{AGG_REPO}/README.md", "CC BY 4.0", None
     yield ("osm", "dubai_communities_overpass.json", OVERPASS, "ODbL",
            urllib.parse.urlencode({"data": OSM_QUERY}).encode())
+    yield ("osm", "dubai_outlines_overpass.json", OVERPASS, "ODbL",
+           urllib.parse.urlencode({"data": OSM_OUTLINE_QUERY}).encode())
     yield ("dld_report", "dld_annual_review_2025.pdf",
            "https://dubailand.gov.ae/media/gpzjz0se/dubai-real-estate-market-annual-data-review-2025-english.pdf",
            "DLD website terms (benchmark reference only)", None)

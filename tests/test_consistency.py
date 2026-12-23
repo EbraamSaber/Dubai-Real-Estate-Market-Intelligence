@@ -6,7 +6,8 @@ import pytest
 
 from conftest import ROOT
 
-WEB = ROOT / "web_dashboard" / "public" / "data"
+WEB = ROOT / "shared" / "data"
+SHAPES = ROOT / "shared" / "geography" / "areas.geojson"
 
 
 @pytest.fixture(scope="module")
@@ -85,7 +86,33 @@ def test_web_files_match_the_database_and_hold_no_records(db):
 
 
 def test_map_shapes_only_use_known_areas(db):
-    shapes = json.loads((WEB / "areas.geojson").read_text(encoding="utf-8"))
+    shapes = json.loads(SHAPES.read_text(encoding="utf-8"))
     known = {row[0] for row in db.execute("SELECT area_key FROM dim_area").fetchall()}
     keys = [f["properties"]["area_key"] for f in shapes["features"]]
     assert keys and len(keys) == len(set(keys)) and set(keys) <= known
+
+
+def test_map_classes_never_present_a_point_as_a_boundary():
+    for feature in json.loads(SHAPES.read_text(encoding="utf-8"))["features"]:
+        kind, geometry = feature["properties"]["kind"], feature["geometry"]["type"]
+        assert kind in ("boundary", "outline", "point")
+        assert (geometry == "Point") == (kind == "point")
+
+
+def test_map_coverage_counts_add_up(db):
+    meta = json.loads((WEB / "meta.json").read_text(encoding="utf-8"))
+    unmapped = json.loads((WEB / "unmapped.json").read_text(encoding="utf-8"))
+    counts = meta["map"]
+    assert counts["boundary"] + counts["outline"] + counts["point"] + counts["unmapped"] == meta["areas"]
+    assert len(unmapped) == counts["unmapped"]
+
+
+def test_boundaries_lie_inside_dubai():
+    for feature in json.loads(SHAPES.read_text(encoding="utf-8"))["features"]:
+        stack = [feature["geometry"]["coordinates"]]
+        while stack:
+            item = stack.pop()
+            if isinstance(item[0], (int, float)):
+                assert 54.5 < item[0] < 56.3 and 24.5 < item[1] < 25.6, feature["properties"]["label"]
+            else:
+                stack.extend(item)
