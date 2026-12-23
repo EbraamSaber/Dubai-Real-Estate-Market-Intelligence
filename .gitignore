@@ -19,10 +19,15 @@ node_modules/
 logs/
 *.tmp
 .pbi/
-web_dashboard/public/maplibre/
+web_dashboard/public/data/
+web_dashboard/public/images/
 web_dashboard/out/
 web_dashboard/next-env.d.ts
 *.tsbuildinfo
 
 # local backups
 backups/
+
+# build outputs
+presentation/dist/*
+!presentation/dist/Dubai_Real_Estate_Market_Intelligence.html

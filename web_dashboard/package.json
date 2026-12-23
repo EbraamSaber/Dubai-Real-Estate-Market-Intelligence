@@ -1,19 +1,19 @@
 {
   "name": "dubai-market-intelligence",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "scripts": {
-    "predev": "node copy-map-worker.mjs",
+    "predev": "node sync-shared.mjs",
     "dev": "next dev",
-    "prebuild": "node copy-map-worker.mjs",
+    "prebuild": "node sync-shared.mjs",
     "build": "next build",
+    "postbuild": "node fix-export.mjs",
     "serve": "node serve.mjs",
-    "typecheck": "tsc --noEmit",
-    "postbuild": "node fix-export.mjs"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "echarts": "6.1.0",
-    "maplibre-gl": "6.23.1",
+    "maplibre-gl": "5.24.2",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"

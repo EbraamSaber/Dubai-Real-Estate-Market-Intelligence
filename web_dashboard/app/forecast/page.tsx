@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { AXIS, Chart, SERIES } from "@/components/Chart";
-import { PageTitle, Panel, Ready, Select, Table } from "@/components/ui";
+import { EChart } from "../../../shared/components/EChart";
+import { AXIS, SERIES, TOOLTIP } from "../../../shared/design/theme";
+import { Hero, Panel, Ready, Select, Table } from "@/components/ui";
 import { useData, type Area, type Forecasts, type Insights } from "@/lib/data";
 import { monthName, num, pct } from "@/lib/format";
 
@@ -20,7 +21,7 @@ export default function Forecast() {
 
   return (
     <>
-      <PageTitle title="Forecast & Risk" question="What can history support predicting, and where are the risks?" />
+      <Hero photo="palm" kicker="Outlook" title="Forecast & Risk" question="What can history support predicting, and where are the risks?" />
       <Ready loads={[forecasts, insights, areas]}>
         {() => {
           const f = forecasts.data!;
@@ -35,7 +36,7 @@ export default function Forecast() {
           const published = f.selection.filter((s) => s.reliable).length;
           return (
             <div className="space-y-5">
-              <p className="card text-sm">
+              <p className="lux-card text-sm">
                 Only {published} of {f.selection.length} forecast tests passed: beating a “no change” guess on two separate past periods, with a typical
                 miss of 10% or less. With this many tests, some passes may be luck. Apartments only.
               </p>
@@ -44,10 +45,10 @@ export default function Forecast() {
                 <Select label="Area" value={current} onChange={setName} options={names.map((n) => ({ value: n, label: n }))} />
               </div>
               <Panel title={`${METRICS[metric].label}: ${current}`} note="Solid line: recorded. Points with bars: forecast and its 80% range from past errors.">
-                <Chart height={340} label="Recorded values and forecasts" option={{
+                <EChart height={340} label="Recorded values and forecasts" option={{
                   grid: { left: 8, right: 32, top: 64, bottom: 8, containLabel: true },
                   legend: { top: 0, left: 0 },
-                  tooltip: { trigger: "axis", valueFormatter: (v) => (v == null || Array.isArray(v) ? "–" : num(v as number)) },
+                  tooltip: { trigger: "axis", ...TOOLTIP, valueFormatter: (v) => (v == null || Array.isArray(v) ? "–" : num(v as number)) },
                   xAxis: { type: "category", data: months.map(monthName), ...AXIS },
                   yAxis: { type: "value", name: METRICS[metric].unit, scale: true, ...AXIS },
                   series: [

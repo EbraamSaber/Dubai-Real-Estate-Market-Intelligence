@@ -1,38 +1,45 @@
 "use client";
 
 import { useState } from "react";
-import { Chart, HOME_COLOR, SERIES, barOption, lineOption } from "@/components/Chart";
-import { HOME_OPTIONS, PageTitle, Panel, Ready, Select, Table } from "@/components/ui";
-import { useData, type Area, type Bedrooms, type HomeType, type Market } from "@/lib/data";
-import { aed, monthName, num, pct } from "@/lib/format";
+import { EChart } from "../../../shared/components/EChart";
+import { HOME_COLOR, SERIES, barOption, lineOption } from "../../../shared/design/theme";
+import { HOME_OPTIONS, Hero, PERIOD_OPTIONS, Panel, Ready, Segmented, Table, since } from "@/components/ui";
+import { useData, type Area, type Bedrooms, type HomeType, type Market, type Meta } from "@/lib/data";
+import { aed, monthName, num, pct, shortName } from "@/lib/format";
 
 export default function Rentals() {
   const areas = useData<Area[]>("areas.json");
   const market = useData<Market>("market.json");
   const bedrooms = useData<Bedrooms>("bedrooms.json");
   const [home, setHome] = useState<HomeType>("Apartment");
+  const meta = useData<Meta>("meta.json");
+  const [period, setPeriod] = useState("all");
 
   return (
     <>
-      <PageTitle title="Rental Intelligence" question="What do homes rent for, how are rents moving, and what gross yield do they imply?" />
-      <Ready loads={[areas, market, bedrooms]}>
+      <Hero photo="jlt" kicker="Rentals" title="Rental Intelligence" question="What do homes rent for, how are rents moving, and what gross yield do they imply?" />
+      <Ready loads={[areas, market, bedrooms, meta]}>
         {() => {
-          const trend = market.data!.rents.filter((r) => r.home_type === home && r.month >= "2015-01");
+          const start = since(period, meta.data!.asOf);
+          const trend = market.data!.rents.filter((r) => r.home_type === home && r.month >= start && r.month <= meta.data!.asOf);
           const months = trend.map((r) => monthName(r.month));
           const list = areas.data!.filter((a) => a.home_type === home);
           const top = (key: "median_rent" | "gross_yield_pct") => [...list].filter((a) => a[key] != null).sort((a, b) => b[key]! - a[key]!).slice(0, 10);
           const rent = top("median_rent"), yields = top("gross_yield_pct");
           return (
             <div className="space-y-5">
-              <Select label="Home type" value={home} onChange={(v) => setHome(v as HomeType)} options={HOME_OPTIONS} />
+              <div className="flex flex-wrap gap-5">
+                <Segmented label="Home type" value={home} onChange={setHome} options={HOME_OPTIONS} />
+                <Segmented label="Time period" value={period} onChange={setPeriod} options={PERIOD_OPTIONS} />
+              </div>
               <Panel title="New and renewed contracts" note="Median annual rent by lease start month">
-                <Chart label="Median rent for new and renewed contracts" option={lineOption(months, [
+                <EChart label="Median rent for new and renewed contracts" option={lineOption(months, [
                   { name: "New", color: SERIES[0], data: trend.map((r) => r.median_rent_new) },
                   { name: "Renewed", color: SERIES[1], data: trend.map((r) => r.median_rent_renewed) },
                 ], "AED per year")} />
               </Panel>
               <Panel title="Rental activity" note="Contracts by lease start month. January carries many annual renewals.">
-                <Chart label="Monthly rent contracts" option={lineOption(months, [{ name: "Contracts", color: HOME_COLOR[home], data: trend.map((r) => r.contracts) }], "contracts")} />
+                <EChart label="Monthly rent contracts" option={lineOption(months, [{ name: "Contracts", color: HOME_COLOR[home], data: trend.map((r) => r.contracts) }], "contracts")} />
               </Panel>
               <Panel title="Rent by bedrooms" note="Whole market, last 12 months">
                 <Table columns={[{ key: "b", label: "Bedrooms" }, { key: "n", label: "Contracts", numeric: true }, { key: "r", label: "Median rent", numeric: true }, { key: "rn", label: "New contracts", numeric: true }]}
@@ -41,10 +48,10 @@ export default function Rentals() {
               </Panel>
               <div className="grid gap-5 lg:grid-cols-2">
                 <Panel title="Highest median rents" note="Last 12 months">
-                  <Chart height={340} label="Areas with the highest median rent" option={barOption(rent.map((a) => a.label), rent.map((a) => a.median_rent!), "AED", HOME_COLOR[home])} />
+                  <EChart height={380} label="Areas with the highest median rent" option={barOption(rent.map((a) => shortName(a.label)), rent.map((a) => a.median_rent!), "AED", HOME_COLOR[home])} />
                 </Panel>
                 <Panel title="Highest gross rental yields" note="Matched segments, ready homes. Not a net return.">
-                  <Chart height={340} label="Areas with the highest gross yield" option={barOption(yields.map((a) => a.label), yields.map((a) => a.gross_yield_pct!), "%", HOME_COLOR[home])} />
+                  <EChart height={380} label="Areas with the highest gross yield" option={barOption(yields.map((a) => shortName(a.label)), yields.map((a) => a.gross_yield_pct!), "%", HOME_COLOR[home], 1)} />
                 </Panel>
               </div>
               <Panel title="High rent, few contracts" note="Areas above the median rent but below the median contract count">

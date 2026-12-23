@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { AXIS, Chart, SERIES } from "@/components/Chart";
-import { Empty, HOME_OPTIONS, PageTitle, Panel, Ready, Select, Table } from "@/components/ui";
+import { EChart } from "../../../shared/components/EChart";
+import { scatterOption } from "../../../shared/design/theme";
+import { Empty, HOME_OPTIONS, Hero, Panel, Ready, Segmented, Table } from "@/components/ui";
 import { useData, type Area, type HomeType, type Insights } from "@/lib/data";
-import { num, pct } from "@/lib/format";
+import { num, pct, shortName } from "@/lib/format";
 
 const PARTS = [
   ["part_price_growth", "Price growth", 30], ["part_yield", "Gross yield", 25], ["part_rent_growth", "Rent growth", 20],
@@ -21,7 +22,7 @@ export default function Investment() {
 
   return (
     <>
-      <PageTitle title="Investment Opportunities" question="Which areas combine growth, yield, activity and stability, and how firm is that ranking?" />
+      <Hero photo="creek" kicker="Opportunity Score" title="Investment Opportunities" question="Which areas combine growth, yield, activity and stability, and how firm is that ranking?" />
       <Ready loads={[areas, insights]}>
         {() => {
           const all = areas.data!.filter((a) => a.home_type === home);
@@ -33,11 +34,11 @@ export default function Investment() {
           const groups = clusters.length ? clusters : ["Areas"];
           return (
             <div className="space-y-5">
-              <p className="card text-sm">
+              <p className="lux-card text-sm">
                 The score compares areas of one home type. It is a shortlist aid, not a promise of returns. Weights are assumptions.
-                {home === "Villa" && <strong> Villa rankings are unstable: rank correlation with a window six months earlier is only about 0.5.</strong>}
+                {home === "Villa" && <strong> Villa rankings are unstable: rank correlation with a window six months earlier is only {num(insights.data!.timeStability.Villa, 2)}.</strong>}
               </p>
-              <Select label="Home type" value={home} onChange={(v) => setHome(v as HomeType)} options={HOME_OPTIONS} />
+              <Segmented label="Home type" value={home} onChange={setHome} options={HOME_OPTIONS} />
               <Panel title="Try your own weights" note="Moves the ranking below. The published baseline is 30 / 25 / 20 / 15 / 10.">
                 <div className="grid gap-4 sm:grid-cols-5">
                   {PARTS.map(([, label], i) => (
@@ -47,7 +48,7 @@ export default function Investment() {
                     </label>
                   ))}
                 </div>
-                {changed && <button className="control mt-3 text-xs" onClick={() => setWeights(BASELINE)}>Return to baseline</button>}
+                {changed && <button className="btn mt-3" onClick={() => setWeights(BASELINE)}>Return to baseline</button>}
               </Panel>
               <Panel title={changed ? "Ranking with your weights" : "Opportunity Score ranking"}
                 note={`Parts are percentile positions from 0 to 100 within ${home.toLowerCase()} areas. ${num(all.length - scored.length)} areas lack at least one part and are not ranked.`}>
@@ -64,17 +65,9 @@ export default function Investment() {
               <Panel title="Gross yield against price growth"
                 note={home === "Apartment" ? `Colours are cluster profiles. Grouping is weak (silhouette ${num(insights.data!.clusterSilhouette, 2)}), so treat it as a rough guide.` : "Villa areas are too few to cluster."}>
                 {scored.length ? (
-                  <Chart height={380} label="Scatter of gross yield against price growth" option={{
-                    grid: { left: 8, right: 24, top: 72, bottom: 36, containLabel: true },
-                    legend: home === "Apartment" ? { type: "scroll", top: 0, left: 0, right: 0 } : undefined,
-                    tooltip: { formatter: (p: unknown) => { const d = (p as { data: [number, number, string] }).data; return `${d[2].replace(/</g, "&lt;")}<br/>Price change ${pct(d[0], 1, true)} · Yield ${pct(d[1], 2)}`; } },
-                    xAxis: { type: "value", name: "Price change, year on year (%)", nameLocation: "middle", nameGap: 28, scale: true, ...AXIS },
-                    yAxis: { type: "value", name: "Gross yield (%)", scale: true, ...AXIS },
-                    series: (home === "Apartment" ? groups : ["Villa areas"]).map((g, i) => ({
-                      type: "scatter", name: g, symbolSize: 10, itemStyle: { color: SERIES[home === "Apartment" ? i % 3 : 1], borderColor: "#fff", borderWidth: 1 },
-                      data: scored.filter((a) => home === "Villa" || a.cluster_name === g).map((a) => [a.price_growth_pct!, a.gross_yield_pct!, a.label]),
-                    })),
-                  }} />
+                  <EChart height={400} label="Scatter of gross yield against price growth"
+                    option={scatterOption(scored.map((x) => ({ x: x.price_growth_pct!, y: x.gross_yield_pct!, name: shortName(x.label), group: home === "Apartment" ? x.cluster_name ?? "Areas" : "Villa areas" })),
+                      home === "Apartment" ? groups : ["Villa areas"], "Price change, year on year (%)", "Gross yield (%)", home === "Apartment")} />
                 ) : <Empty />}
               </Panel>
               <Panel title="How much the assumptions matter" note="Rank correlation with the baseline (1 means unchanged)">
