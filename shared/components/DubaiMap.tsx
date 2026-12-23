@@ -149,7 +149,7 @@ export function DubaiMap({ shapes, areas, unmapped, home, metric, height = 520, 
     const step: unknown[] = ["step", ["get", "v"], RAMP[0]];
     let last = -Infinity;
     breaks.forEach((b, i) => { if (b !== undefined && b > last) { step.push(b, RAMP[i + 1]); last = b; } });
-    const colour = (step.length > 3 ? ["case", ["==", ["typeof", ["get", "v"]], "number"], step, C.noData] : C.noData) as maplibregl.ExpressionSpecification;
+    const colour = (step.length > 3 ? ["case", ["==", ["typeof", ["get", "v"]], "number"], step, C.noData] : C.noData) as unknown as maplibregl.ExpressionSpecification;
     m.setPaintProperty("fill", "fill-color", colour);
     m.setPaintProperty("point", "circle-stroke-color", colour);
   }, [ready, shapes, values]); // eslint-disable-line react-hooks/exhaustive-deps
