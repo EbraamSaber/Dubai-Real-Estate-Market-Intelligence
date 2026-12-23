@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0f2436;
+  --color-sand: #a8865a;
+  --color-page: #f7f6f2;
+  --color-ink: #191919;
+  --color-muted: #5f6368;
+  --color-line: #e4e1d8;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.card { background: #fff; border: 1px solid var(--color-line); border-radius: 10px; padding: 1.1rem 1.25rem; }
+.control { background: #fff; border: 1px solid var(--color-line); border-radius: 8px; padding: 0.45rem 0.7rem; font-size: 0.875rem; }
+.control:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--color-sand); outline-offset: 2px; }
+
+table.data { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+table.data th { text-align: left; color: var(--color-muted); font-weight: 600; border-bottom: 1px solid var(--color-line); padding: 0.45rem 0.6rem; white-space: nowrap; }
+table.data td { border-bottom: 1px solid #f0eee8; padding: 0.45rem 0.6rem; vertical-align: top; }
+table.data td.num, table.data th.num { text-align: right; font-variant-numeric: tabular-nums; }

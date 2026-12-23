@@ -1,0 +1,29 @@
+{
+  "name": "dubai-market-intelligence",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "predev": "node copy-map-worker.mjs",
+    "dev": "next dev",
+    "prebuild": "node copy-map-worker.mjs",
+    "build": "next build",
+    "serve": "node serve.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "echarts": "6.1.0",
+    "maplibre-gl": "6.23.1",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/geojson": "7946.0.16",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.1.2"
+  }
+}

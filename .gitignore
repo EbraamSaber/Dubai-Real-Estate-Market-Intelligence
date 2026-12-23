@@ -19,3 +19,7 @@ node_modules/
 logs/
 *.tmp
 .pbi/
+web_dashboard/public/maplibre/
+web_dashboard/out/
+web_dashboard/next-env.d.ts
+*.tsbuildinfo
