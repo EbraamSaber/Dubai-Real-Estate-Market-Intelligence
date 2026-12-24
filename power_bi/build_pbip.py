@@ -288,7 +288,7 @@ def slicers(*specs: tuple[str, str], y: int = 72) -> list:
     width = 1240 // len(specs)
     mode = {"data": [{"properties": {"mode": text_literal("Dropdown")}}],
             "header": [{"properties": {"show": literal("false")}}]}  # the title already names the field
-    return [visual("slicer", 20 + i * width, y, width - 10, 62, title, objects=mode, Values=[spec])
+    return [visual("slicer", 20 + i * width, y, width - 10, 62, title, objects=dict(mode), Values=[spec])  # each its own copy
             for i, (title, spec) in enumerate(specs)]
 
 

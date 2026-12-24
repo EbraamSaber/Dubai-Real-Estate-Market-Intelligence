@@ -86,7 +86,7 @@
                                   "Source": "t"
                                 }
                               },
-                              "Property": "series"
+                              "Property": "metric"
                             }
                           }
                         ],
@@ -94,7 +94,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'Dubai apartments'"
+                                "Value": "'Annual rent'"
                               }
                             }
                           ]

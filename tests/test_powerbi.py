@@ -139,10 +139,16 @@ def test_visuals_fit_on_their_page():
 
 def test_forecast_chart_opens_on_one_series():
     """Unfiltered, the chart would average annual rents together with prices per square foot."""
-    selected = [read(path)["visual"].get("objects", {}).get("general") for path in
-                REPORT.glob("definition/pages/forecast/visuals/*/visual.json")
-                if read(path)["visual"]["visualType"] == "slicer"]
-    assert len(selected) == 2 and all(selected)
+    selected = {}
+    for path in REPORT.glob("definition/pages/forecast/visuals/*/visual.json"):
+        body = read(path)["visual"]
+        if body["visualType"] != "slicer":
+            continue
+        own = body["query"]["queryState"]["Values"]["projections"][0]["field"]["Column"]["Property"]
+        where = body["objects"]["general"][0]["properties"]["filter"]["filter"]["Where"][0]["Condition"]["In"]
+        assert where["Expressions"][0]["Column"]["Property"] == own, "a slicer must filter its own field"
+        selected[own] = where["Values"][0][0]["Literal"]["Value"]
+    assert selected == {"metric": "'Annual rent'", "series": "'Dubai apartments'"}
 
 
 def test_registered_resources_exist():
