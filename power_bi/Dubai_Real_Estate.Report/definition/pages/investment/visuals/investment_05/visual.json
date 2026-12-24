@@ -1,17 +1,16 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "investment_05",
   "position": {
     "x": 20,
     "y": 438,
     "z": 500,
-    "width": 520,
     "height": 272,
+    "width": 520,
     "tabOrder": 500
   },
   "visual": {
     "visualType": "scatterChart",
-    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
         "Category": {
@@ -28,7 +27,8 @@
                 }
               },
               "queryRef": "dim_area.area",
-              "nativeQueryRef": "area"
+              "nativeQueryRef": "area",
+              "active": true
             }
           ]
         },
@@ -64,7 +64,8 @@
                 }
               },
               "queryRef": "area_score.Area Price Growth %",
-              "nativeQueryRef": "Area Price Growth %"
+              "nativeQueryRef": "Area Price Growth %",
+              "active": true
             }
           ]
         },
@@ -195,6 +196,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

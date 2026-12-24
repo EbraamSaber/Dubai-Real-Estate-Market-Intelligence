@@ -1,17 +1,16 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "method_04",
   "position": {
     "x": 860,
     "y": 238,
     "z": 400,
-    "width": 400,
     "height": 382,
+    "width": 400,
     "tabOrder": 400
   },
   "visual": {
     "visualType": "tableEx",
-    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
         "Values": {
@@ -62,8 +61,7 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "visualContainerObjects": {
@@ -87,13 +85,13 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   },
   "filterConfig": {
     "filters": [
       {
         "name": "only_map_kind",
-        "type": "Categorical",
         "field": {
           "Column": {
             "Expression": {
@@ -104,6 +102,7 @@
             "Property": "map_kind"
           }
         },
+        "type": "Categorical",
         "filter": {
           "Version": 2,
           "From": [
