@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "overview_08",
   "position": {
-    "x": 432,
+    "x": 638,
     "y": 140,
     "z": 800,
     "width": 196,
@@ -21,14 +21,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_sale"
+                      "Entity": "fact_rent"
                     }
                   },
-                  "Property": "Median Sale Price (12M)"
+                  "Property": "Median Annual Rent (12M)"
                 }
               },
-              "queryRef": "fact_sale.Median Sale Price (12M)",
-              "nativeQueryRef": "Median Sale Price (12M)"
+              "queryRef": "fact_rent.Median Annual Rent (12M)",
+              "nativeQueryRef": "Median Annual Rent (12M)"
             }
           ]
         }

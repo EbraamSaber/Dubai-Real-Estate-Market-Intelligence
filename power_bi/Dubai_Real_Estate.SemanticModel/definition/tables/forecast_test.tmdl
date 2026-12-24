@@ -1,0 +1,60 @@
+table forecast_test
+	lineageTag: 6acf49f0-a550-44ff-a82d-b0da98e331b8
+
+	column metric
+		dataType: string
+		lineageTag: ffbbad09-b2da-4878-bf39-6e8348482e96
+		summarizeBy: none
+		sourceColumn: metric
+
+	column series
+		dataType: string
+		lineageTag: 08db6850-3f38-42f4-b61f-d21075af4a2a
+		summarizeBy: none
+		sourceColumn: series
+
+	column horizon
+		dataType: int64
+		lineageTag: c5d10b77-22f7-42c0-9d70-37e1bf353335
+		summarizeBy: none
+		sourceColumn: horizon
+
+	column model
+		dataType: string
+		lineageTag: 6dc8dfcc-4740-47bc-a135-8911ef234997
+		summarizeBy: none
+		sourceColumn: model
+
+	column test_mae
+		dataType: double
+		lineageTag: 3a66b716-a50b-4c78-87d3-91b60ec104da
+		summarizeBy: none
+		sourceColumn: test_mae
+
+	column naive_test_mae
+		dataType: double
+		lineageTag: 1506f20b-3e29-4470-86bb-52068216b4b1
+		summarizeBy: none
+		sourceColumn: naive_test_mae
+
+	column test_mape
+		dataType: double
+		lineageTag: e88c12d8-0ce4-46a7-8222-be9c50b721d1
+		summarizeBy: none
+		sourceColumn: test_mape
+
+	column verdict
+		dataType: string
+		lineageTag: b5450d25-582d-4bb4-8b4d-29904cd85fb8
+		summarizeBy: none
+		sourceColumn: verdict
+
+	partition forecast_test = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\forecast_test.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"metric", type text}, {"series", type text}, {"horizon", Int64.Type}, {"model", type text}, {"test_mae", type number}, {"naive_test_mae", type number}, {"test_mape", type number}, {"verdict", type text}})
+				in
+				    Typed
+

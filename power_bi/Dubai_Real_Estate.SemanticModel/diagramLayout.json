@@ -1,0 +1,154 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 50,
+            "y": 408.35039305513146
+          },
+          "nodeIndex": "area_score",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 337.00719956574073,
+            "y": 204.19626283594312
+          },
+          "nodeIndex": "dim_area",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1101.646894207993,
+            "y": 442.23143242679475
+          },
+          "nodeIndex": "dim_band",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 624.13992431458132,
+            "y": -50
+          },
+          "nodeIndex": "dim_bedrooms",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1101.5911425861564,
+            "y": 778.71782564868954
+          },
+          "nodeIndex": "dim_date",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 527.58275429354171,
+            "y": 757.92229010617893
+          },
+          "nodeIndex": "dim_home_type",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 624.05736913696433,
+            "y": 129.89327267857971
+          },
+          "nodeIndex": "fact_rent",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 814.6123914018201,
+            "y": 483.46154429053075
+          },
+          "nodeIndex": "fact_sale",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1335.6468942079928,
+            "y": 376.35891282434477
+          },
+          "nodeIndex": "forecast_line",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1619.6468942079928,
+            "y": 390.35891282434477
+          },
+          "nodeIndex": "forecast_test",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1903.6468942079928,
+            "y": 450.35891282434477
+          },
+          "nodeIndex": "score_sensitivity",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

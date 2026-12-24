@@ -1,0 +1,30 @@
+table score_sensitivity
+	lineageTag: b86b7396-54f8-43b6-a777-be1f6398106c
+
+	column scenario
+		dataType: string
+		lineageTag: 0da99840-6fa3-412f-98e5-f1864ecede96
+		summarizeBy: none
+		sourceColumn: scenario
+
+	column spearman
+		dataType: double
+		lineageTag: b0d48ae7-ed01-4860-bca3-874cf5e597a0
+		summarizeBy: none
+		sourceColumn: spearman
+
+	column max_rank_move
+		dataType: int64
+		lineageTag: 71c196c6-bbab-45f6-802c-0c4a70761d88
+		summarizeBy: none
+		sourceColumn: max_rank_move
+
+	partition score_sensitivity = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\score_sensitivity.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"scenario", type text}, {"spearman", type number}, {"max_rank_move", Int64.Type}})
+				in
+				    Typed
+

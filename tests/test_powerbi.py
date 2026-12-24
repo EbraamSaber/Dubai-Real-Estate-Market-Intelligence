@@ -4,6 +4,7 @@ They show that the files agree with each other. They do not replace opening the 
 Power BI Desktop: DAX is not executed and nothing is drawn.
 """
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -46,6 +47,30 @@ def test_visuals_only_use_fields_in_the_model(tables):
             if name not in {item["name"] for item in tables.get(table, {}).get(key, [])}:
                 missing.append(f"{path.parent.name}: {table}[{name}]")
     assert not missing
+
+
+def test_names_do_not_collide(tables):
+    """Power BI compares names without regard to case and refuses to load a model that repeats one."""
+    clashes, measure_names = [], {}
+    for name, table in tables.items():
+        columns = [c["name"].lower() for c in table["columns"]]
+        clashes += [f"{name}: column {c} twice" for c in set(columns) if columns.count(c) > 1]
+        for measure in table.get("measures", []):
+            key = measure["name"].lower()
+            if key in columns:
+                clashes.append(f"{name}: measure {measure['name']} has the name of a column")
+            if key in measure_names:
+                clashes.append(f"{name}: measure {measure['name']} also in {measure_names[key]}")
+            measure_names[key] = name
+    assert not clashes
+
+
+def test_variables_are_not_dax_function_names(tables):
+    """A variable named like a function (Now, Today, ...) is a syntax error that only appears at query time."""
+    reserved = {"now", "today", "date", "year", "month", "day", "time", "value", "values", "sum", "min", "max", "rank", "filter"}
+    bad = [f"{measure['name']}: VAR {name}" for table in tables.values() for measure in table.get("measures", [])
+           for name in re.findall(r"\bVAR\s+([@\w]+)", "\n".join(measure["expression"])) if name.lower() in reserved]
+    assert not bad
 
 
 def test_relationships_join_existing_columns(tables):

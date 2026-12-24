@@ -2,72 +2,50 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "method_05",
   "position": {
-    "x": 860,
-    "y": 238,
+    "x": 20,
+    "y": 628,
     "z": 500,
-    "width": 400,
-    "height": 382,
+    "width": 1240,
+    "height": 82,
     "tabOrder": 500
   },
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "textbox",
     "drillFilterOtherVisuals": true,
-    "query": {
-      "queryState": {
-        "Values": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_area"
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Background photographs (Wikimedia Commons, cropped and darkened): Dubai skyline by Robert Bock, CC0; Downtown Dubai at night by bulletrain743 (Pixabay), CC0; Dubai Marina by Radosław Botev, CC BY 3.0 pl; Palm Jumeirah from The View by dconvertini, CC BY-SA 2.0; Business Bay by Werner Bayer, CC0; Dubai Creek Harbour by SHARON VISHAKHAM, CC BY-SA 4.0; Jumeirah Lakes Towers park by Guilhem Vellut, CC BY 2.0.",
+                    "textStyle": {
+                      "fontSize": "8pt",
+                      "color": "#f8f7f3"
                     }
-                  },
-                  "Property": "area"
-                }
-              },
-              "queryRef": "dim_area.area",
-              "nativeQueryRef": "area"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fact_sale"
-                    }
-                  },
-                  "Property": "Sales (12M)"
-                }
-              },
-              "queryRef": "fact_sale.Sales (12M)",
-              "nativeQueryRef": "Sales (12M)"
-            }
-          ]
-        }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "fact_sale"
                   }
-                },
-                "Property": "Sales (12M)"
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Developed by Ebraam Saber. Not endorsed by any government body.",
+                    "textStyle": {
+                      "fontSize": "8pt",
+                      "color": "#f8f7f3"
+                    }
+                  }
+                ]
               }
-            },
-            "direction": "Descending"
+            ]
           }
-        ],
-        "isDefaultSort": false
-      }
+        }
+      ]
     },
     "visualContainerObjects": {
-      "title": [
+      "background": [
         {
           "properties": {
             "show": {
@@ -77,10 +55,21 @@
                 }
               }
             },
-            "text": {
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0f2438'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "'Areas not shown on any map'"
+                  "Value": "22D"
                 }
               }
             }
@@ -88,62 +77,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "only_map_kind",
-        "type": "Categorical",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dim_area"
-              }
-            },
-            "Property": "map_kind"
-          }
-        },
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "t",
-              "Entity": "dim_area",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "t"
-                          }
-                        },
-                        "Property": "map_kind"
-                      }
-                    }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'unmapped'"
-                        }
-                      }
-                    ]
-                  ]
-                }
-              }
-            }
-          ]
-        }
-      }
-    ]
   }
 }

@@ -2,72 +2,64 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "investment_07",
   "position": {
-    "x": 550,
+    "x": 900,
     "y": 438,
     "z": 700,
-    "width": 340,
+    "width": 360,
     "height": 272,
     "tabOrder": 700
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "tableEx",
     "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
-        "Category": {
+        "Values": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_area"
+                      "Entity": "score_sensitivity"
                     }
                   },
-                  "Property": "area"
+                  "Property": "scenario"
                 }
               },
-              "queryRef": "dim_area.area",
-              "nativeQueryRef": "area"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
+              "queryRef": "score_sensitivity.scenario",
+              "nativeQueryRef": "scenario"
+            },
             {
               "field": {
-                "Measure": {
+                "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "area_score"
+                      "Entity": "score_sensitivity"
                     }
                   },
-                  "Property": "Area Rent Growth %"
+                  "Property": "spearman"
                 }
               },
-              "queryRef": "area_score.Area Rent Growth %",
-              "nativeQueryRef": "Area Rent Growth %"
+              "queryRef": "score_sensitivity.spearman",
+              "nativeQueryRef": "spearman"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "score_sensitivity"
+                    }
+                  },
+                  "Property": "max_rank_move"
+                }
+              },
+              "queryRef": "score_sensitivity.max_rank_move",
+              "nativeQueryRef": "max_rank_move"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "area_score"
-                  }
-                },
-                "Property": "Area Rent Growth %"
-              }
-            },
-            "direction": "Descending"
-          }
-        ],
-        "isDefaultSort": false
       }
     },
     "visualContainerObjects": {
@@ -84,7 +76,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Rent growth by area, %'"
+                  "Value": "'Ranking sensitivity (1 = same order)'"
                 }
               }
             }

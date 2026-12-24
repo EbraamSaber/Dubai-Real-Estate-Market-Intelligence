@@ -31,3 +31,8 @@ backups/
 # build outputs
 presentation/dist/*
 !presentation/dist/Dubai_Real_Estate_Market_Intelligence.html
+
+# Power BI: local settings and the data cache (row-level data) written when the project is saved
+**/.pbi/
+*.abf
+*.pbix

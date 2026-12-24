@@ -1,0 +1,117 @@
+table fact_rent
+	lineageTag: b896086c-73e6-45f3-b831-5d0a00f371c2
+
+	/// Single-unit residential contracts.
+	measure 'Rent Contracts' = COUNTROWS ( fact_rent )
+		formatString: #,0
+		lineageTag: d699d519-400f-476b-b927-31c06c787719
+
+	/// Dated by lease start.
+	measure 'Median Annual Rent' = CALCULATE ( MEDIAN ( fact_rent[annual_aed] ), fact_rent[rent_ok] = TRUE () )
+		formatString: "AED "#,0
+		lineageTag: 8339c1bc-7c22-42d7-9222-e28bdc7830e4
+
+	/// Ready homes, matched by area, type, bedrooms and size band; 30 of each. Before all costs. Use with the Last 12 months filter.
+	measure 'Gross Rental Yield' =
+			VAR Segments =
+			    FILTER (
+			        ADDCOLUMNS (
+			            SUMMARIZE ( fact_sale, dim_area[area_key], dim_home_type[home_type], dim_bedrooms[bedrooms], dim_band[band] ),
+			            "@Sales", CALCULATE ( COUNTROWS ( fact_sale ), fact_sale[price_ok] = TRUE (), fact_sale[reg_type] = "Ready" ),
+			            "@Price", CALCULATE ( MEDIAN ( fact_sale[price_aed] ), fact_sale[price_ok] = TRUE (), fact_sale[reg_type] = "Ready" ),
+			            "@Contracts", CALCULATE ( COUNTROWS ( fact_rent ), fact_rent[rent_ok] = TRUE () ),
+			            "@Rent", CALCULATE ( MEDIAN ( fact_rent[annual_aed] ), fact_rent[rent_ok] = TRUE () )
+			        ),
+			        [@Sales] >= 30 && [@Contracts] >= 30
+			            && NOT ISBLANK ( dim_bedrooms[bedrooms] ) && NOT ISBLANK ( dim_band[band] ) && dim_band[band] <> ""
+			    )
+			RETURN
+			    DIVIDE ( SUMX ( Segments, DIVIDE ( [@Rent], [@Price] ) * [@Sales] ), SUMX ( Segments, [@Sales] ) )
+		formatString: 0.00%
+		lineageTag: 2ec229d7-9e20-4163-8844-41ba56f9ccaa
+
+	/// Last 12 complete months.
+	measure 'Rent Contracts (12M)' = CALCULATE ( [Rent Contracts], dim_date[period] = "Last 12 months" )
+		formatString: #,0
+		lineageTag: d641c34e-1935-4b98-93ff-67d98d907439
+
+	/// Last 12 complete months.
+	measure 'Median Annual Rent (12M)' = CALCULATE ( [Median Annual Rent], dim_date[period] = "Last 12 months" )
+		formatString: "AED "#,0
+		lineageTag: 5122c599-42a7-4c92-8ab5-fa2ca1411211
+
+	/// Matches the SQL definition.
+	measure 'Gross Rental Yield (12M)' = CALCULATE ( [Gross Rental Yield], dim_date[period] = "Last 12 months" )
+		formatString: 0.00%
+		lineageTag: bf00a71f-8a49-40aa-8257-21c34bce3bff
+
+	/// Blank below 30 contracts.
+	measure 'Area Median Rent (12M)' = IF ( [Rent Contracts (12M)] >= 30, [Median Annual Rent (12M)] )
+		formatString: "AED "#,0
+		lineageTag: 29d0b53f-d0a0-45b2-b42d-3d43dacc9214
+
+	column month
+		dataType: dateTime
+		isHidden
+		formatString: mmm yyyy
+		lineageTag: 2ad6663b-d1b0-4292-9a77-cca6c0af52e2
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column area_key
+		dataType: string
+		isHidden
+		lineageTag: a7a55206-f0f7-496e-b72c-645d3251d5d2
+		summarizeBy: none
+		sourceColumn: area_key
+
+	column home_type
+		dataType: string
+		isHidden
+		lineageTag: 13b14b98-f989-4995-9f0f-d38541d61cbd
+		summarizeBy: none
+		sourceColumn: home_type
+
+	column bedrooms
+		dataType: int64
+		isHidden
+		lineageTag: b6e36e54-5d59-44fb-b244-1c3c709b2bf2
+		summarizeBy: none
+		sourceColumn: bedrooms
+
+	column band
+		dataType: string
+		isHidden
+		lineageTag: fabe80d9-dfd2-4487-9737-a6cb5b27716d
+		summarizeBy: none
+		sourceColumn: band
+
+	column annual_aed
+		dataType: double
+		lineageTag: f4e68afb-7890-4ad4-9eca-0d20dea322a8
+		summarizeBy: none
+		sourceColumn: annual_aed
+
+	column renewal
+		dataType: int64
+		lineageTag: 257e01e3-09fc-4757-a65b-222185f92cd6
+		summarizeBy: none
+		sourceColumn: renewal
+
+	column rent_ok
+		dataType: boolean
+		lineageTag: 129b0e3f-a3e8-47b3-af3b-b8c5f8a24b33
+		summarizeBy: none
+		sourceColumn: rent_ok
+
+	partition fact_rent = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\fact_rent.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"month", type date}, {"area_key", type text}, {"home_type", type text}, {"bedrooms", Int64.Type}, {"band", type text}, {"annual_aed", type number}, {"renewal", Int64.Type}, {"rent_ok", type logical}})
+				in
+				    Typed
+

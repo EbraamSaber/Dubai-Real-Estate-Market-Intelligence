@@ -2,54 +2,131 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "method_01",
   "position": {
-    "x": 960,
-    "y": 0,
+    "x": 20,
+    "y": 80,
     "z": 100,
-    "width": 320,
-    "height": 66,
+    "width": 410,
+    "height": 540,
     "tabOrder": 100
   },
   "visual": {
-    "visualType": "image",
+    "visualType": "textbox",
     "drillFilterOtherVisuals": true,
     "objects": {
       "general": [
         {
           "properties": {
-            "imageUrl": {
-              "expr": {
-                "ResourcePackageItem": {
-                  "PackageName": "RegisteredResources",
-                  "PackageType": 1,
-                  "ItemName": "downtown_night.jpg"
-                }
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Sources",
+                    "textStyle": {
+                      "fontSize": "13pt",
+                      "color": "#f8f7f3",
+                      "fontFamily": "Georgia"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Sales: Dubai Real Estate Data (dubairealestatedata.com), based on Dubai Land Department open data. Dubai Open Data Licence.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#f8f7f3"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Rents and sales cross-check: Data Dubai (datadubai.ae), from Dubai Land Department open data. CC BY 4.0 as stated by the publisher.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#f8f7f3"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Official bulk files could not be reached, so these republications are used.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#f8f7f3"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Scope",
+                    "textStyle": {
+                      "fontSize": "13pt",
+                      "color": "#f8f7f3",
+                      "fontFamily": "Georgia"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Residential apartments and villas only. Villas may include townhouses. No commercial property, land, hotel units or labour camps.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#f8f7f3"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Period in this report: January 2015 to November 2026.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#f8f7f3"
+                    }
+                  }
+                ]
               }
-            }
-          }
-        }
-      ],
-      "imageScaling": [
-        {
-          "properties": {
-            "imageScalingType": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Fill'"
-                }
-              }
-            }
+            ]
           }
         }
       ]
     },
     "visualContainerObjects": {
-      "title": [
+      "background": [
         {
           "properties": {
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0f2438'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "22D"
                 }
               }
             }

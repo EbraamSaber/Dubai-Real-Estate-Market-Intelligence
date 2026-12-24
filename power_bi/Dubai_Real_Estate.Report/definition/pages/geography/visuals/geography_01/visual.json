@@ -1,40 +1,60 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "geography_01",
   "position": {
-    "x": 960,
-    "y": 0,
+    "x": 20,
+    "y": 72,
     "z": 100,
-    "width": 320,
-    "height": 66,
+    "height": 62,
+    "width": 403,
     "tabOrder": 100
   },
   "visual": {
-    "visualType": "image",
-    "drillFilterOtherVisuals": true,
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_home_type"
+                    }
+                  },
+                  "Property": "home_type"
+                }
+              },
+              "queryRef": "dim_home_type.home_type",
+              "nativeQueryRef": "home_type",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
     "objects": {
-      "general": [
+      "data": [
         {
           "properties": {
-            "imageUrl": {
+            "mode": {
               "expr": {
-                "ResourcePackageItem": {
-                  "PackageName": "RegisteredResources",
-                  "PackageType": 1,
-                  "ItemName": "marina.jpg"
+                "Literal": {
+                  "Value": "'Dropdown'"
                 }
               }
             }
           }
         }
       ],
-      "imageScaling": [
+      "header": [
         {
           "properties": {
-            "imageScalingType": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "'Fill'"
+                  "Value": "false"
                 }
               }
             }
@@ -49,13 +69,21 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Home type'"
                 }
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

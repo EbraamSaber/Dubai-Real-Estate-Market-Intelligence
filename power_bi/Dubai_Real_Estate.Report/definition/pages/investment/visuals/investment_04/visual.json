@@ -1,17 +1,16 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "investment_04",
   "position": {
-    "x": 846,
-    "y": 72,
+    "x": 20,
+    "y": 140,
     "z": 400,
-    "width": 403,
-    "height": 62,
+    "height": 290,
+    "width": 1240,
     "tabOrder": 400
   },
   "visual": {
-    "visualType": "slicer",
-    "drillFilterOtherVisuals": true,
+    "visualType": "tableEx",
     "query": {
       "queryState": {
         "Values": {
@@ -21,33 +20,161 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
+                      "Entity": "dim_area"
+                    }
+                  },
+                  "Property": "area"
+                }
+              },
+              "queryRef": "dim_area.area",
+              "nativeQueryRef": "area"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_home_type"
+                    }
+                  },
+                  "Property": "home_type"
+                }
+              },
+              "queryRef": "dim_home_type.home_type",
+              "nativeQueryRef": "home_type"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
                       "Entity": "area_score"
                     }
                   },
-                  "Property": "cluster_name"
+                  "Property": "Opportunity Score"
                 }
               },
-              "queryRef": "area_score.cluster_name",
-              "nativeQueryRef": "cluster_name"
+              "queryRef": "area_score.Opportunity Score",
+              "nativeQueryRef": "Opportunity Score"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "area_score"
+                    }
+                  },
+                  "Property": "rank"
+                }
+              },
+              "queryRef": "area_score.rank",
+              "nativeQueryRef": "rank"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "area_score"
+                    }
+                  },
+                  "Property": "rank_p05"
+                }
+              },
+              "queryRef": "area_score.rank_p05",
+              "nativeQueryRef": "rank_p05"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "area_score"
+                    }
+                  },
+                  "Property": "rank_p95"
+                }
+              },
+              "queryRef": "area_score.rank_p95",
+              "nativeQueryRef": "rank_p95"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "area_score"
+                    }
+                  },
+                  "Property": "rank_6m_earlier"
+                }
+              },
+              "queryRef": "area_score.rank_6m_earlier",
+              "nativeQueryRef": "rank_6m_earlier"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "area_score"
+                    }
+                  },
+                  "Property": "Area Gross Yield %"
+                }
+              },
+              "queryRef": "area_score.Area Gross Yield %",
+              "nativeQueryRef": "Area Gross Yield %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "area_score"
+                    }
+                  },
+                  "Property": "Area Price Growth %"
+                }
+              },
+              "queryRef": "area_score.Area Price Growth %",
+              "nativeQueryRef": "Area Price Growth %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "area_score"
+                    }
+                  },
+                  "Property": "Area Rent Growth %"
+                }
+              },
+              "queryRef": "area_score.Area Rent Growth %",
+              "nativeQueryRef": "Area Rent Growth %"
             }
           ]
         }
-      }
-    },
-    "objects": {
-      "data": [
-        {
-          "properties": {
-            "mode": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Dropdown'"
-                }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "area_score"
+                  }
+                },
+                "Property": "Opportunity Score"
               }
-            }
+            },
+            "direction": "Descending"
           }
-        }
-      ]
+        ]
+      }
     },
     "visualContainerObjects": {
       "title": [
@@ -63,13 +190,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cluster profile'"
+                  "Value": "'Opportunity Score and its inputs (score 0 to 100; yield and growth in %)'"
                 }
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

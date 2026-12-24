@@ -1,0 +1,48 @@
+relationship fact_sale_month_dim_date
+	fromColumn: fact_sale.month
+	toColumn: dim_date.month
+
+relationship fact_sale_area_key_dim_area
+	fromColumn: fact_sale.area_key
+	toColumn: dim_area.area_key
+
+relationship fact_sale_home_type_dim_home_type
+	fromColumn: fact_sale.home_type
+	toColumn: dim_home_type.home_type
+
+relationship fact_sale_bedrooms_dim_bedrooms
+	fromColumn: fact_sale.bedrooms
+	toColumn: dim_bedrooms.bedrooms
+
+relationship fact_sale_band_dim_band
+	fromColumn: fact_sale.band
+	toColumn: dim_band.band
+
+relationship fact_rent_month_dim_date
+	fromColumn: fact_rent.month
+	toColumn: dim_date.month
+
+relationship fact_rent_area_key_dim_area
+	fromColumn: fact_rent.area_key
+	toColumn: dim_area.area_key
+
+relationship fact_rent_home_type_dim_home_type
+	fromColumn: fact_rent.home_type
+	toColumn: dim_home_type.home_type
+
+relationship fact_rent_bedrooms_dim_bedrooms
+	fromColumn: fact_rent.bedrooms
+	toColumn: dim_bedrooms.bedrooms
+
+relationship fact_rent_band_dim_band
+	fromColumn: fact_rent.band
+	toColumn: dim_band.band
+
+relationship area_score_area_key_dim_area
+	fromColumn: area_score.area_key
+	toColumn: dim_area.area_key
+
+relationship area_score_home_type_dim_home_type
+	fromColumn: area_score.home_type
+	toColumn: dim_home_type.home_type
+

@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "rental_07",
   "position": {
-    "x": 433,
+    "x": 846,
     "y": 140,
     "z": 700,
     "width": 403,
@@ -24,11 +24,11 @@
                       "Entity": "fact_rent"
                     }
                   },
-                  "Property": "Median Annual Rent (12M)"
+                  "Property": "Gross Rental Yield (12M)"
                 }
               },
-              "queryRef": "fact_rent.Median Annual Rent (12M)",
-              "nativeQueryRef": "Median Annual Rent (12M)"
+              "queryRef": "fact_rent.Gross Rental Yield (12M)",
+              "nativeQueryRef": "Gross Rental Yield (12M)"
             }
           ]
         }

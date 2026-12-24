@@ -2,38 +2,34 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "rental_11",
   "position": {
-    "x": 20,
+    "x": 450,
     "y": 474,
     "z": 1100,
-    "width": 420,
+    "width": 380,
     "height": 236,
     "tabOrder": 1100
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "tableEx",
     "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
-        "Category": {
+        "Values": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_area"
+                      "Entity": "dim_bedrooms"
                     }
                   },
-                  "Property": "area"
+                  "Property": "bedroom_label"
                 }
               },
-              "queryRef": "dim_area.area",
-              "nativeQueryRef": "area"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
+              "queryRef": "dim_bedrooms.bedroom_label",
+              "nativeQueryRef": "bedroom_label"
+            },
             {
               "field": {
                 "Measure": {
@@ -42,32 +38,42 @@
                       "Entity": "fact_rent"
                     }
                   },
-                  "Property": "Area Median Rent (12M)"
+                  "Property": "Rent Contracts (12M)"
                 }
               },
-              "queryRef": "fact_rent.Area Median Rent (12M)",
-              "nativeQueryRef": "Area Median Rent (12M)"
+              "queryRef": "fact_rent.Rent Contracts (12M)",
+              "nativeQueryRef": "Rent Contracts (12M)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_rent"
+                    }
+                  },
+                  "Property": "Median Annual Rent (12M)"
+                }
+              },
+              "queryRef": "fact_rent.Median Annual Rent (12M)",
+              "nativeQueryRef": "Median Annual Rent (12M)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_rent"
+                    }
+                  },
+                  "Property": "Gross Rental Yield (12M)"
+                }
+              },
+              "queryRef": "fact_rent.Gross Rental Yield (12M)",
+              "nativeQueryRef": "Gross Rental Yield (12M)"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "fact_rent"
-                  }
-                },
-                "Property": "Area Median Rent (12M)"
-              }
-            },
-            "direction": "Descending"
-          }
-        ],
-        "isDefaultSort": false
       }
     },
     "visualContainerObjects": {
@@ -84,7 +90,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Median annual rent by area (30+ contracts)'"
+                  "Value": "'By bedrooms, last 12 months'"
                 }
               }
             }

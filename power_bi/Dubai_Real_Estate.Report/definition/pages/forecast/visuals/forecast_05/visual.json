@@ -2,138 +2,62 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "forecast_05",
   "position": {
-    "x": 20,
+    "x": 970,
     "y": 448,
     "z": 500,
-    "width": 940,
+    "width": 290,
     "height": 262,
     "tabOrder": 500
   },
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "textbox",
     "drillFilterOtherVisuals": true,
-    "query": {
-      "queryState": {
-        "Values": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "forecast_test"
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "How to read this",
+                    "textStyle": {
+                      "fontSize": "13pt",
+                      "color": "#f8f7f3",
+                      "fontFamily": "Georgia"
                     }
-                  },
-                  "Property": "metric"
-                }
+                  }
+                ]
               },
-              "queryRef": "forecast_test.metric",
-              "nativeQueryRef": "metric"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "forecast_test"
+              {
+                "textRuns": [
+                  {
+                    "value": "A forecast is published only if it beat a 'no change' guess on two separate past periods and typically missed by 10% or less.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#f8f7f3"
                     }
-                  },
-                  "Property": "series"
-                }
+                  }
+                ]
               },
-              "queryRef": "forecast_test.series",
-              "nativeQueryRef": "series"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "forecast_test"
+              {
+                "textRuns": [
+                  {
+                    "value": "Only 7 of 40 tests passed. With this many tests, some passes may be luck. Forecasts are not guarantees.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#f8f7f3"
                     }
-                  },
-                  "Property": "horizon"
-                }
-              },
-              "queryRef": "forecast_test.horizon",
-              "nativeQueryRef": "horizon"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "forecast_test"
-                    }
-                  },
-                  "Property": "model"
-                }
-              },
-              "queryRef": "forecast_test.model",
-              "nativeQueryRef": "model"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "forecast_test"
-                    }
-                  },
-                  "Property": "test_mae"
-                }
-              },
-              "queryRef": "forecast_test.test_mae",
-              "nativeQueryRef": "test_mae"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "forecast_test"
-                    }
-                  },
-                  "Property": "naive_test_mae"
-                }
-              },
-              "queryRef": "forecast_test.naive_test_mae",
-              "nativeQueryRef": "naive_test_mae"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "forecast_test"
-                    }
-                  },
-                  "Property": "test_mape"
-                }
-              },
-              "queryRef": "forecast_test.test_mape",
-              "nativeQueryRef": "test_mape"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "forecast_test"
-                    }
-                  },
-                  "Property": "verdict"
-                }
-              },
-              "queryRef": "forecast_test.verdict",
-              "nativeQueryRef": "verdict"
-            }
-          ]
+                  }
+                ]
+              }
+            ]
+          }
         }
-      }
+      ]
     },
     "visualContainerObjects": {
-      "title": [
+      "background": [
         {
           "properties": {
             "show": {
@@ -143,10 +67,21 @@
                 }
               }
             },
-            "text": {
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0f2438'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "'Backtest results on unseen months'"
+                  "Value": "22D"
                 }
               }
             }

@@ -1,20 +1,19 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "investment_05",
   "position": {
     "x": 20,
-    "y": 140,
+    "y": 438,
     "z": 500,
-    "width": 1240,
-    "height": 290,
+    "height": 272,
+    "width": 520,
     "tabOrder": 500
   },
   "visual": {
-    "visualType": "tableEx",
-    "drillFilterOtherVisuals": true,
+    "visualType": "scatterChart",
     "query": {
       "queryState": {
-        "Values": {
+        "Category": {
           "projections": [
             {
               "field": {
@@ -28,8 +27,13 @@
                 }
               },
               "queryRef": "dim_area.area",
-              "nativeQueryRef": "area"
-            },
+              "nativeQueryRef": "area",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
             {
               "field": {
                 "Column": {
@@ -43,7 +47,11 @@
               },
               "queryRef": "dim_home_type.home_type",
               "nativeQueryRef": "home_type"
-            },
+            }
+          ]
+        },
+        "X": {
+          "projections": [
             {
               "field": {
                 "Measure": {
@@ -52,68 +60,17 @@
                       "Entity": "area_score"
                     }
                   },
-                  "Property": "Opportunity Score"
+                  "Property": "Area Price Growth %"
                 }
               },
-              "queryRef": "area_score.Opportunity Score",
-              "nativeQueryRef": "Opportunity Score"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "area_score"
-                    }
-                  },
-                  "Property": "rank"
-                }
-              },
-              "queryRef": "area_score.rank",
-              "nativeQueryRef": "rank"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "area_score"
-                    }
-                  },
-                  "Property": "rank_p05"
-                }
-              },
-              "queryRef": "area_score.rank_p05",
-              "nativeQueryRef": "rank_p05"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "area_score"
-                    }
-                  },
-                  "Property": "rank_p95"
-                }
-              },
-              "queryRef": "area_score.rank_p95",
-              "nativeQueryRef": "rank_p95"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "area_score"
-                    }
-                  },
-                  "Property": "rank_6m_earlier"
-                }
-              },
-              "queryRef": "area_score.rank_6m_earlier",
-              "nativeQueryRef": "rank_6m_earlier"
-            },
+              "queryRef": "area_score.Area Price Growth %",
+              "nativeQueryRef": "Area Price Growth %",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
             {
               "field": {
                 "Measure": {
@@ -127,56 +84,96 @@
               },
               "queryRef": "area_score.Area Gross Yield %",
               "nativeQueryRef": "Area Gross Yield %"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "area_score"
-                    }
-                  },
-                  "Property": "Area Price Growth %"
-                }
-              },
-              "queryRef": "area_score.Area Price Growth %",
-              "nativeQueryRef": "Area Price Growth %"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "area_score"
-                    }
-                  },
-                  "Property": "Area Rent Growth %"
-                }
-              },
-              "queryRef": "area_score.Area Rent Growth %",
-              "nativeQueryRef": "Area Rent Growth %"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "area_score"
-                  }
-                },
-                "Property": "Opportunity Score"
-              }
-            },
-            "direction": "Descending"
-          }
-        ],
-        "isDefaultSort": false
       }
+    },
+    "objects": {
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#338ced'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_home_type"
+                          }
+                        },
+                        "Property": "home_type"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Apartment'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#f47230'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_home_type"
+                          }
+                        },
+                        "Property": "home_type"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Villa'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -192,13 +189,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Opportunity Score and its inputs (score 0 to 100; yield and growth in %)'"
+                  "Value": "'Price growth (across) against gross yield (up), %'"
                 }
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

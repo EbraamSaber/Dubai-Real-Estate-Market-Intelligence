@@ -1,17 +1,16 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "forecast_02",
   "position": {
-    "x": 20,
+    "x": 640,
     "y": 72,
     "z": 200,
-    "width": 610,
     "height": 62,
+    "width": 610,
     "tabOrder": 200
   },
   "visual": {
     "visualType": "slicer",
-    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
         "Values": {
@@ -24,11 +23,12 @@
                       "Entity": "forecast_line"
                     }
                   },
-                  "Property": "metric"
+                  "Property": "series"
                 }
               },
-              "queryRef": "forecast_line.metric",
-              "nativeQueryRef": "metric"
+              "queryRef": "forecast_line.series",
+              "nativeQueryRef": "series",
+              "active": true
             }
           ]
         }
@@ -42,6 +42,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "header": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -63,13 +76,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Measure'"
+                  "Value": "'Series'"
                 }
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

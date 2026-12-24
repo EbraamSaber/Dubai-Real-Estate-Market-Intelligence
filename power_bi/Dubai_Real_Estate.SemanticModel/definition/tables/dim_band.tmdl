@@ -1,0 +1,18 @@
+table dim_band
+	lineageTag: 0568fad1-43b9-43a5-b529-576f68307842
+
+	column band
+		dataType: string
+		lineageTag: e0d50f96-1228-4540-9b86-84dd78a8aafd
+		summarizeBy: none
+		sourceColumn: band
+
+	partition dim_band = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\dim_band.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"band", type text}})
+				in
+				    Typed
+

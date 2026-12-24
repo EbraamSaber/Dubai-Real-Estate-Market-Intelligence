@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "rental_12",
   "position": {
-    "x": 450,
+    "x": 840,
     "y": 474,
     "z": 1200,
-    "width": 380,
+    "width": 420,
     "height": 236,
     "tabOrder": 1200
   },
@@ -21,14 +21,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_bedrooms"
+                      "Entity": "dim_home_type"
                     }
                   },
-                  "Property": "bedroom_label"
+                  "Property": "home_type"
                 }
               },
-              "queryRef": "dim_bedrooms.bedroom_label",
-              "nativeQueryRef": "bedroom_label"
+              "queryRef": "dim_home_type.home_type",
+              "nativeQueryRef": "home_type"
             },
             {
               "field": {
@@ -90,7 +90,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'By bedrooms, last 12 months'"
+                  "Value": "'Apartments and villas, last 12 months'"
                 }
               }
             }

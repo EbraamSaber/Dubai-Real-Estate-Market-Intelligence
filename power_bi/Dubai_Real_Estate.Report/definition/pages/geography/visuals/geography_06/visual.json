@@ -1,20 +1,19 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "geography_06",
   "position": {
-    "x": 645,
-    "y": 140,
+    "x": 20,
+    "y": 518,
     "z": 600,
-    "width": 615,
-    "height": 370,
+    "height": 150,
+    "width": 1240,
     "tabOrder": 600
   },
   "visual": {
-    "visualType": "shapeMap",
-    "drillFilterOtherVisuals": true,
+    "visualType": "tableEx",
     "query": {
       "queryState": {
-        "Category": {
+        "Values": {
           "projections": [
             {
               "field": {
@@ -29,11 +28,77 @@
               },
               "queryRef": "dim_area.area",
               "nativeQueryRef": "area"
-            }
-          ]
-        },
-        "Value": {
-          "projections": [
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_area"
+                    }
+                  },
+                  "Property": "map_kind"
+                }
+              },
+              "queryRef": "dim_area.map_kind",
+              "nativeQueryRef": "map_kind"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_sale"
+                    }
+                  },
+                  "Property": "Sales (12M)"
+                }
+              },
+              "queryRef": "fact_sale.Sales (12M)",
+              "nativeQueryRef": "Sales (12M)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_sale"
+                    }
+                  },
+                  "Property": "Area Median Price (12M)"
+                }
+              },
+              "queryRef": "fact_sale.Area Median Price (12M)",
+              "nativeQueryRef": "Area Median Price (12M)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_sale"
+                    }
+                  },
+                  "Property": "Area Price per Sq Ft (12M)"
+                }
+              },
+              "queryRef": "fact_sale.Area Price per Sq Ft (12M)",
+              "nativeQueryRef": "Area Price per Sq Ft (12M)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_rent"
+                    }
+                  },
+                  "Property": "Area Median Rent (12M)"
+                }
+              },
+              "queryRef": "fact_rent.Area Median Rent (12M)",
+              "nativeQueryRef": "Area Median Rent (12M)"
+            },
             {
               "field": {
                 "Measure": {
@@ -50,49 +115,24 @@
             }
           ]
         }
-      }
-    },
-    "objects": {
-      "shape": [
-        {
-          "properties": {
-            "map": {
-              "geoJson": {
-                "type": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'packaged'"
-                    }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_sale"
                   }
                 },
-                "name": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'dubai_areas.json'"
-                    }
-                  }
-                },
-                "content": {
-                  "expr": {
-                    "ResourcePackageItem": {
-                      "PackageName": "RegisteredResources",
-                      "PackageType": 1,
-                      "ItemName": "dubai_areas.json"
-                    }
-                  }
-                }
+                "Property": "Sales (12M)"
               }
             },
-            "projectionEnum": {
-              "expr": {
-                "Literal": {
-                  "Value": "'mercator'"
-                }
-              }
-            }
+            "direction": "Descending"
           }
-        }
-      ]
+        ]
+      }
     },
     "visualContainerObjects": {
       "title": [
@@ -108,13 +148,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Gross rental yield, last 12 months'"
+                  "Value": "'Area figures, including areas that are not on the map'"
                 }
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

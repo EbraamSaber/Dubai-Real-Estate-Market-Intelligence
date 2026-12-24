@@ -12,7 +12,7 @@ import shutil
 from pathlib import Path
 
 import pyarrow.parquet as pq
-from PIL import Image, ImageOps
+from PIL import Image, ImageOps, ImageStat
 from shapely.geometry import mapping, shape
 from shapely.geometry.polygon import orient
 
@@ -21,7 +21,8 @@ DATA = ROOT / "data" / "processed" / "powerbi"
 OUT = ROOT / "power_bi"
 NAME = "Dubai_Real_Estate"
 SCHEMA = "https://developer.microsoft.com/json-schemas/fabric"
-NAVY, CREAM, GOLD, BLUE, ORANGE = "#0f2438", "#f8f7f3", "#c9a45c", "#257de0", "#f47230"
+# blue is one step lighter than on the light website, so that it reads on dark translucent panels
+NAVY, CREAM, MIST, GOLD, BLUE, ORANGE = "#0f2438", "#f8f7f3", "#c8d1db", "#c9a45c", "#338ced", "#f47230"
 THEME = OUT / "theme" / "DubaiPremium.json"
 MAP_FILE = "dubai_areas.json"
 BANNERS = {"overview": "skyline", "sales": "businessbay", "rental": "jlt", "investment": "creek",
@@ -77,7 +78,7 @@ MEASURES = {
         ("Median Sale Price", "CALCULATE ( MEDIAN ( fact_sale[price_aed] ), fact_sale[price_ok] = TRUE () )", '"AED "#,0', "Median recorded sale price."),
         ("Median Price per Sq Ft", "CALCULATE ( MEDIAN ( fact_sale[price_psf] ), fact_sale[psf_ok] = TRUE () )", '"AED "#,0', "Not comparable across years for villas."),
         ("Off-plan Share", 'DIVIDE ( CALCULATE ( COUNTROWS ( fact_sale ), fact_sale[reg_type] = "Off-Plan" ), COUNTROWS ( fact_sale ) )', "0.0%", "Off-plan sales over all sales."),
-        ("Median Price Change YoY", 'VAR Now = CALCULATE ( [Median Sale Price], dim_date[period] = "Last 12 months" )\nVAR Before = CALCULATE ( [Median Sale Price], dim_date[period] = "Previous 12 months" )\nRETURN DIVIDE ( Now - Before, Before )', "+0.0%;-0.0%", "Headline median change. Not mix-adjusted; the score page holds the like-for-like figure."),
+        ("Median Price Change YoY", 'VAR CurrentValue = CALCULATE ( [Median Sale Price], dim_date[period] = "Last 12 months" )\nVAR PriorValue = CALCULATE ( [Median Sale Price], dim_date[period] = "Previous 12 months" )\nRETURN DIVIDE ( CurrentValue - PriorValue, PriorValue )', "+0.0%;-0.0%", "Headline median change. Not mix-adjusted; the score page holds the like-for-like figure."),
         ("Sales (12M)", last12("Sales"), "#,0", "Last 12 complete months."),
         ("Sales Value (12M)", last12("Sales Value"), '"AED "#,0,,,.0"bn"', "Last 12 complete months."),
         ("Median Sale Price (12M)", last12("Median Sale Price"), '"AED "#,0', "Last 12 complete months."),
@@ -106,8 +107,8 @@ MEASURES = {
         ("Area Volatility %", "AVERAGE ( area_score[volatility_pct] )", "0.0", "Monthly price volatility, 36 months."),
     ],
     "forecast_line": [
-        ("Actual", "AVERAGE ( forecast_line[actual] )", "#,0", "Recorded monthly value."),
-        ("Forecast", "AVERAGE ( forecast_line[forecast] )", "#,0", "Only series that passed backtests."),
+        ("Actual Value", "AVERAGE ( forecast_line[actual] )", "#,0", "Recorded monthly value."),
+        ("Forecast Value", "AVERAGE ( forecast_line[forecast] )", "#,0", "Only series that passed backtests."),
         ("Forecast Low (80%)", "AVERAGE ( forecast_line[low_80] )", "#,0", "From past errors."),
         ("Forecast High (80%)", "AVERAGE ( forecast_line[high_80] )", "#,0", "From past errors."),
     ],
@@ -227,7 +228,7 @@ def series_colours(column: str, colours: dict[str, str]) -> dict:
 
 
 HOMES = series_colours("dim_home_type[home_type]", {"Apartment": BLUE, "Villa": ORANGE})
-STATUS = series_colours("fact_sale[reg_type]", {"Off-Plan": GOLD, "Ready": NAVY})
+STATUS = series_colours("fact_sale[reg_type]", {"Off-Plan": GOLD, "Ready": MIST})
 
 
 def only(column: str, value: str) -> dict:
@@ -243,33 +244,40 @@ def resource(name: str) -> dict:
     return {"expr": {"ResourcePackageItem": {"PackageName": "RegisteredResources", "PackageType": 1, "ItemName": name}}}
 
 
-def textbox(x: int, y: int, w: int, h: int, paragraphs: list[tuple[str, str]], colour: str = NAVY,
-            fill: str | None = None) -> dict:
+def panel(fill: str, transparency: int) -> list:
+    return [{"properties": {"show": literal("true"), "color": solid(fill), "transparency": literal(f"{transparency}D")}}]
+
+
+def textbox(x: int, y: int, w: int, h: int, paragraphs: list[tuple[str, str]], transparency: int = 22) -> dict:
     content = []
     for text, size in paragraphs:
-        style = {"fontSize": size, "color": colour}
+        style = {"fontSize": size, "color": CREAM}
         if size in ("18pt", "13pt"):
             style["fontFamily"] = "Georgia"
         content.append({"textRuns": [{"value": text, "textStyle": style}]})
     body = {"visualType": "textbox", "drillFilterOtherVisuals": True,
             "objects": {"general": [{"properties": {"paragraphs": content}}]}}
-    if fill:
-        body["visualContainerObjects"] = {"background": [{"properties": {
-            "show": literal("true"), "color": solid(fill), "transparency": literal("0D")}}]}
+    body["visualContainerObjects"] = {"background": panel(NAVY, transparency)}
     return {"position": {"x": x, "y": y, "z": 0, "width": w, "height": h, "tabOrder": 0}, "visual": body}
 
 
-def header(page: str, title: str, question: str) -> list:
-    """Navy title band with a photograph of Dubai at its right end."""
-    picture = visual("image", 960, 0, 320, 66, objects={
-        "general": [{"properties": {"imageUrl": resource(f"{BANNERS[page]}.jpg")}}],
-        "imageScaling": [{"properties": {"imageScalingType": text_literal("Fill")}}]})
-    return [textbox(0, 0, 960, 66, [(title, "18pt"), (question, "9pt")], colour=CREAM, fill=NAVY), picture]
+def header(title: str, question: str) -> list:
+    """Title band; the photograph behind it is the page background."""
+    return [textbox(0, 0, 960, 66, [(title, "18pt"), (question, "9pt")], transparency=35)]
+
+
+def background(page: str) -> dict:
+    name = f"{BANNERS[page]}.jpg"
+    return {"background": [{"properties": {
+        "image": {"image": {"name": text_literal(name), "url": resource(name), "scaling": text_literal("Fill")}},
+        "color": solid(NAVY), "transparency": literal("0D")}}],
+        "outspace": [{"properties": {"color": solid("#0b1622"), "transparency": literal("0D")}}]}
 
 
 def slicers(*specs: tuple[str, str], y: int = 72) -> list:
     width = 1240 // len(specs)
-    mode = {"data": [{"properties": {"mode": text_literal("Dropdown")}}]}
+    mode = {"data": [{"properties": {"mode": text_literal("Dropdown")}}],
+            "header": [{"properties": {"show": literal("false")}}]}  # the title already names the field
     return [visual("slicer", 20 + i * width, y, width - 10, 62, title, objects=mode, Values=[spec])
             for i, (title, spec) in enumerate(specs)]
 
@@ -286,7 +294,10 @@ def cards(measures: list[str], y: int = 140) -> list:
 
 def trend(x: int, y: int, w: int, h: int, title: str, measure: str, kind: str = "lineChart",
           series: str = "dim_home_type[home_type]", colours: dict = HOMES) -> dict:
-    return visual(kind, x, y, w, h, title, objects=colours, Category=["dim_date[month]"], Series=[series], Y=[measure])
+    objects = dict(colours)
+    if "[Sales Value]" in measure:  # the number format already scales to billions
+        objects["valueAxis"] = [{"properties": {"labelDisplayUnits": literal("1D")}}]
+    return visual(kind, x, y, w, h, title, objects=objects, Category=["dim_date[month]"], Series=[series], Y=[measure])
 
 
 def ranking(x: int, y: int, w: int, h: int, title: str, measure: str) -> dict:
@@ -296,22 +307,26 @@ def ranking(x: int, y: int, w: int, h: int, title: str, measure: str) -> dict:
 def shape_map(x: int, y: int, w: int, h: int, title: str, measure: str) -> dict:
     packaged = {"geoJson": {"type": text_literal("packaged"), "name": text_literal(MAP_FILE),
                             "content": resource(MAP_FILE)}}
-    return visual("shapeMap", x, y, w, h, title, objects={"shape": [{"properties": {
+    out = visual("shapeMap", x, y, w, h, title, objects={"shape": [{"properties": {
         "map": packaged, "projectionEnum": text_literal("mercator")}}]},
         Category=["dim_area[area]"], Value=[measure])
+    box = out["visual"]["visualContainerObjects"]
+    box["background"] = panel(CREAM, 15)
+    box["title"][0]["properties"]["fontColor"] = solid(NAVY)
+    return out
 
 
 def credits() -> str:
     used = set(BANNERS.values())
     photos = json.loads((ROOT / "shared" / "assets" / "images.json").read_text(encoding="utf-8"))
-    return "Header photographs (Wikimedia Commons, cropped): " + "; ".join(
+    return "Background photographs (Wikimedia Commons, cropped and darkened): " + "; ".join(
         f"{p['subject']} by {p['artist']}, {p['licence']}" for p in photos if p["id"] in used) + "."
 
 
 def pages() -> list[tuple[str, str, list]]:
     meta = json.loads((ROOT / "shared" / "data" / "meta.json").read_text(encoding="utf-8"))
     coverage = meta["map"]
-    overview = [*header("overview", "Executive Market Overview",
+    overview = [*header("Executive Market Overview",
                         "How active is the market, and what do homes cost to buy and rent? Cards show December 2025 to November 2026."),
                 *slicers(SHARED[1], SHARED[2], SHARED[3], SHARED[4]),
                 *cards(["fact_sale.[Sales (12M)]", "fact_sale.[Sales Value (12M)]", "fact_sale.[Median Sale Price (12M)]",
@@ -321,7 +336,7 @@ def pages() -> list[tuple[str, str, list]]:
                 ranking(820, 236, 440, 472, "Areas by sales, last 12 months", "fact_sale.[Sales (12M)]"),
                 trend(20, 480, 390, 228, "Median sale price (AED)", "fact_sale.[Median Sale Price]"),
                 trend(420, 480, 390, 228, "Median annual rent (AED)", "fact_rent.[Median Annual Rent]")]
-    sales = [*header("sales", "Sales Analysis", "How do activity and prices differ by month, home type, area and ready or off-plan?"),
+    sales = [*header("Sales Analysis", "How do activity and prices differ by month, home type, area and ready or off-plan?"),
              *slicers(*SHARED),
              trend(20, 140, 620, 200, "Homes sold per month", "fact_sale.[Sales]"),
              trend(650, 140, 610, 200, "Sales value per month (AED)", "fact_sale.[Sales Value]", "columnChart"),
@@ -335,7 +350,7 @@ def pages() -> list[tuple[str, str, list]]:
              visual("tableEx", 650, 546, 610, 164, "By area, last 12 months", sort="fact_sale.[Sales (12M)]",
                     Values=["dim_area[area]", "fact_sale.[Sales (12M)]", "fact_sale.[Area Median Price (12M)]",
                             "fact_sale.[Median Price Change YoY]", "fact_sale.[Off-plan Share (12M)]"])]
-    rental = [*header("rental", "Rental Analysis", "What do homes rent for, how are rents moving, and what gross yield do they imply?"),
+    rental = [*header("Rental Analysis", "What do homes rent for, how are rents moving, and what gross yield do they imply?"),
               *slicers(*SHARED[:4]),
               *cards(["fact_rent.[Rent Contracts (12M)]", "fact_rent.[Median Annual Rent (12M)]",
                       "fact_rent.[Gross Rental Yield (12M)]"]),
@@ -348,7 +363,7 @@ def pages() -> list[tuple[str, str, list]]:
               visual("tableEx", 840, 474, 420, 236, "Apartments and villas, last 12 months",
                      Values=["dim_home_type[home_type]", "fact_rent.[Rent Contracts (12M)]",
                              "fact_rent.[Median Annual Rent (12M)]", "fact_rent.[Gross Rental Yield (12M)]"])]
-    investment = [*header("investment", "Investment Opportunities",
+    investment = [*header("Investment Opportunities",
                           "A shortlist aid, not a promise of returns. Blank score means insufficient data. Villa rankings are unstable."),
                   *slicers(("Home type", "dim_home_type[home_type]"), ("Area", "dim_area[area]"),
                            ("Cluster profile", "area_score[cluster_name]")),
@@ -365,7 +380,7 @@ def pages() -> list[tuple[str, str, list]]:
                   visual("tableEx", 900, 438, 360, 272, "Ranking sensitivity (1 = same order)",
                          Values=["score_sensitivity[scenario]", "score_sensitivity[spearman]",
                                  "score_sensitivity[max_rank_move]"])]
-    geography = [*header("geography", "Dubai Geographic Analysis",
+    geography = [*header("Dubai Geographic Analysis",
                          "Where are prices and yields highest? Select a shape to filter the table. Darker blue is higher."),
                  *slicers(("Home type", "dim_home_type[home_type]"), ("Area", "dim_area[area]"),
                           ("Bedrooms", "dim_bedrooms[bedroom_label]")),
@@ -382,12 +397,12 @@ def pages() -> list[tuple[str, str, list]]:
                      "Shapes are OpenStreetMap boundaries or residential outlines (\u00a9 OpenStreetMap contributors, ODbL); "
                      f"outlines are not official boundaries. {coverage['point']} point-only and {coverage['unmapped']} "
                      "unmapped areas appear in the table only.", "9pt")])]
-    forecasting = [*header("forecast", "Forecasts and Backtests",
+    forecasting = [*header("Forecasts and Backtests",
                            "Recorded values, forecasts that passed backtests, and how every model did. Apartments only."),
                    *slicers(("Measure", "forecast_line[metric]"), ("Series", "forecast_line[series]")),
                    visual("lineChart", 20, 140, 1240, 300, "Recorded, forecast and 80% range (choose one measure and series)",
                           Category=["forecast_line[month]"],
-                          Y=["forecast_line.[Actual]", "forecast_line.[Forecast]", "forecast_line.[Forecast Low (80%)]",
+                          Y=["forecast_line.[Actual Value]", "forecast_line.[Forecast Value]", "forecast_line.[Forecast Low (80%)]",
                              "forecast_line.[Forecast High (80%)]"]),
                    visual("tableEx", 20, 448, 940, 262, "Backtest results on unseen months",
                           Values=["forecast_test[metric]", "forecast_test[series]", "forecast_test[horizon]",
@@ -395,21 +410,20 @@ def pages() -> list[tuple[str, str, list]]:
                                   "forecast_test[test_mape]", "forecast_test[verdict]"]),
                    textbox(970, 448, 290, 262, [("How to read this", "13pt"),
                            ("A forecast is published only if it beat a 'no change' guess on two separate past periods and typically missed by 10% or less.", "10pt"),
-                           (f"Only {meta['forecastPassed']} of {meta['forecastTests']} tests passed. With this many tests, some passes may be luck. Forecasts are not guarantees.", "10pt")],
-                           fill="#ffffff")]
-    methodology = [*header("method", "Methodology and Data Quality", "Where the numbers come from and what they cannot show."),
+                           (f"Only {meta['forecastPassed']} of {meta['forecastTests']} tests passed. With this many tests, some passes may be luck. Forecasts are not guarantees.", "10pt")])]
+    methodology = [*header("Methodology and Data Quality", "Where the numbers come from and what they cannot show."),
                    textbox(20, 80, 410, 540, [("Sources", "13pt"),
                            ("Sales: Dubai Real Estate Data (dubairealestatedata.com), based on Dubai Land Department open data. Dubai Open Data Licence.", "10pt"),
                            ("Rents and sales cross-check: Data Dubai (datadubai.ae), from Dubai Land Department open data. CC BY 4.0 as stated by the publisher.", "10pt"),
                            ("Official bulk files could not be reached, so these republications are used.", "10pt"),
                            ("Scope", "13pt"),
                            ("Residential apartments and villas only. Villas may include townhouses. No commercial property, land, hotel units or labour camps.", "10pt"),
-                           ("Period in this report: January 2015 to November 2026.", "10pt")], fill="#ffffff"),
+                           ("Period in this report: January 2015 to November 2026.", "10pt")]),
                    textbox(440, 80, 410, 540, [("Definitions", "13pt"),
                            ("Gross yield = median annual rent / median ready-home price, matched by area, type, bedrooms and size band, 30 records of each. Before service charges, vacancy, financing and fees.", "10pt"),
                            ("Score = 30% price growth, 25% yield, 20% rent growth, 15% activity, 10% stability. The weights are assumptions and the ranking changes with the time window.", "10pt"),
                            ("Limits", "13pt"),
-                           ("Villa sizes changed basis in 2026. Rent records have no contract ID and are dated by lease start. Floor, view and condition are unknown.", "10pt")], fill="#ffffff"),
+                           ("Villa sizes changed basis in 2026. Rent records have no contract ID and are dated by lease start. Floor, view and condition are unknown.", "10pt")]),
                    visual("tableEx", 860, 80, 400, 150, "Map coverage by type of location",
                           Values=["dim_area[map_kind]", "dim_area.[Areas]"]),
                    visual("tableEx", 860, 238, 400, 382, "Areas not shown on any map", sort="fact_sale.[Sales (12M)]",
@@ -447,7 +461,10 @@ def resources(report_dir: Path) -> list[dict]:
 
     for photo in sorted(set(BANNERS.values())):
         picture = Image.open(ROOT / "shared" / "assets" / "images" / f"{photo}.jpg").convert("RGB")
-        ImageOps.fit(picture, (960, 198)).save(target / f"{photo}.jpg", "JPEG", quality=82, optimize=True)
+        picture = ImageOps.fit(picture, (1600, 900), Image.LANCZOS)
+        veil = min(0.45, max(0.15, 1 - 85 / ImageStat.Stat(picture.convert("L")).mean[0]))
+        Image.blend(picture, Image.new("RGB", picture.size, "#0b1622"), veil).save(
+            target / f"{photo}.jpg", "JPEG", quality=85, optimize=True)
         items.append({"name": f"{photo}.jpg", "path": f"{photo}.jpg", "type": "Image"})
     return items
 
@@ -481,8 +498,7 @@ def build() -> None:
         write(folder / "page.json", {"$schema": f"{item}/page/2.0.0/schema.json", "name": key,
                                      "displayName": display, "displayOption": "FitToPage",
                                      "height": 720, "width": 1280,
-                                     "objects": {"background": [{"properties": {
-                                         "color": solid(CREAM), "transparency": literal("0D")}}]}})
+                                     "objects": background(key)})
         for number, content in enumerate(visuals):
             name = f"{key}_{number:02d}"
             content["position"]["tabOrder"] = content["position"]["z"] = number * 100

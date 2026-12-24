@@ -1,0 +1,18 @@
+table dim_home_type
+	lineageTag: 30c3d47a-b40e-4bb4-8120-04c60b7a8cae
+
+	column home_type
+		dataType: string
+		lineageTag: 9dd41ecc-8233-4863-b73a-93d22a573318
+		summarizeBy: none
+		sourceColumn: home_type
+
+	partition dim_home_type = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\dim_home_type.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"home_type", type text}})
+				in
+				    Typed
+

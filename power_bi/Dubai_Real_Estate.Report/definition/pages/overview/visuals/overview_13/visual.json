@@ -1,17 +1,16 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "overview_13",
   "position": {
-    "x": 820,
-    "y": 236,
+    "x": 20,
+    "y": 480,
     "z": 1300,
-    "width": 440,
-    "height": 472,
+    "height": 228,
+    "width": 390,
     "tabOrder": 1300
   },
   "visual": {
-    "visualType": "clusteredBarChart",
-    "drillFilterOtherVisuals": true,
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
@@ -21,14 +20,33 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_area"
+                      "Entity": "dim_date"
                     }
                   },
-                  "Property": "area"
+                  "Property": "month"
                 }
               },
-              "queryRef": "dim_area.area",
-              "nativeQueryRef": "area"
+              "queryRef": "dim_date.month",
+              "nativeQueryRef": "month",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_home_type"
+                    }
+                  },
+                  "Property": "home_type"
+                }
+              },
+              "queryRef": "dim_home_type.home_type",
+              "nativeQueryRef": "home_type"
             }
           ]
         },
@@ -42,33 +60,101 @@
                       "Entity": "fact_sale"
                     }
                   },
-                  "Property": "Sales (12M)"
+                  "Property": "Median Sale Price"
                 }
               },
-              "queryRef": "fact_sale.Sales (12M)",
-              "nativeQueryRef": "Sales (12M)"
+              "queryRef": "fact_sale.Median Sale Price",
+              "nativeQueryRef": "Median Sale Price"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "fact_sale"
-                  }
-                },
-                "Property": "Sales (12M)"
-              }
-            },
-            "direction": "Descending"
-          }
-        ],
-        "isDefaultSort": false
       }
+    },
+    "objects": {
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#338ced'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_home_type"
+                          }
+                        },
+                        "Property": "home_type"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Apartment'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#f47230'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_home_type"
+                          }
+                        },
+                        "Property": "home_type"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Villa'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -84,13 +170,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Areas by sales, last 12 months'"
+                  "Value": "'Median sale price (AED)'"
                 }
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

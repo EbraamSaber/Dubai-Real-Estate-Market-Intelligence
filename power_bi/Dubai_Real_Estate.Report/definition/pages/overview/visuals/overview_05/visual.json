@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "overview_05",
   "position": {
-    "x": 950,
-    "y": 72,
+    "x": 20,
+    "y": 140,
     "z": 500,
-    "width": 300,
-    "height": 62,
+    "width": 196,
+    "height": 88,
     "tabOrder": 500
   },
   "visual": {
-    "visualType": "slicer",
+    "visualType": "card",
     "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
@@ -18,30 +18,30 @@
           "projections": [
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
                       "Entity": "fact_sale"
                     }
                   },
-                  "Property": "reg_type"
+                  "Property": "Sales (12M)"
                 }
               },
-              "queryRef": "fact_sale.reg_type",
-              "nativeQueryRef": "reg_type"
+              "queryRef": "fact_sale.Sales (12M)",
+              "nativeQueryRef": "Sales (12M)"
             }
           ]
         }
       }
     },
     "objects": {
-      "data": [
+      "labels": [
         {
           "properties": {
-            "mode": {
+            "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "'Dropdown'"
+                  "Value": "1D"
                 }
               }
             }
@@ -56,14 +56,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Ready / off-plan (sales)'"
+                  "Value": "false"
                 }
               }
             }

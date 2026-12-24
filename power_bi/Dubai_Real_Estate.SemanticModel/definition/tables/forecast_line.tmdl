@@ -1,0 +1,77 @@
+table forecast_line
+	lineageTag: 4cee7c89-cb00-45c7-8af8-8e4b07cd8252
+
+	/// Recorded monthly value.
+	measure 'Actual Value' = AVERAGE ( forecast_line[actual] )
+		formatString: #,0
+		lineageTag: a8c15a14-ae8b-4961-b2c4-d995502f58b6
+
+	/// Only series that passed backtests.
+	measure 'Forecast Value' = AVERAGE ( forecast_line[forecast] )
+		formatString: #,0
+		lineageTag: 5d6381c1-34a4-4b06-a4e4-939f84308852
+
+	/// From past errors.
+	measure 'Forecast Low (80%)' = AVERAGE ( forecast_line[low_80] )
+		formatString: #,0
+		lineageTag: aa8cdd38-a8c2-49f2-a917-9a406479615a
+
+	/// From past errors.
+	measure 'Forecast High (80%)' = AVERAGE ( forecast_line[high_80] )
+		formatString: #,0
+		lineageTag: 6e344449-73d1-4fb8-80a3-86717e8b2fa1
+
+	column metric
+		dataType: string
+		lineageTag: 1cd3c40e-1d2c-4d42-a62f-a2716d8aa9c7
+		summarizeBy: none
+		sourceColumn: metric
+
+	column series
+		dataType: string
+		lineageTag: 78999f57-9471-4ded-9f2d-deb3115453f1
+		summarizeBy: none
+		sourceColumn: series
+
+	column month
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 9053ceb8-96db-4cb8-a335-a507eb3d2da0
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column actual
+		dataType: double
+		lineageTag: 67b2186b-cd53-4d5a-aa2e-4520e64557aa
+		summarizeBy: none
+		sourceColumn: actual
+
+	column forecast
+		dataType: double
+		lineageTag: 7398577f-31f8-4805-b6ec-ae65d74ea7cf
+		summarizeBy: none
+		sourceColumn: forecast
+
+	column low_80
+		dataType: double
+		lineageTag: abb5634e-881e-49be-bdb5-118d2e620ce2
+		summarizeBy: none
+		sourceColumn: low_80
+
+	column high_80
+		dataType: double
+		lineageTag: 8cd8c1d0-0ece-47c2-83c7-32b1add15b59
+		summarizeBy: none
+		sourceColumn: high_80
+
+	partition forecast_line = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\forecast_line.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"metric", type text}, {"series", type text}, {"month", type date}, {"actual", type number}, {"forecast", type number}, {"low_80", type number}, {"high_80", type number}})
+				in
+				    Typed
+

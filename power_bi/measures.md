@@ -47,9 +47,9 @@ Off-plan Share = DIVIDE ( CALCULATE ( COUNTROWS ( fact_sale ), fact_sale[reg_typ
 Headline median change. Not mix-adjusted; the score page holds the like-for-like figure.
 
 ```dax
-Median Price Change YoY = VAR Now = CALCULATE ( [Median Sale Price], dim_date[period] = "Last 12 months" )
-VAR Before = CALCULATE ( [Median Sale Price], dim_date[period] = "Previous 12 months" )
-RETURN DIVIDE ( Now - Before, Before )
+Median Price Change YoY = VAR CurrentValue = CALCULATE ( [Median Sale Price], dim_date[period] = "Last 12 months" )
+VAR PriorValue = CALCULATE ( [Median Sale Price], dim_date[period] = "Previous 12 months" )
+RETURN DIVIDE ( CurrentValue - PriorValue, PriorValue )
 ```
 
 ## Sales (12M) (fact_sale)
@@ -225,20 +225,20 @@ Monthly price volatility, 36 months.
 Area Volatility % = AVERAGE ( area_score[volatility_pct] )
 ```
 
-## Actual (forecast_line)
+## Actual Value (forecast_line)
 
 Recorded monthly value.
 
 ```dax
-Actual = AVERAGE ( forecast_line[actual] )
+Actual Value = AVERAGE ( forecast_line[actual] )
 ```
 
-## Forecast (forecast_line)
+## Forecast Value (forecast_line)
 
 Only series that passed backtests.
 
 ```dax
-Forecast = AVERAGE ( forecast_line[forecast] )
+Forecast Value = AVERAGE ( forecast_line[forecast] )
 ```
 
 ## Forecast Low (80%) (forecast_line)

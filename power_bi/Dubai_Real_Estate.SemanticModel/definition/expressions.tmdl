@@ -1,0 +1,5 @@
+expression DataFolder = "E:\Dubai Real Estate Market Intelligence\data\processed\powerbi" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: ad71606b-43a6-444d-b968-5b7e3ccaeb36
+
+	annotation PBI_ResultType = Text
+

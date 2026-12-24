@@ -1,17 +1,16 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "sales_07",
   "position": {
-    "x": 20,
+    "x": 650,
     "y": 140,
     "z": 700,
-    "width": 620,
     "height": 200,
+    "width": 610,
     "tabOrder": 700
   },
   "visual": {
-    "visualType": "lineChart",
-    "drillFilterOtherVisuals": true,
+    "visualType": "columnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -28,7 +27,8 @@
                 }
               },
               "queryRef": "dim_date.month",
-              "nativeQueryRef": "month"
+              "nativeQueryRef": "month",
+              "active": true
             }
           ]
         },
@@ -60,11 +60,11 @@
                       "Entity": "fact_sale"
                     }
                   },
-                  "Property": "Sales"
+                  "Property": "Sales Value"
                 }
               },
-              "queryRef": "fact_sale.Sales",
-              "nativeQueryRef": "Sales"
+              "queryRef": "fact_sale.Sales Value",
+              "nativeQueryRef": "Sales Value"
             }
           ]
         }
@@ -79,7 +79,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#257de0'"
+                      "Value": "'#338ced'"
                     }
                   }
                 }
@@ -154,6 +154,19 @@
             ]
           }
         }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -170,13 +183,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Homes sold per month'"
+                  "Value": "'Sales value per month (AED)'"
                 }
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

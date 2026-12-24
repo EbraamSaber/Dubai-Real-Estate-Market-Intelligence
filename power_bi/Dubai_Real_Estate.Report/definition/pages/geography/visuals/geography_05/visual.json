@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "geography_05",
   "position": {
-    "x": 20,
+    "x": 645,
     "y": 140,
     "z": 500,
     "width": 615,
@@ -39,14 +39,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_sale"
+                      "Entity": "fact_rent"
                     }
                   },
-                  "Property": "Area Price per Sq Ft (12M)"
+                  "Property": "Gross Rental Yield (12M)"
                 }
               },
-              "queryRef": "fact_sale.Area Price per Sq Ft (12M)",
-              "nativeQueryRef": "Area Price per Sq Ft (12M)"
+              "queryRef": "fact_rent.Gross Rental Yield (12M)",
+              "nativeQueryRef": "Gross Rental Yield (12M)"
             }
           ]
         }
@@ -108,7 +108,49 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Median price per sq ft, last 12 months (AED)'"
+                  "Value": "'Gross rental yield, last 12 months'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0f2438'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#f8f7f3'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
                 }
               }
             }

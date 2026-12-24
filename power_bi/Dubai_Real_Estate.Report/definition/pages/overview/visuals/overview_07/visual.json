@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "overview_07",
   "position": {
-    "x": 226,
+    "x": 432,
     "y": 140,
     "z": 700,
     "width": 196,
@@ -24,11 +24,11 @@
                       "Entity": "fact_sale"
                     }
                   },
-                  "Property": "Sales Value (12M)"
+                  "Property": "Median Sale Price (12M)"
                 }
               },
-              "queryRef": "fact_sale.Sales Value (12M)",
-              "nativeQueryRef": "Sales Value (12M)"
+              "queryRef": "fact_sale.Median Sale Price (12M)",
+              "nativeQueryRef": "Median Sale Price (12M)"
             }
           ]
         }

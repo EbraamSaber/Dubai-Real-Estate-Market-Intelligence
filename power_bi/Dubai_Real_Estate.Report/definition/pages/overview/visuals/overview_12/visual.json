@@ -1,17 +1,16 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "overview_12",
   "position": {
-    "x": 20,
+    "x": 820,
     "y": 236,
     "z": 1200,
-    "width": 790,
-    "height": 236,
+    "height": 472,
+    "width": 440,
     "tabOrder": 1200
   },
   "visual": {
-    "visualType": "lineChart",
-    "drillFilterOtherVisuals": true,
+    "visualType": "clusteredBarChart",
     "query": {
       "queryState": {
         "Category": {
@@ -21,32 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_date"
+                      "Entity": "dim_area"
                     }
                   },
-                  "Property": "month"
+                  "Property": "area"
                 }
               },
-              "queryRef": "dim_date.month",
-              "nativeQueryRef": "month"
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_home_type"
-                    }
-                  },
-                  "Property": "home_type"
-                }
-              },
-              "queryRef": "dim_home_type.home_type",
-              "nativeQueryRef": "home_type"
+              "queryRef": "dim_area.area",
+              "nativeQueryRef": "area",
+              "active": true
             }
           ]
         },
@@ -60,101 +42,32 @@
                       "Entity": "fact_sale"
                     }
                   },
-                  "Property": "Sales"
+                  "Property": "Sales (12M)"
                 }
               },
-              "queryRef": "fact_sale.Sales",
-              "nativeQueryRef": "Sales"
+              "queryRef": "fact_sale.Sales (12M)",
+              "nativeQueryRef": "Sales (12M)"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_sale"
+                  }
+                },
+                "Property": "Sales (12M)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
       }
-    },
-    "objects": {
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#257de0'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_home_type"
-                          }
-                        },
-                        "Property": "home_type"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Apartment'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#f47230'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_home_type"
-                          }
-                        },
-                        "Property": "home_type"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Villa'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        }
-      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -170,13 +83,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Homes sold per month'"
+                  "Value": "'Areas by sales, last 12 months'"
                 }
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

@@ -2,38 +2,34 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "sales_10",
   "position": {
-    "x": 650,
-    "y": 348,
+    "x": 20,
+    "y": 546,
     "z": 1000,
-    "width": 610,
-    "height": 190,
+    "width": 620,
+    "height": 164,
     "tabOrder": 1000
   },
   "visual": {
-    "visualType": "columnChart",
+    "visualType": "tableEx",
     "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
-        "Category": {
+        "Values": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_date"
+                      "Entity": "dim_bedrooms"
                     }
                   },
-                  "Property": "month"
+                  "Property": "bedroom_label"
                 }
               },
-              "queryRef": "dim_date.month",
-              "nativeQueryRef": "month"
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
+              "queryRef": "dim_bedrooms.bedroom_label",
+              "nativeQueryRef": "bedroom_label"
+            },
             {
               "field": {
                 "Column": {
@@ -47,11 +43,7 @@
               },
               "queryRef": "fact_sale.reg_type",
               "nativeQueryRef": "reg_type"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
+            },
             {
               "field": {
                 "Measure": {
@@ -65,96 +57,38 @@
               },
               "queryRef": "fact_sale.Sales",
               "nativeQueryRef": "Sales"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_sale"
+                    }
+                  },
+                  "Property": "Median Sale Price"
+                }
+              },
+              "queryRef": "fact_sale.Median Sale Price",
+              "nativeQueryRef": "Median Sale Price"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_sale"
+                    }
+                  },
+                  "Property": "Median Price per Sq Ft"
+                }
+              },
+              "queryRef": "fact_sale.Median Price per Sq Ft",
+              "nativeQueryRef": "Median Price per Sq Ft"
             }
           ]
         }
       }
-    },
-    "objects": {
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#c9a45c'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "fact_sale"
-                          }
-                        },
-                        "Property": "reg_type"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Off-Plan'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#0f2438'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "fact_sale"
-                          }
-                        },
-                        "Property": "reg_type"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Ready'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        }
-      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -170,7 +104,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Ready and off-plan sales per month'"
+                  "Value": "'By bedrooms and status, selected period'"
                 }
               }
             }

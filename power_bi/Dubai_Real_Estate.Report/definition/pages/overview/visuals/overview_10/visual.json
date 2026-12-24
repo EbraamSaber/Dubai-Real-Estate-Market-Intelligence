@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "overview_10",
   "position": {
-    "x": 844,
+    "x": 1050,
     "y": 140,
     "z": 1000,
     "width": 196,
@@ -21,14 +21,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_rent"
+                      "Entity": "fact_sale"
                     }
                   },
-                  "Property": "Gross Rental Yield (12M)"
+                  "Property": "Off-plan Share (12M)"
                 }
               },
-              "queryRef": "fact_rent.Gross Rental Yield (12M)",
-              "nativeQueryRef": "Gross Rental Yield (12M)"
+              "queryRef": "fact_sale.Off-plan Share (12M)",
+              "nativeQueryRef": "Off-plan Share (12M)"
             }
           ]
         }

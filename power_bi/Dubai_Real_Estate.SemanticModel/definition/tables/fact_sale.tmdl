@@ -1,0 +1,154 @@
+table fact_sale
+	lineageTag: ad686542-a30c-4eea-baea-3ba7b7b5eebc
+
+	/// Qualifying residential sales.
+	measure Sales = COUNTROWS ( fact_sale )
+		formatString: #,0
+		lineageTag: 24b734d6-a17f-453a-9bc3-aca9a526142e
+
+	/// Sum of recorded values that pass price rules.
+	measure 'Sales Value' = CALCULATE ( SUM ( fact_sale[price_aed] ), fact_sale[price_ok] = TRUE () )
+		formatString: """AED ""#,0,,,.0""bn"""
+		lineageTag: 97ac43ca-cee5-47ef-991b-d1c833fcb806
+
+	/// Median recorded sale price.
+	measure 'Median Sale Price' = CALCULATE ( MEDIAN ( fact_sale[price_aed] ), fact_sale[price_ok] = TRUE () )
+		formatString: "AED "#,0
+		lineageTag: a36220c3-5a8a-42c6-a5e1-c1319b6a9dc1
+
+	/// Not comparable across years for villas.
+	measure 'Median Price per Sq Ft' = CALCULATE ( MEDIAN ( fact_sale[price_psf] ), fact_sale[psf_ok] = TRUE () )
+		formatString: "AED "#,0
+		lineageTag: 63e59844-6444-4d3f-8a70-78b1665c41a1
+
+	/// Off-plan sales over all sales.
+	measure 'Off-plan Share' = DIVIDE ( CALCULATE ( COUNTROWS ( fact_sale ), fact_sale[reg_type] = "Off-Plan" ), COUNTROWS ( fact_sale ) )
+		formatString: 0.0%
+		lineageTag: 9b5e44e6-2c70-49d2-90b4-dd60ed4a0018
+
+	/// Headline median change. Not mix-adjusted; the score page holds the like-for-like figure.
+	measure 'Median Price Change YoY' =
+			VAR CurrentValue = CALCULATE ( [Median Sale Price], dim_date[period] = "Last 12 months" )
+			VAR PriorValue = CALCULATE ( [Median Sale Price], dim_date[period] = "Previous 12 months" )
+			RETURN DIVIDE ( CurrentValue - PriorValue, PriorValue )
+		formatString: +0.0%;-0.0%
+		lineageTag: 6002c316-8c88-4599-a830-74fe92c2a179
+
+	/// Last 12 complete months.
+	measure 'Sales (12M)' = CALCULATE ( [Sales], dim_date[period] = "Last 12 months" )
+		formatString: #,0
+		lineageTag: f2168992-e792-46dd-b07f-6324584f5630
+
+	/// Last 12 complete months.
+	measure 'Sales Value (12M)' = CALCULATE ( [Sales Value], dim_date[period] = "Last 12 months" )
+		formatString: """AED ""#,0,,,.0""bn"""
+		lineageTag: 5f5dbcba-fa87-4aa4-8acb-1d58dbcc424d
+
+	/// Last 12 complete months.
+	measure 'Median Sale Price (12M)' = CALCULATE ( [Median Sale Price], dim_date[period] = "Last 12 months" )
+		formatString: "AED "#,0
+		lineageTag: 4ea023b5-1d93-48c0-8470-53035a2385f3
+
+	/// Last 12 complete months.
+	measure 'Median Price per Sq Ft (12M)' = CALCULATE ( [Median Price per Sq Ft], dim_date[period] = "Last 12 months" )
+		formatString: "AED "#,0
+		lineageTag: 4ceb6820-459b-4faa-830c-b6c6c2393668
+
+	/// Last 12 complete months.
+	measure 'Off-plan Share (12M)' = CALCULATE ( [Off-plan Share], dim_date[period] = "Last 12 months" )
+		formatString: 0.0%
+		lineageTag: d4f57400-1625-4923-89ae-e6c9c4f85a5a
+
+	/// Blank below 30 sales.
+	measure 'Area Median Price (12M)' = IF ( [Sales (12M)] >= 30, [Median Sale Price (12M)] )
+		formatString: "AED "#,0
+		lineageTag: 33f7ff36-aa9b-4736-947c-9f47229c3a7d
+
+	/// Blank below 30 sales.
+	measure 'Area Price per Sq Ft (12M)' = IF ( [Sales (12M)] >= 30, [Median Price per Sq Ft (12M)] )
+		formatString: "AED "#,0
+		lineageTag: bf7bc504-ba33-46a0-911d-410e73f60851
+
+	column month
+		dataType: dateTime
+		isHidden
+		formatString: mmm yyyy
+		lineageTag: c4f2ec64-c00b-4f44-b6f5-d3b3994b79b4
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column area_key
+		dataType: string
+		isHidden
+		lineageTag: beb3b28e-9344-4af6-b0b8-ca4858b3b4ab
+		summarizeBy: none
+		sourceColumn: area_key
+
+	column home_type
+		dataType: string
+		isHidden
+		lineageTag: 1d5adaba-fa1a-4f3c-a2e9-3c9930079bc2
+		summarizeBy: none
+		sourceColumn: home_type
+
+	column bedrooms
+		dataType: int64
+		isHidden
+		lineageTag: 0450e9f9-ea37-4675-8564-7ed98a7d8b53
+		summarizeBy: none
+		sourceColumn: bedrooms
+
+	column band
+		dataType: string
+		isHidden
+		lineageTag: 4c9158cd-8030-4c02-b5fc-1c6a2ba73b95
+		summarizeBy: none
+		sourceColumn: band
+
+	column reg_type
+		dataType: string
+		lineageTag: a1fb209f-d657-458f-b45e-d5125b27a577
+		summarizeBy: none
+		sourceColumn: reg_type
+
+	column price_aed
+		dataType: int64
+		lineageTag: 39d32ca6-45a5-42c1-881b-b3ffbdf005c6
+		summarizeBy: none
+		sourceColumn: price_aed
+
+	column sqft
+		dataType: double
+		lineageTag: 303b8a1c-3851-4a58-ac1b-304e81277975
+		summarizeBy: none
+		sourceColumn: sqft
+
+	column price_psf
+		dataType: double
+		lineageTag: 20af24b3-c5bf-4f92-ace1-0c47e6c9f62a
+		summarizeBy: none
+		sourceColumn: price_psf
+
+	column price_ok
+		dataType: boolean
+		lineageTag: 2ee976ea-ca09-4b53-a445-6d9a0e76f22e
+		summarizeBy: none
+		sourceColumn: price_ok
+
+	column psf_ok
+		dataType: boolean
+		lineageTag: 4f034385-aa56-4422-a4bc-44e122257313
+		summarizeBy: none
+		sourceColumn: psf_ok
+
+	partition fact_sale = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\fact_sale.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"month", type date}, {"area_key", type text}, {"home_type", type text}, {"bedrooms", Int64.Type}, {"band", type text}, {"reg_type", type text}, {"price_aed", Int64.Type}, {"sqft", type number}, {"price_psf", type number}, {"price_ok", type logical}, {"psf_ok", type logical}})
+				in
+				    Typed
+

@@ -1,17 +1,16 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "sales_09",
   "position": {
-    "x": 20,
+    "x": 650,
     "y": 348,
     "z": 900,
-    "width": 620,
     "height": 190,
+    "width": 610,
     "tabOrder": 900
   },
   "visual": {
-    "visualType": "lineChart",
-    "drillFilterOtherVisuals": true,
+    "visualType": "columnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -28,7 +27,8 @@
                 }
               },
               "queryRef": "dim_date.month",
-              "nativeQueryRef": "month"
+              "nativeQueryRef": "month",
+              "active": true
             }
           ]
         },
@@ -39,14 +39,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_home_type"
+                      "Entity": "fact_sale"
                     }
                   },
-                  "Property": "home_type"
+                  "Property": "reg_type"
                 }
               },
-              "queryRef": "dim_home_type.home_type",
-              "nativeQueryRef": "home_type"
+              "queryRef": "fact_sale.reg_type",
+              "nativeQueryRef": "reg_type"
             }
           ]
         },
@@ -60,11 +60,11 @@
                       "Entity": "fact_sale"
                     }
                   },
-                  "Property": "Median Price per Sq Ft"
+                  "Property": "Sales"
                 }
               },
-              "queryRef": "fact_sale.Median Price per Sq Ft",
-              "nativeQueryRef": "Median Price per Sq Ft"
+              "queryRef": "fact_sale.Sales",
+              "nativeQueryRef": "Sales"
             }
           ]
         }
@@ -79,7 +79,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#257de0'"
+                      "Value": "'#c9a45c'"
                     }
                   }
                 }
@@ -96,15 +96,15 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_home_type"
+                            "Entity": "fact_sale"
                           }
                         },
-                        "Property": "home_type"
+                        "Property": "reg_type"
                       }
                     },
                     "Right": {
                       "Literal": {
-                        "Value": "'Apartment'"
+                        "Value": "'Off-Plan'"
                       }
                     }
                   }
@@ -120,7 +120,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#f47230'"
+                      "Value": "'#c8d1db'"
                     }
                   }
                 }
@@ -137,15 +137,15 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "dim_home_type"
+                            "Entity": "fact_sale"
                           }
                         },
-                        "Property": "home_type"
+                        "Property": "reg_type"
                       }
                     },
                     "Right": {
                       "Literal": {
-                        "Value": "'Villa'"
+                        "Value": "'Ready'"
                       }
                     }
                   }
@@ -170,13 +170,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Median price per sq ft (AED; villa basis changed in 2026)'"
+                  "Value": "'Ready and off-plan sales per month'"
                 }
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

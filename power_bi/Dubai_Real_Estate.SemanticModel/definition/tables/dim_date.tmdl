@@ -1,0 +1,52 @@
+table dim_date
+	lineageTag: 0676bf37-ee79-45a1-8e75-c31f41a596de
+
+	column month
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: bb9e411f-3a05-402a-87f6-d6374858fa07
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		lineageTag: 30a1eaac-9dde-4a96-8526-2ade47611644
+		summarizeBy: none
+		sourceColumn: year
+
+	column quarter
+		dataType: string
+		lineageTag: f819b174-4314-44e3-92b6-8c1cee94c118
+		summarizeBy: none
+		sourceColumn: quarter
+
+	column month_no
+		dataType: int64
+		lineageTag: e7f40716-09ca-4fdf-9d86-3788d212d345
+		summarizeBy: none
+		sourceColumn: month_no
+
+	column month_name
+		dataType: string
+		lineageTag: 5153e84e-60e7-4b44-be0b-e2f829e9e3a2
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month
+
+	column period
+		dataType: string
+		lineageTag: 5962c9f4-a527-49a0-96bb-956021161790
+		summarizeBy: none
+		sourceColumn: period
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\dim_date.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"month", type date}, {"year", Int64.Type}, {"quarter", type text}, {"month_no", Int64.Type}, {"month_name", type text}, {"period", type text}})
+				in
+				    Typed
+

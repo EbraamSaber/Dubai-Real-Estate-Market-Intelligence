@@ -1,0 +1,47 @@
+table dim_area
+	lineageTag: e55ddb7a-2d9a-473b-8aee-8664a8e3cd84
+
+	/// Areas in the dataset.
+	measure Areas = COUNTROWS ( dim_area )
+		formatString: #,0
+		lineageTag: 3d2806a5-4bfa-4e30-8a03-e86435e10984
+
+	column area_key
+		dataType: string
+		lineageTag: dfda340c-0ae7-4342-a15a-6bef423038ba
+		summarizeBy: none
+		sourceColumn: area_key
+
+	column area
+		dataType: string
+		lineageTag: 7ba58023-9910-4792-8bc2-37f1256cacea
+		summarizeBy: none
+		sourceColumn: area
+
+	column area_name
+		dataType: string
+		lineageTag: a201e0e1-79e1-4aee-8c10-4fd908847686
+		summarizeBy: none
+		sourceColumn: area_name
+
+	column community
+		dataType: string
+		lineageTag: 8546aefb-4d00-4adf-b82b-64d7b3578daf
+		summarizeBy: none
+		sourceColumn: community
+
+	column map_kind
+		dataType: string
+		lineageTag: 3d6ff3b3-271f-4ceb-84db-cae3acae1041
+		summarizeBy: none
+		sourceColumn: map_kind
+
+	partition dim_area = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\dim_area.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"area_key", type text}, {"area", type text}, {"area_name", type text}, {"community", type text}, {"map_kind", type text}})
+				in
+				    Typed
+

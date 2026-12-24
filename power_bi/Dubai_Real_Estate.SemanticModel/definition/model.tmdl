@@ -1,0 +1,26 @@
+model Model
+	culture: en-GB
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-GB
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DataFolder", "fact_sale", "fact_rent", "dim_area", "dim_date", "dim_home_type", "dim_bedrooms", "dim_band", "area_score", "forecast_line", "forecast_test", "score_sensitivity"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table fact_sale
+ref table fact_rent
+ref table dim_area
+ref table dim_date
+ref table dim_home_type
+ref table dim_bedrooms
+ref table dim_band
+ref table area_score
+ref table forecast_line
+ref table forecast_test
+ref table score_sensitivity
+

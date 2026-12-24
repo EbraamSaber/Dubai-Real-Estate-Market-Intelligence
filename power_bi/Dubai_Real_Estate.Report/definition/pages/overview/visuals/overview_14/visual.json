@@ -1,17 +1,16 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "overview_14",
   "position": {
-    "x": 20,
+    "x": 420,
     "y": 480,
     "z": 1400,
-    "width": 390,
     "height": 228,
+    "width": 390,
     "tabOrder": 1400
   },
   "visual": {
     "visualType": "lineChart",
-    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
         "Category": {
@@ -28,7 +27,8 @@
                 }
               },
               "queryRef": "dim_date.month",
-              "nativeQueryRef": "month"
+              "nativeQueryRef": "month",
+              "active": true
             }
           ]
         },
@@ -57,14 +57,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_sale"
+                      "Entity": "fact_rent"
                     }
                   },
-                  "Property": "Median Sale Price"
+                  "Property": "Median Annual Rent"
                 }
               },
-              "queryRef": "fact_sale.Median Sale Price",
-              "nativeQueryRef": "Median Sale Price"
+              "queryRef": "fact_rent.Median Annual Rent",
+              "nativeQueryRef": "Median Annual Rent"
             }
           ]
         }
@@ -79,7 +79,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#257de0'"
+                      "Value": "'#338ced'"
                     }
                   }
                 }
@@ -170,13 +170,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Median sale price (AED)'"
+                  "Value": "'Median annual rent (AED)'"
                 }
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

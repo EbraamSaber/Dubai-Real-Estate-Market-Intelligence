@@ -1,0 +1,117 @@
+table area_score
+	lineageTag: b4a25a61-1e52-40de-bf6b-8c6c8f2e1d57
+
+	/// Computed in Python; 30/25/20/15/10 weights.
+	measure 'Opportunity Score' = AVERAGE ( area_score[score] )
+		formatString: 0.0
+		lineageTag: 755a1913-302b-4510-a7ba-fe64bdd656d2
+
+	/// Precomputed from SQL.
+	measure 'Area Gross Yield %' = AVERAGE ( area_score[gross_yield_pct] )
+		formatString: 0.00
+		lineageTag: fbc610c7-24c2-450c-bcb5-0891b28a1196
+
+	/// Like-for-like, from SQL.
+	measure 'Area Price Growth %' = AVERAGE ( area_score[price_growth_pct] )
+		formatString: 0.0
+		lineageTag: e17fe8fe-76f1-45fd-9d36-8a1fd5756b0a
+
+	/// Like-for-like, from SQL.
+	measure 'Area Rent Growth %' = AVERAGE ( area_score[rent_growth_pct] )
+		formatString: 0.0
+		lineageTag: b65f2f33-ddfe-42fa-a781-ca9e50c889dd
+
+	/// Monthly price volatility, 36 months.
+	measure 'Area Volatility %' = AVERAGE ( area_score[volatility_pct] )
+		formatString: 0.0
+		lineageTag: 89c20895-69e2-4c5f-ae90-47c9a1b5f190
+
+	column area_key
+		dataType: string
+		isHidden
+		lineageTag: 662d2871-9495-4b42-b5a7-f7171c5cdf74
+		summarizeBy: none
+		sourceColumn: area_key
+
+	column home_type
+		dataType: string
+		isHidden
+		lineageTag: c74dd105-38ef-47f3-8d66-7d90bda209ec
+		summarizeBy: none
+		sourceColumn: home_type
+
+	column score
+		dataType: double
+		lineageTag: b92d008b-9891-40cf-9ab2-fc75fdf268fd
+		summarizeBy: none
+		sourceColumn: score
+
+	column rank
+		dataType: double
+		lineageTag: ebddcba7-84dc-4e43-babc-85b1d80021bd
+		summarizeBy: none
+		sourceColumn: rank
+
+	column rank_p05
+		dataType: double
+		lineageTag: 7764a7fb-19e4-4f61-a9fb-ac2c3fefab53
+		summarizeBy: none
+		sourceColumn: rank_p05
+
+	column rank_p95
+		dataType: double
+		lineageTag: 3f5a7451-b3ab-476f-9ae4-fda7dd73bae6
+		summarizeBy: none
+		sourceColumn: rank_p95
+
+	column rank_6m_earlier
+		dataType: double
+		lineageTag: 62d0cf4b-662b-41a4-b969-9d24db976374
+		summarizeBy: none
+		sourceColumn: rank_6m_earlier
+
+	column gross_yield_pct
+		dataType: double
+		lineageTag: bfcf3e83-85d6-4736-ba0d-4188fdea3b28
+		summarizeBy: none
+		sourceColumn: gross_yield_pct
+
+	column price_growth_pct
+		dataType: double
+		lineageTag: 84d0caef-a66c-4512-a746-f387b906e34b
+		summarizeBy: none
+		sourceColumn: price_growth_pct
+
+	column rent_growth_pct
+		dataType: double
+		lineageTag: d94fb49c-ab56-42e2-81e1-526fd68456ec
+		summarizeBy: none
+		sourceColumn: rent_growth_pct
+
+	column sales
+		dataType: int64
+		lineageTag: 3954f9e1-4d9e-45f3-a9f6-fef0cc399d58
+		summarizeBy: none
+		sourceColumn: sales
+
+	column volatility_pct
+		dataType: double
+		lineageTag: cbc39293-3c98-42c1-9dfb-a9851ad311eb
+		summarizeBy: none
+		sourceColumn: volatility_pct
+
+	column cluster_name
+		dataType: string
+		lineageTag: 830613b3-b8df-473e-b075-7f96a63a32d2
+		summarizeBy: none
+		sourceColumn: cluster_name
+
+	partition area_score = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\area_score.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"area_key", type text}, {"home_type", type text}, {"score", type number}, {"rank", type number}, {"rank_p05", type number}, {"rank_p95", type number}, {"rank_6m_earlier", type number}, {"gross_yield_pct", type number}, {"price_growth_pct", type number}, {"rent_growth_pct", type number}, {"sales", Int64.Type}, {"volatility_pct", type number}, {"cluster_name", type text}})
+				in
+				    Typed
+

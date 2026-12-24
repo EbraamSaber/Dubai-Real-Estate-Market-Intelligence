@@ -1,0 +1,25 @@
+table dim_bedrooms
+	lineageTag: 7a90a90a-a5bc-4a91-ba7e-a224526fba36
+
+	column bedrooms
+		dataType: int64
+		lineageTag: 46e44d8a-ed02-4f12-a7cc-90cefc679e58
+		summarizeBy: none
+		sourceColumn: bedrooms
+
+	column bedroom_label
+		dataType: string
+		lineageTag: 3ce47992-453f-4d7d-a141-d6ad71bbf926
+		summarizeBy: none
+		sourceColumn: bedroom_label
+		sortByColumn: bedrooms
+
+	partition dim_bedrooms = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\dim_bedrooms.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"bedrooms", Int64.Type}, {"bedroom_label", type text}})
+				in
+				    Typed
+
