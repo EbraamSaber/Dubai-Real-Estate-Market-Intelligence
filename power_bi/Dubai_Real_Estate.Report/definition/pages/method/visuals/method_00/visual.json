@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "method_00",
   "position": {
-    "x": 20,
-    "y": 8,
+    "x": 0,
+    "y": 0,
     "z": 0,
-    "width": 1240,
-    "height": 58,
+    "width": 960,
+    "height": 66,
     "tabOrder": 0
   },
   "visual": {
@@ -20,10 +20,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Data Quality & Methodology",
+                    "value": "Methodology and Data Quality",
                     "textStyle": {
                       "fontSize": "18pt",
-                      "color": "#0F2436"
+                      "color": "#f8f7f3",
+                      "fontFamily": "Georgia"
                     }
                   }
                 ]
@@ -31,15 +32,48 @@
               {
                 "textRuns": [
                   {
-                    "value": "Where the numbers come from and what they cannot show.  |  Developed by Ebraam Saber",
+                    "value": "Where the numbers come from and what they cannot show.",
                     "textStyle": {
                       "fontSize": "9pt",
-                      "color": "#0F2436"
+                      "color": "#f8f7f3"
                     }
                   }
                 ]
               }
             ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0f2438'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
           }
         }
       ]

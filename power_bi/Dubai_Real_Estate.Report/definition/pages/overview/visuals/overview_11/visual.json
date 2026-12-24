@@ -2,55 +2,19 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "overview_11",
   "position": {
-    "x": 20,
-    "y": 244,
+    "x": 1050,
+    "y": 140,
     "z": 1100,
-    "width": 760,
-    "height": 230,
+    "width": 196,
+    "height": 88,
     "tabOrder": 1100
   },
   "visual": {
-    "visualType": "lineChart",
+    "visualType": "card",
     "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_date"
-                    }
-                  },
-                  "Property": "month"
-                }
-              },
-              "queryRef": "dim_date.month",
-              "nativeQueryRef": "month"
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_home_type"
-                    }
-                  },
-                  "Property": "home_type"
-                }
-              },
-              "queryRef": "dim_home_type.home_type",
-              "nativeQueryRef": "home_type"
-            }
-          ]
-        },
-        "Y": {
+        "Values": {
           "projections": [
             {
               "field": {
@@ -60,15 +24,30 @@
                       "Entity": "fact_sale"
                     }
                   },
-                  "Property": "Sales"
+                  "Property": "Off-plan Share (12M)"
                 }
               },
-              "queryRef": "fact_sale.Sales",
-              "nativeQueryRef": "Sales"
+              "queryRef": "fact_sale.Off-plan Share (12M)",
+              "nativeQueryRef": "Off-plan Share (12M)"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -77,14 +56,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Home sales by month'"
+                  "Value": "false"
                 }
               }
             }

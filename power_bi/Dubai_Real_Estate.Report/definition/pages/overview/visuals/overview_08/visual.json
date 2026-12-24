@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "overview_08",
   "position": {
-    "x": 638,
-    "y": 142,
+    "x": 432,
+    "y": 140,
     "z": 800,
     "width": 196,
-    "height": 92,
+    "height": 88,
     "tabOrder": 800
   },
   "visual": {
@@ -24,15 +24,45 @@
                       "Entity": "fact_sale"
                     }
                   },
-                  "Property": "Median Price per Sq Ft (12M)"
+                  "Property": "Median Sale Price (12M)"
                 }
               },
-              "queryRef": "fact_sale.Median Price per Sq Ft (12M)",
-              "nativeQueryRef": "Median Price per Sq Ft (12M)"
+              "queryRef": "fact_sale.Median Sale Price (12M)",
+              "nativeQueryRef": "Median Sale Price (12M)"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
     }
   }
 }

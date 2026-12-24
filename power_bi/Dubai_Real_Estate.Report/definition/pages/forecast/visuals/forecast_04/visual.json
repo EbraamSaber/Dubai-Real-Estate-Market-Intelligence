@@ -3,130 +3,92 @@
   "name": "forecast_04",
   "position": {
     "x": 20,
-    "y": 450,
+    "y": 140,
     "z": 400,
-    "width": 940,
-    "height": 260,
+    "width": 1240,
+    "height": 300,
     "tabOrder": 400
   },
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "lineChart",
     "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
-        "Values": {
+        "Category": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "forecast_test"
+                      "Entity": "forecast_line"
                     }
                   },
-                  "Property": "metric"
+                  "Property": "month"
                 }
               },
-              "queryRef": "forecast_test.metric",
-              "nativeQueryRef": "metric"
+              "queryRef": "forecast_line.month",
+              "nativeQueryRef": "month"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "forecast_line"
+                    }
+                  },
+                  "Property": "Actual"
+                }
+              },
+              "queryRef": "forecast_line.Actual",
+              "nativeQueryRef": "Actual"
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "forecast_test"
+                      "Entity": "forecast_line"
                     }
                   },
-                  "Property": "series"
+                  "Property": "Forecast"
                 }
               },
-              "queryRef": "forecast_test.series",
-              "nativeQueryRef": "series"
+              "queryRef": "forecast_line.Forecast",
+              "nativeQueryRef": "Forecast"
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "forecast_test"
+                      "Entity": "forecast_line"
                     }
                   },
-                  "Property": "horizon"
+                  "Property": "Forecast Low (80%)"
                 }
               },
-              "queryRef": "forecast_test.horizon",
-              "nativeQueryRef": "horizon"
+              "queryRef": "forecast_line.Forecast Low (80%)",
+              "nativeQueryRef": "Forecast Low (80%)"
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "forecast_test"
+                      "Entity": "forecast_line"
                     }
                   },
-                  "Property": "model"
+                  "Property": "Forecast High (80%)"
                 }
               },
-              "queryRef": "forecast_test.model",
-              "nativeQueryRef": "model"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "forecast_test"
-                    }
-                  },
-                  "Property": "test_mae"
-                }
-              },
-              "queryRef": "forecast_test.test_mae",
-              "nativeQueryRef": "test_mae"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "forecast_test"
-                    }
-                  },
-                  "Property": "naive_test_mae"
-                }
-              },
-              "queryRef": "forecast_test.naive_test_mae",
-              "nativeQueryRef": "naive_test_mae"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "forecast_test"
-                    }
-                  },
-                  "Property": "test_mape"
-                }
-              },
-              "queryRef": "forecast_test.test_mape",
-              "nativeQueryRef": "test_mape"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "forecast_test"
-                    }
-                  },
-                  "Property": "verdict"
-                }
-              },
-              "queryRef": "forecast_test.verdict",
-              "nativeQueryRef": "verdict"
+              "queryRef": "forecast_line.Forecast High (80%)",
+              "nativeQueryRef": "Forecast High (80%)"
             }
           ]
         }
@@ -146,7 +108,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Backtest results on unseen months'"
+                  "Value": "'Recorded, forecast and 80% range (choose one measure and series)'"
                 }
               }
             }

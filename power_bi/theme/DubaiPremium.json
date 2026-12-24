@@ -1,0 +1,52 @@
+{
+  "name": "Dubai Premium",
+  "dataColors": ["#257de0", "#f47230", "#00b894", "#c9a45c", "#0f2438", "#5d6670", "#84b9f3", "#0e3d7e"],
+  "background": "#ffffff",
+  "foreground": "#0f2438",
+  "tableAccent": "#c9a45c",
+  "good": "#00b894",
+  "neutral": "#c9a45c",
+  "bad": "#f47230",
+  "minimum": "#cce3fd",
+  "center": "#338ced",
+  "maximum": "#0e3d7e",
+  "textClasses": {
+    "title": { "fontFace": "Georgia", "fontSize": 12, "color": "#0f2438" },
+    "callout": { "fontFace": "Georgia", "fontSize": 22, "color": "#0f2438" },
+    "header": { "fontFace": "Segoe UI Semibold", "fontSize": 10, "color": "#0f2438" },
+    "label": { "fontFace": "Segoe UI", "fontSize": 9, "color": "#5d6670" }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "show": true, "color": { "solid": { "color": "#ffffff" } }, "transparency": 0 }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#e3e0d8" } }, "radius": 8 }],
+        "title": [{ "fontFamily": "Georgia", "fontColor": { "solid": { "color": "#0f2438" } }, "fontSize": 12 }],
+        "categoryAxis": [{ "labelColor": { "solid": { "color": "#5d6670" } }, "gridlineShow": false, "showAxisTitle": false }],
+        "valueAxis": [{ "labelColor": { "solid": { "color": "#5d6670" } }, "gridlineColor": { "solid": { "color": "#e4e4e4" } }, "showAxisTitle": false }],
+        "legend": [{ "labelColor": { "solid": { "color": "#5d6670" } }, "showTitle": false, "position": "Top" }]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#f8f7f3" } }, "transparency": 0 }],
+        "outspace": [{ "color": { "solid": { "color": "#0b1622" } }, "transparency": 0 }]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "columnHeaders": [{ "fontColor": { "solid": { "color": "#f8f7f3" } }, "backColor": { "solid": { "color": "#0f2438" } } }],
+        "grid": [{ "gridHorizontalColor": { "solid": { "color": "#e3e0d8" } }, "outlineColor": { "solid": { "color": "#e3e0d8" } } }],
+        "total": [{ "totals": false }]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [{ "color": { "solid": { "color": "#0f2438" } }, "fontFamily": "Georgia", "fontSize": 20 }],
+        "categoryLabels": [{ "color": { "solid": { "color": "#5d6670" } }, "fontSize": 9 }]
+      }
+    },
+    "textbox": { "*": { "border": [{ "show": false }] } },
+    "image": { "*": { "border": [{ "show": false }], "background": [{ "show": false }] } }
+  }
+}

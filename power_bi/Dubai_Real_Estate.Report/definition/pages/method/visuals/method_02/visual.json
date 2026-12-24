@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "method_02",
   "position": {
-    "x": 650,
+    "x": 20,
     "y": 80,
     "z": 200,
-    "width": 610,
-    "height": 630,
+    "width": 410,
+    "height": 540,
     "tabOrder": 200
   },
   "visual": {
@@ -20,10 +20,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Rules",
+                    "value": "Sources",
                     "textStyle": {
-                      "fontSize": "14pt",
-                      "color": "#0F2436"
+                      "fontSize": "13pt",
+                      "color": "#0f2438",
+                      "fontFamily": "Georgia"
                     }
                   }
                 ]
@@ -31,10 +32,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Gross yield = median annual rent / median ready-home price, matched segments, 30 records of each. Not net of costs.",
+                    "value": "Sales: Dubai Real Estate Data (dubairealestatedata.com), based on Dubai Land Department open data. Dubai Open Data Licence.",
                     "textStyle": {
-                      "fontSize": "11pt",
-                      "color": "#0F2436"
+                      "fontSize": "10pt",
+                      "color": "#0f2438"
                     }
                   }
                 ]
@@ -42,10 +43,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Score = 30% price growth, 25% yield, 20% rent growth, 15% activity, 10% stability. Weights are assumptions.",
+                    "value": "Rents and sales cross-check: Data Dubai (datadubai.ae), from Dubai Land Department open data. CC BY 4.0 as stated by the publisher.",
                     "textStyle": {
-                      "fontSize": "11pt",
-                      "color": "#0F2436"
+                      "fontSize": "10pt",
+                      "color": "#0f2438"
                     }
                   }
                 ]
@@ -53,10 +54,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Limits",
+                    "value": "Official bulk files could not be reached, so these republications are used.",
                     "textStyle": {
-                      "fontSize": "14pt",
-                      "color": "#0F2436"
+                      "fontSize": "10pt",
+                      "color": "#0f2438"
                     }
                   }
                 ]
@@ -64,10 +65,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Villa sizes changed basis in 2026. Rent records have no contract ID and are dated by lease start. Floor, view and condition are unknown.",
+                    "value": "Scope",
                     "textStyle": {
-                      "fontSize": "11pt",
-                      "color": "#0F2436"
+                      "fontSize": "13pt",
+                      "color": "#0f2438",
+                      "fontFamily": "Georgia"
                     }
                   }
                 ]
@@ -75,15 +77,59 @@
               {
                 "textRuns": [
                   {
-                    "value": "Power BI measures have not yet been reconciled with SQL until the refresh check in power_bi/README.md is done.",
+                    "value": "Residential apartments and villas only. Villas may include townhouses. No commercial property, land, hotel units or labour camps.",
                     "textStyle": {
-                      "fontSize": "11pt",
-                      "color": "#0F2436"
+                      "fontSize": "10pt",
+                      "color": "#0f2438"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Period in this report: January 2015 to November 2026.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#0f2438"
                     }
                   }
                 ]
               }
             ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#ffffff'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
           }
         }
       ]

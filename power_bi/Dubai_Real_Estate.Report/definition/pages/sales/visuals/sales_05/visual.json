@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "sales_05",
   "position": {
-    "x": 1012,
-    "y": 70,
+    "x": 764,
+    "y": 72,
     "z": 500,
     "width": 238,
-    "height": 64,
+    "height": 62,
     "tabOrder": 500
   },
   "visual": {
@@ -21,18 +21,33 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_sale"
+                      "Entity": "dim_bedrooms"
                     }
                   },
-                  "Property": "reg_type"
+                  "Property": "bedroom_label"
                 }
               },
-              "queryRef": "fact_sale.reg_type",
-              "nativeQueryRef": "reg_type"
+              "queryRef": "dim_bedrooms.bedroom_label",
+              "nativeQueryRef": "bedroom_label"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -48,7 +63,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Ready / off-plan (sales)'"
+                  "Value": "'Bedrooms'"
                 }
               }
             }

@@ -2,55 +2,19 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "rental_06",
   "position": {
-    "x": 650,
-    "y": 142,
+    "x": 20,
+    "y": 140,
     "z": 600,
-    "width": 610,
-    "height": 270,
+    "width": 403,
+    "height": 88,
     "tabOrder": 600
   },
   "visual": {
-    "visualType": "lineChart",
+    "visualType": "card",
     "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_date"
-                    }
-                  },
-                  "Property": "month"
-                }
-              },
-              "queryRef": "dim_date.month",
-              "nativeQueryRef": "month"
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_home_type"
-                    }
-                  },
-                  "Property": "home_type"
-                }
-              },
-              "queryRef": "dim_home_type.home_type",
-              "nativeQueryRef": "home_type"
-            }
-          ]
-        },
-        "Y": {
+        "Values": {
           "projections": [
             {
               "field": {
@@ -60,15 +24,30 @@
                       "Entity": "fact_rent"
                     }
                   },
-                  "Property": "Rent Contracts"
+                  "Property": "Rent Contracts (12M)"
                 }
               },
-              "queryRef": "fact_rent.Rent Contracts",
-              "nativeQueryRef": "Rent Contracts"
+              "queryRef": "fact_rent.Rent Contracts (12M)",
+              "nativeQueryRef": "Rent Contracts (12M)"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -77,14 +56,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Rent contracts by month'"
+                  "Value": "false"
                 }
               }
             }

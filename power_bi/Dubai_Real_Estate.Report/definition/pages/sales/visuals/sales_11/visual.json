@@ -1,0 +1,116 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "sales_11",
+  "position": {
+    "x": 20,
+    "y": 546,
+    "z": 1100,
+    "width": 620,
+    "height": 164,
+    "tabOrder": 1100
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_bedrooms"
+                    }
+                  },
+                  "Property": "bedroom_label"
+                }
+              },
+              "queryRef": "dim_bedrooms.bedroom_label",
+              "nativeQueryRef": "bedroom_label"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_sale"
+                    }
+                  },
+                  "Property": "reg_type"
+                }
+              },
+              "queryRef": "fact_sale.reg_type",
+              "nativeQueryRef": "reg_type"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_sale"
+                    }
+                  },
+                  "Property": "Sales"
+                }
+              },
+              "queryRef": "fact_sale.Sales",
+              "nativeQueryRef": "Sales"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_sale"
+                    }
+                  },
+                  "Property": "Median Sale Price"
+                }
+              },
+              "queryRef": "fact_sale.Median Sale Price",
+              "nativeQueryRef": "Median Sale Price"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_sale"
+                    }
+                  },
+                  "Property": "Median Price per Sq Ft"
+                }
+              },
+              "queryRef": "fact_sale.Median Price per Sq Ft",
+              "nativeQueryRef": "Median Price per Sq Ft"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'By bedrooms and status, selected period'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

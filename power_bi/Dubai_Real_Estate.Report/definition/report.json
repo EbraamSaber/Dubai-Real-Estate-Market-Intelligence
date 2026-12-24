@@ -5,7 +5,65 @@
       "name": "CY24SU10",
       "reportVersionAtImport": "5.61",
       "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "DubaiPremium.json",
+      "reportVersionAtImport": "5.61",
+      "type": "RegisteredResources"
     }
   },
+  "resourcePackages": [
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "DubaiPremium.json",
+          "path": "DubaiPremium.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "dubai_areas.json",
+          "path": "dubai_areas.json",
+          "type": "ShapeMap"
+        },
+        {
+          "name": "businessbay.jpg",
+          "path": "businessbay.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "creek.jpg",
+          "path": "creek.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "downtown_night.jpg",
+          "path": "downtown_night.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "jlt.jpg",
+          "path": "jlt.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "marina.jpg",
+          "path": "marina.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "palm.jpg",
+          "path": "palm.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "skyline.jpg",
+          "path": "skyline.jpg",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
   "layoutOptimization": "None"
 }

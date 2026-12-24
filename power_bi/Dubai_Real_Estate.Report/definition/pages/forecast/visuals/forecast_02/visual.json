@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "forecast_02",
   "position": {
-    "x": 640,
-    "y": 70,
+    "x": 20,
+    "y": 72,
     "z": 200,
     "width": 610,
-    "height": 64,
+    "height": 62,
     "tabOrder": 200
   },
   "visual": {
@@ -24,15 +24,30 @@
                       "Entity": "forecast_line"
                     }
                   },
-                  "Property": "series"
+                  "Property": "metric"
                 }
               },
-              "queryRef": "forecast_line.series",
-              "nativeQueryRef": "series"
+              "queryRef": "forecast_line.metric",
+              "nativeQueryRef": "metric"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -48,7 +63,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Series'"
+                  "Value": "'Measure'"
                 }
               }
             }

@@ -2,34 +2,56 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "sales_09",
   "position": {
-    "x": 790,
-    "y": 410,
+    "x": 20,
+    "y": 348,
     "z": 900,
-    "width": 470,
-    "height": 300,
+    "width": 620,
+    "height": 190,
     "tabOrder": 900
   },
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "lineChart",
     "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
-        "Values": {
+        "Category": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_area"
+                      "Entity": "dim_date"
                     }
                   },
-                  "Property": "area"
+                  "Property": "month"
                 }
               },
-              "queryRef": "dim_area.area",
-              "nativeQueryRef": "area"
-            },
+              "queryRef": "dim_date.month",
+              "nativeQueryRef": "month"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_home_type"
+                    }
+                  },
+                  "Property": "home_type"
+                }
+              },
+              "queryRef": "dim_home_type.home_type",
+              "nativeQueryRef": "home_type"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
             {
               "field": {
                 "Measure": {
@@ -38,43 +60,101 @@
                       "Entity": "fact_sale"
                     }
                   },
-                  "Property": "Sales (12M)"
+                  "Property": "Median Price per Sq Ft"
                 }
               },
-              "queryRef": "fact_sale.Sales (12M)",
-              "nativeQueryRef": "Sales (12M)"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fact_sale"
-                    }
-                  },
-                  "Property": "Median Price Change YoY"
-                }
-              },
-              "queryRef": "fact_sale.Median Price Change YoY",
-              "nativeQueryRef": "Median Price Change YoY"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fact_sale"
-                    }
-                  },
-                  "Property": "Off-plan Share (12M)"
-                }
-              },
-              "queryRef": "fact_sale.Off-plan Share (12M)",
-              "nativeQueryRef": "Off-plan Share (12M)"
+              "queryRef": "fact_sale.Median Price per Sq Ft",
+              "nativeQueryRef": "Median Price per Sq Ft"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#257de0'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_home_type"
+                          }
+                        },
+                        "Property": "home_type"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Apartment'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#f47230'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_home_type"
+                          }
+                        },
+                        "Property": "home_type"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Villa'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -90,7 +170,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Activity and price change'"
+                  "Value": "'Median price per sq ft (AED; villa basis changed in 2026)'"
                 }
               }
             }

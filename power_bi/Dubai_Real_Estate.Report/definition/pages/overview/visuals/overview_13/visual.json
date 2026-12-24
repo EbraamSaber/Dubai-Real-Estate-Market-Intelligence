@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "overview_13",
   "position": {
-    "x": 20,
-    "y": 482,
+    "x": 820,
+    "y": 236,
     "z": 1300,
-    "width": 375,
-    "height": 228,
+    "width": 440,
+    "height": 472,
     "tabOrder": 1300
   },
   "visual": {
-    "visualType": "lineChart",
+    "visualType": "clusteredBarChart",
     "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
@@ -21,32 +21,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_date"
+                      "Entity": "dim_area"
                     }
                   },
-                  "Property": "month"
+                  "Property": "area"
                 }
               },
-              "queryRef": "dim_date.month",
-              "nativeQueryRef": "month"
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_home_type"
-                    }
-                  },
-                  "Property": "home_type"
-                }
-              },
-              "queryRef": "dim_home_type.home_type",
-              "nativeQueryRef": "home_type"
+              "queryRef": "dim_area.area",
+              "nativeQueryRef": "area"
             }
           ]
         },
@@ -60,14 +42,32 @@
                       "Entity": "fact_sale"
                     }
                   },
-                  "Property": "Median Sale Price"
+                  "Property": "Sales (12M)"
                 }
               },
-              "queryRef": "fact_sale.Median Sale Price",
-              "nativeQueryRef": "Median Sale Price"
+              "queryRef": "fact_sale.Sales (12M)",
+              "nativeQueryRef": "Sales (12M)"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_sale"
+                  }
+                },
+                "Property": "Sales (12M)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
       }
     },
     "visualContainerObjects": {
@@ -84,7 +84,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Median sale price'"
+                  "Value": "'Areas by sales, last 12 months'"
                 }
               }
             }

@@ -2,73 +2,52 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "rental_05",
   "position": {
-    "x": 20,
-    "y": 142,
+    "x": 950,
+    "y": 72,
     "z": 500,
-    "width": 620,
-    "height": 270,
+    "width": 300,
+    "height": 62,
     "tabOrder": 500
   },
   "visual": {
-    "visualType": "lineChart",
+    "visualType": "slicer",
     "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
-        "Category": {
+        "Values": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_date"
+                      "Entity": "dim_bedrooms"
                     }
                   },
-                  "Property": "month"
+                  "Property": "bedroom_label"
                 }
               },
-              "queryRef": "dim_date.month",
-              "nativeQueryRef": "month"
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_home_type"
-                    }
-                  },
-                  "Property": "home_type"
-                }
-              },
-              "queryRef": "dim_home_type.home_type",
-              "nativeQueryRef": "home_type"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fact_rent"
-                    }
-                  },
-                  "Property": "Median Annual Rent"
-                }
-              },
-              "queryRef": "fact_rent.Median Annual Rent",
-              "nativeQueryRef": "Median Annual Rent"
+              "queryRef": "dim_bedrooms.bedroom_label",
+              "nativeQueryRef": "bedroom_label"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -84,7 +63,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Median annual rent by month'"
+                  "Value": "'Bedrooms'"
                 }
               }
             }

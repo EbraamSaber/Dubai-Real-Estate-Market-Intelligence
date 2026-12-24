@@ -2,48 +2,56 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "sales_08",
   "position": {
-    "x": 20,
-    "y": 410,
+    "x": 650,
+    "y": 140,
     "z": 800,
-    "width": 760,
-    "height": 300,
+    "width": 610,
+    "height": 200,
     "tabOrder": 800
   },
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "columnChart",
     "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
-        "Values": {
+        "Category": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_bedrooms"
+                      "Entity": "dim_date"
                     }
                   },
-                  "Property": "bedroom_label"
+                  "Property": "month"
                 }
               },
-              "queryRef": "dim_bedrooms.bedroom_label",
-              "nativeQueryRef": "bedroom_label"
-            },
+              "queryRef": "dim_date.month",
+              "nativeQueryRef": "month"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_sale"
+                      "Entity": "dim_home_type"
                     }
                   },
-                  "Property": "reg_type"
+                  "Property": "home_type"
                 }
               },
-              "queryRef": "fact_sale.reg_type",
-              "nativeQueryRef": "reg_type"
-            },
+              "queryRef": "dim_home_type.home_type",
+              "nativeQueryRef": "home_type"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
             {
               "field": {
                 "Measure": {
@@ -52,43 +60,101 @@
                       "Entity": "fact_sale"
                     }
                   },
-                  "Property": "Sales"
+                  "Property": "Sales Value"
                 }
               },
-              "queryRef": "fact_sale.Sales",
-              "nativeQueryRef": "Sales"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fact_sale"
-                    }
-                  },
-                  "Property": "Median Sale Price"
-                }
-              },
-              "queryRef": "fact_sale.Median Sale Price",
-              "nativeQueryRef": "Median Sale Price"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fact_sale"
-                    }
-                  },
-                  "Property": "Median Price per Sq Ft"
-                }
-              },
-              "queryRef": "fact_sale.Median Price per Sq Ft",
-              "nativeQueryRef": "Median Price per Sq Ft"
+              "queryRef": "fact_sale.Sales Value",
+              "nativeQueryRef": "Sales Value"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#257de0'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_home_type"
+                          }
+                        },
+                        "Property": "home_type"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Apartment'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#f47230'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_home_type"
+                          }
+                        },
+                        "Property": "home_type"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Villa'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -104,7 +170,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'By bedrooms and status'"
+                  "Value": "'Sales value per month (AED)'"
                 }
               }
             }

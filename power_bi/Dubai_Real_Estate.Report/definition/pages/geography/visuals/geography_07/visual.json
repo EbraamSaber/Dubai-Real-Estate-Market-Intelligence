@@ -1,0 +1,162 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "geography_07",
+  "position": {
+    "x": 20,
+    "y": 518,
+    "z": 700,
+    "width": 1240,
+    "height": 150,
+    "tabOrder": 700
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_area"
+                    }
+                  },
+                  "Property": "area"
+                }
+              },
+              "queryRef": "dim_area.area",
+              "nativeQueryRef": "area"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_area"
+                    }
+                  },
+                  "Property": "map_kind"
+                }
+              },
+              "queryRef": "dim_area.map_kind",
+              "nativeQueryRef": "map_kind"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_sale"
+                    }
+                  },
+                  "Property": "Sales (12M)"
+                }
+              },
+              "queryRef": "fact_sale.Sales (12M)",
+              "nativeQueryRef": "Sales (12M)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_sale"
+                    }
+                  },
+                  "Property": "Area Median Price (12M)"
+                }
+              },
+              "queryRef": "fact_sale.Area Median Price (12M)",
+              "nativeQueryRef": "Area Median Price (12M)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_sale"
+                    }
+                  },
+                  "Property": "Area Price per Sq Ft (12M)"
+                }
+              },
+              "queryRef": "fact_sale.Area Price per Sq Ft (12M)",
+              "nativeQueryRef": "Area Price per Sq Ft (12M)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_rent"
+                    }
+                  },
+                  "Property": "Area Median Rent (12M)"
+                }
+              },
+              "queryRef": "fact_rent.Area Median Rent (12M)",
+              "nativeQueryRef": "Area Median Rent (12M)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_rent"
+                    }
+                  },
+                  "Property": "Gross Rental Yield (12M)"
+                }
+              },
+              "queryRef": "fact_rent.Gross Rental Yield (12M)",
+              "nativeQueryRef": "Gross Rental Yield (12M)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_sale"
+                  }
+                },
+                "Property": "Sales (12M)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Area figures, including areas that are not on the map'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

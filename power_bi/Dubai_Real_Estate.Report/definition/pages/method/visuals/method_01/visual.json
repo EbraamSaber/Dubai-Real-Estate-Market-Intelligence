@@ -2,88 +2,57 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "method_01",
   "position": {
-    "x": 20,
-    "y": 80,
+    "x": 960,
+    "y": 0,
     "z": 100,
-    "width": 610,
-    "height": 630,
+    "width": 320,
+    "height": 66,
     "tabOrder": 100
   },
   "visual": {
-    "visualType": "textbox",
+    "visualType": "image",
     "drillFilterOtherVisuals": true,
     "objects": {
       "general": [
         {
           "properties": {
-            "paragraphs": [
-              {
-                "textRuns": [
-                  {
-                    "value": "Sources",
-                    "textStyle": {
-                      "fontSize": "14pt",
-                      "color": "#0F2436"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Sales: Dubai Real Estate Data (dubairealestatedata.com), based on Dubai Land Department open data. Dubai Open Data Licence.",
-                    "textStyle": {
-                      "fontSize": "11pt",
-                      "color": "#0F2436"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Rents and sales cross-check: Data Dubai (datadubai.ae), from Dubai Land Department open data. CC BY 4.0 as stated by the publisher.",
-                    "textStyle": {
-                      "fontSize": "11pt",
-                      "color": "#0F2436"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Official bulk files could not be reached, so these republications are used.",
-                    "textStyle": {
-                      "fontSize": "11pt",
-                      "color": "#0F2436"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Scope",
-                    "textStyle": {
-                      "fontSize": "14pt",
-                      "color": "#0F2436"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Residential apartments and villas only. Villas may include townhouses. No commercial property, land, hotel units or labour camps.",
-                    "textStyle": {
-                      "fontSize": "11pt",
-                      "color": "#0F2436"
-                    }
-                  }
-                ]
+            "imageUrl": {
+              "expr": {
+                "ResourcePackageItem": {
+                  "PackageName": "RegisteredResources",
+                  "PackageType": 1,
+                  "ItemName": "downtown_night.jpg"
+                }
               }
-            ]
+            }
+          }
+        }
+      ],
+      "imageScaling": [
+        {
+          "properties": {
+            "imageScalingType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Fill'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
           }
         }
       ]

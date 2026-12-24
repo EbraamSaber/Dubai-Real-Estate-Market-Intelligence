@@ -92,6 +92,22 @@ Last 12 complete months.
 Off-plan Share (12M) = CALCULATE ( [Off-plan Share], dim_date[period] = "Last 12 months" )
 ```
 
+## Area Median Price (12M) (fact_sale)
+
+Blank below 30 sales.
+
+```dax
+Area Median Price (12M) = IF ( [Sales (12M)] >= 30, [Median Sale Price (12M)] )
+```
+
+## Area Price per Sq Ft (12M) (fact_sale)
+
+Blank below 30 sales.
+
+```dax
+Area Price per Sq Ft (12M) = IF ( [Sales (12M)] >= 30, [Median Price per Sq Ft (12M)] )
+```
+
 ## Rent Contracts (fact_rent)
 
 Single-unit residential contracts.
@@ -151,6 +167,22 @@ Matches the SQL definition.
 
 ```dax
 Gross Rental Yield (12M) = CALCULATE ( [Gross Rental Yield], dim_date[period] = "Last 12 months" )
+```
+
+## Area Median Rent (12M) (fact_rent)
+
+Blank below 30 contracts.
+
+```dax
+Area Median Rent (12M) = IF ( [Rent Contracts (12M)] >= 30, [Median Annual Rent (12M)] )
+```
+
+## Areas (dim_area)
+
+Areas in the dataset.
+
+```dax
+Areas = COUNTROWS ( dim_area )
 ```
 
 ## Opportunity Score (area_score)

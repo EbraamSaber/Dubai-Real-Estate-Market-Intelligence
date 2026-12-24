@@ -2,62 +2,20 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "rental_08",
   "position": {
-    "x": 650,
-    "y": 420,
+    "x": 846,
+    "y": 140,
     "z": 800,
-    "width": 610,
-    "height": 290,
+    "width": 403,
+    "height": 88,
     "tabOrder": 800
   },
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "card",
     "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
         "Values": {
           "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_area"
-                    }
-                  },
-                  "Property": "area"
-                }
-              },
-              "queryRef": "dim_area.area",
-              "nativeQueryRef": "area"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fact_rent"
-                    }
-                  },
-                  "Property": "Rent Contracts (12M)"
-                }
-              },
-              "queryRef": "fact_rent.Rent Contracts (12M)",
-              "nativeQueryRef": "Rent Contracts (12M)"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fact_rent"
-                    }
-                  },
-                  "Property": "Median Annual Rent (12M)"
-                }
-              },
-              "queryRef": "fact_rent.Median Annual Rent (12M)",
-              "nativeQueryRef": "Median Annual Rent (12M)"
-            },
             {
               "field": {
                 "Measure": {
@@ -76,6 +34,21 @@
         }
       }
     },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "visualContainerObjects": {
       "title": [
         {
@@ -83,14 +56,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'By area, last 12 months'"
+                  "Value": "false"
                 }
               }
             }

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "overview_03",
   "position": {
-    "x": 640,
-    "y": 70,
+    "x": 330,
+    "y": 72,
     "z": 300,
     "width": 300,
-    "height": 64,
+    "height": 62,
     "tabOrder": 300
   },
   "visual": {
@@ -21,18 +21,33 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_bedrooms"
+                      "Entity": "dim_home_type"
                     }
                   },
-                  "Property": "bedroom_label"
+                  "Property": "home_type"
                 }
               },
-              "queryRef": "dim_bedrooms.bedroom_label",
-              "nativeQueryRef": "bedroom_label"
+              "queryRef": "dim_home_type.home_type",
+              "nativeQueryRef": "home_type"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -48,7 +63,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bedrooms'"
+                  "Value": "'Home type'"
                 }
               }
             }

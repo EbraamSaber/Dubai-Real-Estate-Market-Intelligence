@@ -2,37 +2,45 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "rental_01",
   "position": {
-    "x": 20,
-    "y": 70,
+    "x": 960,
+    "y": 0,
     "z": 100,
-    "width": 300,
-    "height": 64,
+    "width": 320,
+    "height": 66,
     "tabOrder": 100
   },
   "visual": {
-    "visualType": "slicer",
+    "visualType": "image",
     "drillFilterOtherVisuals": true,
-    "query": {
-      "queryState": {
-        "Values": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_date"
-                    }
-                  },
-                  "Property": "year"
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "imageUrl": {
+              "expr": {
+                "ResourcePackageItem": {
+                  "PackageName": "RegisteredResources",
+                  "PackageType": 1,
+                  "ItemName": "jlt.jpg"
                 }
-              },
-              "queryRef": "dim_date.year",
-              "nativeQueryRef": "year"
+              }
             }
-          ]
+          }
         }
-      }
+      ],
+      "imageScaling": [
+        {
+          "properties": {
+            "imageScalingType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Fill'"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -41,14 +49,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Year'"
+                  "Value": "false"
                 }
               }
             }

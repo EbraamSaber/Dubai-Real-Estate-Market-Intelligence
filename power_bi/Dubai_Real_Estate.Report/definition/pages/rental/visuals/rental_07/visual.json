@@ -2,48 +2,20 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "rental_07",
   "position": {
-    "x": 20,
-    "y": 420,
+    "x": 433,
+    "y": 140,
     "z": 700,
-    "width": 620,
-    "height": 290,
+    "width": 403,
+    "height": 88,
     "tabOrder": 700
   },
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "card",
     "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
         "Values": {
           "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_bedrooms"
-                    }
-                  },
-                  "Property": "bedroom_label"
-                }
-              },
-              "queryRef": "dim_bedrooms.bedroom_label",
-              "nativeQueryRef": "bedroom_label"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fact_rent"
-                    }
-                  },
-                  "Property": "Rent Contracts (12M)"
-                }
-              },
-              "queryRef": "fact_rent.Rent Contracts (12M)",
-              "nativeQueryRef": "Rent Contracts (12M)"
-            },
             {
               "field": {
                 "Measure": {
@@ -57,24 +29,25 @@
               },
               "queryRef": "fact_rent.Median Annual Rent (12M)",
               "nativeQueryRef": "Median Annual Rent (12M)"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fact_rent"
-                    }
-                  },
-                  "Property": "Gross Rental Yield (12M)"
-                }
-              },
-              "queryRef": "fact_rent.Gross Rental Yield (12M)",
-              "nativeQueryRef": "Gross Rental Yield (12M)"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -83,14 +56,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'By bedrooms, last 12 months'"
+                  "Value": "false"
                 }
               }
             }

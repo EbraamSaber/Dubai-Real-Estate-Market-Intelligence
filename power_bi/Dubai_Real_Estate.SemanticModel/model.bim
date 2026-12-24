@@ -187,6 +187,22 @@
             ],
             "formatString": "0.0%",
             "description": "Last 12 complete months."
+          },
+          {
+            "name": "Area Median Price (12M)",
+            "expression": [
+              "IF ( [Sales (12M)] >= 30, [Median Sale Price (12M)] )"
+            ],
+            "formatString": "\"AED \"#,0",
+            "description": "Blank below 30 sales."
+          },
+          {
+            "name": "Area Price per Sq Ft (12M)",
+            "expression": [
+              "IF ( [Sales (12M)] >= 30, [Median Price per Sq Ft (12M)] )"
+            ],
+            "formatString": "\"AED \"#,0",
+            "description": "Blank below 30 sales."
           }
         ]
       },
@@ -325,6 +341,14 @@
             ],
             "formatString": "0.00%",
             "description": "Matches the SQL definition."
+          },
+          {
+            "name": "Area Median Rent (12M)",
+            "expression": [
+              "IF ( [Rent Contracts (12M)] >= 30, [Median Annual Rent (12M)] )"
+            ],
+            "formatString": "\"AED \"#,0",
+            "description": "Blank below 30 contracts."
           }
         ]
       },
@@ -354,6 +378,12 @@
             "dataType": "string",
             "sourceColumn": "community",
             "summarizeBy": "none"
+          },
+          {
+            "name": "map_kind",
+            "dataType": "string",
+            "sourceColumn": "map_kind",
+            "summarizeBy": "none"
           }
         ],
         "partitions": [
@@ -365,11 +395,21 @@
               "expression": [
                 "let",
                 "    Source = Parquet.Document(File.Contents(DataFolder & \"\\dim_area.parquet\")),",
-                "    Typed = Table.TransformColumnTypes(Source, {{\"area_key\", type text}, {\"area\", type text}, {\"area_name\", type text}, {\"community\", type text}})",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"area_key\", type text}, {\"area\", type text}, {\"area_name\", type text}, {\"community\", type text}, {\"map_kind\", type text}})",
                 "in",
                 "    Typed"
               ]
             }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Areas",
+            "expression": [
+              "COUNTROWS ( dim_area )"
+            ],
+            "formatString": "#,0",
+            "description": "Areas in the dataset."
           }
         ]
       },
@@ -562,6 +602,12 @@
             "summarizeBy": "none"
           },
           {
+            "name": "rank_6m_earlier",
+            "dataType": "double",
+            "sourceColumn": "rank_6m_earlier",
+            "summarizeBy": "none"
+          },
+          {
             "name": "gross_yield_pct",
             "dataType": "double",
             "sourceColumn": "gross_yield_pct",
@@ -607,7 +653,7 @@
               "expression": [
                 "let",
                 "    Source = Parquet.Document(File.Contents(DataFolder & \"\\area_score.parquet\")),",
-                "    Typed = Table.TransformColumnTypes(Source, {{\"area_key\", type text}, {\"home_type\", type text}, {\"score\", type number}, {\"rank\", type number}, {\"rank_p05\", type number}, {\"rank_p95\", type number}, {\"gross_yield_pct\", type number}, {\"price_growth_pct\", type number}, {\"rent_growth_pct\", type number}, {\"sales\", Int64.Type}, {\"volatility_pct\", type number}, {\"cluster_name\", type text}})",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"area_key\", type text}, {\"home_type\", type text}, {\"score\", type number}, {\"rank\", type number}, {\"rank_p05\", type number}, {\"rank_p95\", type number}, {\"rank_6m_earlier\", type number}, {\"gross_yield_pct\", type number}, {\"price_growth_pct\", type number}, {\"rent_growth_pct\", type number}, {\"sales\", Int64.Type}, {\"volatility_pct\", type number}, {\"cluster_name\", type text}})",
                 "in",
                 "    Typed"
               ]
@@ -823,6 +869,45 @@
             }
           }
         ]
+      },
+      {
+        "name": "score_sensitivity",
+        "columns": [
+          {
+            "name": "scenario",
+            "dataType": "string",
+            "sourceColumn": "scenario",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "spearman",
+            "dataType": "double",
+            "sourceColumn": "spearman",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "max_rank_move",
+            "dataType": "int64",
+            "sourceColumn": "max_rank_move",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "score_sensitivity",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Parquet.Document(File.Contents(DataFolder & \"\\score_sensitivity.parquet\")),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"scenario\", type text}, {\"spearman\", type number}, {\"max_rank_move\", Int64.Type}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
       }
     ],
     "relationships": [
@@ -921,7 +1006,7 @@
     "annotations": [
       {
         "name": "PBI_QueryOrder",
-        "value": "[\"DataFolder\", \"fact_sale\", \"fact_rent\", \"dim_area\", \"dim_date\", \"dim_home_type\", \"dim_bedrooms\", \"dim_band\", \"area_score\", \"forecast_line\", \"forecast_test\"]"
+        "value": "[\"DataFolder\", \"fact_sale\", \"fact_rent\", \"dim_area\", \"dim_date\", \"dim_home_type\", \"dim_bedrooms\", \"dim_band\", \"area_score\", \"forecast_line\", \"forecast_test\", \"score_sensitivity\"]"
       },
       {
         "name": "__PBI_TimeIntelligenceEnabled",

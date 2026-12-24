@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "investment_03",
   "position": {
-    "x": 846,
-    "y": 70,
+    "x": 433,
+    "y": 72,
     "z": 300,
     "width": 403,
-    "height": 64,
+    "height": 62,
     "tabOrder": 300
   },
   "visual": {
@@ -21,18 +21,33 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "area_score"
+                      "Entity": "dim_area"
                     }
                   },
-                  "Property": "cluster_name"
+                  "Property": "area"
                 }
               },
-              "queryRef": "area_score.cluster_name",
-              "nativeQueryRef": "cluster_name"
+              "queryRef": "dim_area.area",
+              "nativeQueryRef": "area"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -48,7 +63,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cluster profile'"
+                  "Value": "'Area'"
                 }
               }
             }

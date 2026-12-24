@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "overview_06",
   "position": {
-    "x": 226,
-    "y": 142,
+    "x": 20,
+    "y": 140,
     "z": 600,
     "width": 196,
-    "height": 92,
+    "height": 88,
     "tabOrder": 600
   },
   "visual": {
@@ -24,15 +24,45 @@
                       "Entity": "fact_sale"
                     }
                   },
-                  "Property": "Sales Value (12M)"
+                  "Property": "Sales (12M)"
                 }
               },
-              "queryRef": "fact_sale.Sales Value (12M)",
-              "nativeQueryRef": "Sales Value (12M)"
+              "queryRef": "fact_sale.Sales (12M)",
+              "nativeQueryRef": "Sales (12M)"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
     }
   }
 }
