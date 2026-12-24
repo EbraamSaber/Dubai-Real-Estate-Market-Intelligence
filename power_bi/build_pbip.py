@@ -248,6 +248,16 @@ def panel(fill: str, transparency: int) -> list:
     return [{"properties": {"show": literal("true"), "color": solid(fill), "transparency": literal(f"{transparency}D")}}]
 
 
+def gradient(measure: str, low: str, high: str) -> list:
+    """Colour each shape by the measure, pale for low and dark for high."""
+    stop = lambda colour: {"color": {"Literal": {"Value": f"'{colour}'"}}}
+    rule = {"Input": field(measure)["field"], "FillRule": {"linearGradient2": {
+        "min": stop(low), "max": stop(high),
+        "nullColoringStrategy": {"strategy": {"Literal": {"Value": "'noColor'"}}}}}}
+    return [{"properties": {"fill": {"solid": {"color": {"expr": {"FillRule": rule}}}}},
+             "selector": {"data": [{"dataViewWildcard": {"matchingOption": 1}}]}}]
+
+
 def textbox(x: int, y: int, w: int, h: int, paragraphs: list[tuple[str, str]], transparency: int = 22) -> dict:
     content = []
     for text, size in paragraphs:
@@ -286,6 +296,19 @@ SHARED = (("Year", "dim_date[year]"), ("Area", "dim_area[area]"), ("Home type", 
           ("Bedrooms", "dim_bedrooms[bedroom_label]"), ("Ready / off-plan (sales)", "fact_sale[reg_type]"))
 
 
+def starting_on(slicer: dict, column: str, value: str) -> dict:
+    """A slicer that opens with one value selected; the reader can change it."""
+    slicer["visual"]["objects"]["general"] = [{"properties": {"filter": {"filter": only(column, value)["filter"]}}}]
+    return slicer
+
+
+def forecast_slicers() -> list:
+    """The forecast chart averages whatever is selected, so it must open on a single measure and series."""
+    measure, series = slicers(("Measure", "forecast_line[metric]"), ("Series", "forecast_line[series]"))
+    return [starting_on(measure, "forecast_line[metric]", "Annual rent"),
+            starting_on(series, "forecast_line[series]", "Dubai apartments")]
+
+
 def cards(measures: list[str], y: int = 140) -> list:
     width = 1240 // len(measures)
     raw = {"labels": [{"properties": {"labelDisplayUnits": literal("1D")}}]}
@@ -308,7 +331,8 @@ def shape_map(x: int, y: int, w: int, h: int, title: str, measure: str) -> dict:
     packaged = {"geoJson": {"type": text_literal("packaged"), "name": text_literal(MAP_FILE),
                             "content": resource(MAP_FILE)}}
     out = visual("shapeMap", x, y, w, h, title, objects={"shape": [{"properties": {
-        "map": packaged, "projectionEnum": text_literal("mercator")}}]},
+        "map": packaged, "projectionEnum": text_literal("mercator")}}],
+        "dataPoint": gradient(measure, "#cce3fd", "#0e3d7e")},
         Category=["dim_area[area]"], Value=[measure])
     box = out["visual"]["visualContainerObjects"]
     box["background"] = panel(CREAM, 15)
@@ -399,7 +423,7 @@ def pages() -> list[tuple[str, str, list]]:
                      "unmapped areas appear in the table only.", "9pt")])]
     forecasting = [*header("Forecasts and Backtests",
                            "Recorded values, forecasts that passed backtests, and how every model did. Apartments only."),
-                   *slicers(("Measure", "forecast_line[metric]"), ("Series", "forecast_line[series]")),
+                   *forecast_slicers(),
                    visual("lineChart", 20, 140, 1240, 300, "Recorded, forecast and 80% range (choose one measure and series)",
                           Category=["forecast_line[month]"],
                           Y=["forecast_line.[Actual Value]", "forecast_line.[Forecast Value]", "forecast_line.[Forecast Low (80%)]",
@@ -476,8 +500,13 @@ def build() -> None:
     write(OUT / f"{NAME}.pbip", {
         "$schema": f"{SCHEMA}/pbip/pbipProperties/1.0.0/schema.json", "version": "1.0",
         "artifacts": [{"report": {"path": f"{NAME}.Report"}}], "settings": {"enableAutoRecovery": True}})
-    write(model_dir / "definition.pbism", {"version": "1.0", "settings": {}})
-    write(model_dir / "model.bim", model())
+    if (model_dir / "definition").is_dir():
+        # Desktop converts the model to TMDL when it saves. Writing model.bim beside it would give the
+        # project two models, so the saved one is kept. Delete that folder to regenerate the model here.
+        print("model: kept as saved by Power BI Desktop (TMDL)")
+    else:
+        write(model_dir / "definition.pbism", {"version": "1.0", "settings": {}})
+        write(model_dir / "model.bim", model())
     write(report_dir / "definition.pbir", {"version": "4.0", "datasetReference": {
         "byPath": {"path": f"../{NAME}.SemanticModel"}}})
     definition = report_dir / "definition"

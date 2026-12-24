@@ -3,6 +3,7 @@
 They show that the files agree with each other. They do not replace opening the report in
 Power BI Desktop: DAX is not executed and nothing is drawn.
 """
+import importlib.util
 import json
 import re
 from pathlib import Path
@@ -11,7 +12,8 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "power_bi" / "Dubai_Real_Estate.Report"
-MODEL = ROOT / "power_bi" / "Dubai_Real_Estate.SemanticModel" / "model.bim"
+SEMANTIC = ROOT / "power_bi" / "Dubai_Real_Estate.SemanticModel"
+TMDL = SEMANTIC / "definition"  # written by Power BI Desktop when it saves; model.bim before that
 
 
 def read(path: Path):
@@ -19,8 +21,56 @@ def read(path: Path):
 
 
 @pytest.fixture(scope="module")
-def tables():
-    return {t["name"]: t for t in read(MODEL)["model"]["tables"]}
+def model():
+    """The model the generator defines. test_saved_model_matches_the_generator ties it to the files."""
+    spec = importlib.util.spec_from_file_location("build_pbip", ROOT / "power_bi" / "build_pbip.py")
+    builder = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(builder)
+    return builder.model()["model"]
+
+
+@pytest.fixture(scope="module")
+def tables(model):
+    return {t["name"]: t for t in model["tables"]}
+
+
+def unquote(name: str) -> str:
+    return name[1:-1].replace("''", "'") if name.startswith("'") else name
+
+
+def saved_shape():
+    """(tables, columns, measures, relationships) as the project holds them on disk."""
+    if not TMDL.is_dir():
+        model = read(SEMANTIC / "model.bim")["model"]
+        return ({t["name"] for t in model["tables"]},
+                {(t["name"], c["name"]) for t in model["tables"] for c in t["columns"]},
+                {(t["name"], m["name"]) for t in model["tables"] for m in t.get("measures", [])},
+                {(r["fromTable"], r["fromColumn"], r["toTable"], r["toColumn"]) for r in model["relationships"]})
+    name = r"('(?:[^']|'')+'|[^\s=.]+)"
+    names, columns, measures = set(), set(), set()
+    for path in (TMDL / "tables").glob("*.tmdl"):
+        text = path.read_text(encoding="utf-8-sig")
+        table = unquote(re.search(rf"^table {name}", text, re.M).group(1))
+        names.add(table)
+        columns |= {(table, unquote(n)) for n in re.findall(rf"^\tcolumn {name}", text, re.M)}
+        measures |= {(table, unquote(n)) for n in re.findall(rf"^\tmeasure {name}", text, re.M)}
+    links = set()
+    for block in re.split(r"^relationship ", (TMDL / "relationships.tmdl").read_text(encoding="utf-8-sig"), flags=re.M)[1:]:
+        ends = [re.search(rf"{side}Column: {name}\.{name}", block).groups() for side in ("from", "to")]
+        links.add(tuple(unquote(part) for end in ends for part in end))
+    return names, columns, measures, links
+
+
+def test_saved_model_matches_the_generator(model):
+    names, columns, measures, links = saved_shape()
+    assert names == {t["name"] for t in model["tables"]}
+    assert columns == {(t["name"], c["name"]) for t in model["tables"] for c in t["columns"]}
+    assert measures == {(t["name"], m["name"]) for t in model["tables"] for m in t.get("measures", [])}
+    assert links == {(r["fromTable"], r["fromColumn"], r["toTable"], r["toColumn"]) for r in model["relationships"]}
+
+
+def test_model_is_stored_once():
+    assert TMDL.is_dir() != (SEMANTIC / "model.bim").is_file()
 
 
 def references(node):
@@ -73,8 +123,8 @@ def test_variables_are_not_dax_function_names(tables):
     assert not bad
 
 
-def test_relationships_join_existing_columns(tables):
-    for link in read(MODEL)["model"]["relationships"]:
+def test_relationships_join_existing_columns(model, tables):
+    for link in model["relationships"]:
         for side in ("from", "to"):
             columns = {c["name"] for c in tables[link[f"{side}Table"]]["columns"]}
             assert link[f"{side}Column"] in columns, link["name"]
@@ -85,6 +135,14 @@ def test_visuals_fit_on_their_page():
         box = read(path)["position"]
         assert box["x"] >= 0 and box["y"] >= 0, path.parent.name
         assert box["x"] + box["width"] <= 1280 and box["y"] + box["height"] <= 720, path.parent.name
+
+
+def test_forecast_chart_opens_on_one_series():
+    """Unfiltered, the chart would average annual rents together with prices per square foot."""
+    selected = [read(path)["visual"].get("objects", {}).get("general") for path in
+                REPORT.glob("definition/pages/forecast/visuals/*/visual.json")
+                if read(path)["visual"]["visualType"] == "slicer"]
+    assert len(selected) == 2 and all(selected)
 
 
 def test_registered_resources_exist():

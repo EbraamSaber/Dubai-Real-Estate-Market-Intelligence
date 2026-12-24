@@ -1,16 +1,17 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "sales_07",
   "position": {
     "x": 650,
     "y": 140,
     "z": 700,
-    "height": 200,
     "width": 610,
+    "height": 200,
     "tabOrder": 700
   },
   "visual": {
     "visualType": "columnChart",
+    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
         "Category": {
@@ -27,8 +28,7 @@
                 }
               },
               "queryRef": "dim_date.month",
-              "nativeQueryRef": "month",
-              "active": true
+              "nativeQueryRef": "month"
             }
           ]
         },
@@ -190,7 +190,6 @@
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }
