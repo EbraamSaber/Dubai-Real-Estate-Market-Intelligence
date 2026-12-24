@@ -31,7 +31,7 @@ Twelve months to November 2026 against the twelve before:
 | Gross rental yield (before costs) | 6.49% | |
 | Off-plan share of sales | 73.7% | from 71.5% |
 
-Full discussion: [reports/final_business_report.md](reports/final_business_report.md). Slide deck: download [the HTML presentation](presentation/Dubai_Real_Estate_Market_Intelligence.html) and open it in a browser (arrow keys move, F for full screen). Rebuild it with `python presentation/build_presentation.py`.
+Full discussion: [reports/final_business_report.md](reports/final_business_report.md). Slide deck: download [the HTML presentation](presentation/dist/Dubai_Real_Estate_Market_Intelligence.html) and open it in a browser (arrow keys, click or swipe to move; F for full screen). See [presentation/README.md](presentation/README.md).
 
 ## Data sources
 
@@ -39,7 +39,9 @@ Full discussion: [reports/final_business_report.md](reports/final_business_repor
 |---|---|---|
 | Sales (primary) | [dubairealestatedata](https://huggingface.co/datasets/dubairealestatedata/dubai-real-estate-sales-transactions) | Dubai Open Data Licence |
 | Rents, sales cross-check | [datadubai.ae](https://datadubai.ae/transactions/) | CC BY 4.0 |
-| Area boundaries | [OpenStreetMap](https://www.openstreetmap.org/copyright) | ODbL |
+| Area boundaries and outlines | [OpenStreetMap](https://www.openstreetmap.org/copyright) | ODbL |
+| Basemap | [OpenFreeMap](https://openfreemap.org) (OpenMapTiles, OpenStreetMap data) | Free with attribution |
+| Photographs | [Wikimedia Commons](https://commons.wikimedia.org) | CC0, CC BY or CC BY-SA, listed in [shared/assets/images.json](shared/assets/images.json) |
 
 Both transaction sources are independent republications of Dubai Land Department records. The official bulk files could not be reached, and access controls were not bypassed. The official licence text has not been read. Raw data is not included in this repository. Nothing here is endorsed by any government body.
 
@@ -47,7 +49,7 @@ Both transaction sources are independent republications of Dubai Land Department
 
 - **Sales:** 1,397,311 records from 1975 to 14 December 2026; 1,126,099 classified as homes.
 - **Rents:** 8,958,576 contracts from 2010; 5,925,786 classified as homes.
-- **Areas:** 193 areas, 89 of them mapped, covering 76% of the last year's sales.
+- **Areas:** 193 areas. 89 have an OpenStreetMap boundary and 19 a residential outline (shapes cover 82.7% of the last year's sales), 27 have a location point only and 58 are not mapped.
 - **Homes:** apartments and villas. Villas may include townhouses. Commercial property, land, hotel units and labour camps are excluded.
 
 ## Architecture
@@ -59,14 +61,15 @@ flowchart LR
     C --> D[Python<br/>statistics, score, clustering, forecasts]
     C --> E[Power BI project]
     D --> E
-    C --> F[JSON export]
+    C --> F[shared/data and shared/geography]
     D --> F
-    F --> G[Static web dashboard]
+    F --> G[Web dashboard]
+    F --> H[HTML presentation]
 ```
 
 ## Stack
 
-Python 3.13, DuckDB, pandas, statsmodels, scikit-learn, XGBoost (SHAP contributions), Shapely; Power BI (PBIP); Next.js, TypeScript, Tailwind CSS, ECharts, MapLibre.
+Python 3.13, DuckDB, pandas, statsmodels, scikit-learn, XGBoost (SHAP contributions), Shapely; Power BI (PBIP); React, TypeScript, Next.js, Vite, Tailwind CSS, ECharts, MapLibre.
 
 ## Engineering workflow
 
@@ -117,10 +120,10 @@ pip install -r requirements.txt
 python src/run_pipeline.py --download   # about 45 minutes after the download
 python -m pytest
 python notebooks/build_notebooks.py       # optional: re-run the notebooks
-cd web_dashboard
-npm ci
-npm run build
-npm run serve
+npm ci                                 # web dashboard and presentation together
+npm run web:build && npm run web:serve # dashboard at http://localhost:3000
+npm run deck:build                     # presentation/dist/*.html
+python power_bi/build_pbip.py          # optional; overwrites edits made in Power BI Desktop
 ```
 
 A later download brings newer and revised records, so figures will differ from those above. The reporting month is set in the SQL configuration and does not move by itself.
@@ -135,6 +138,8 @@ A later download brings newer and revised records, so figures will differ from t
 | `reports/` | Requirements, methods, findings, business report |
 | `power_bi/` | Power BI project and measures |
 | `web_dashboard/` | Web application |
+| `presentation/` | Slide deck (React, built to one HTML file) |
+| `shared/` | Design tokens, components, exported data, map geography and photographs used by the products |
 | `tests/` | Automated tests |
 | `visuals/` | Charts and screenshots |
 

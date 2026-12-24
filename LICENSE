@@ -27,3 +27,5 @@ It does not cover third-party data, map data or any figures and files derived
 from them. Those remain subject to the terms of their sources, listed in
 reports/data_acquisition_plan.md. Area boundaries are (c) OpenStreetMap
 contributors, available under the Open Database License (ODbL).
+Photographs in shared/assets and the copies built into the products remain under the
+licences recorded per file in shared/assets/images.json (CC0, CC BY or CC BY-SA).

@@ -18,7 +18,7 @@ Updated 24 December 2026 after profiling the full data.
 | Sale-price forecast | Partial | Market level failed; a few areas passed |
 | Rent forecast | Partial | Market 6-month and some areas passed |
 | Opportunity Score | Partial | 53 rows have all five parts; villa ranks unstable |
-| Community maps | Partial | 89 of 193 areas matched, 76% of sales |
+| Community maps | Partial | 108 of 193 areas with a shape (89 boundaries, 19 residential outlines), 82.7% of sales; 27 more as points |
 | Projects and supply | Not used | Only a third-party summary list obtained; not analysed |
 | Units and buildings enrichment | Not feasible | No file obtained |
 | Official price index | Not feasible | No file obtained |

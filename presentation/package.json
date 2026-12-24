@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node -e \"require('fs').renameSync('dist/index.html','dist/Dubai_Real_Estate_Market_Intelligence.html')\"",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

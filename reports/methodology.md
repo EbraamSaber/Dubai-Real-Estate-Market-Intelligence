@@ -13,7 +13,7 @@
 | Clustering | `src/modeling/clustering.py` | Profiles and method comparison |
 | Forecasting | `src/modeling/forecasting.py` | Backtests, verdicts, published forecasts |
 | Statistics | `src/analytics/statistics_tests.py` | Tests, regression, seasonality, unusual months |
-| Map | `src/geospatial/boundaries.py` | 89 of 193 areas matched, covering 76% of sales |
+| Map | `src/geospatial/boundaries.py` | 108 of 193 areas with a shape (89 boundaries, 19 residential outlines), 82.7% of sales; 27 more as points |
 | Quality | `src/validation/quality.py` | `data_quality_report.md` |
 | Export | `src/analytics/export.py` | Web JSON and Power BI Parquet |
 

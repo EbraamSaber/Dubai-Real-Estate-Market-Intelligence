@@ -31,3 +31,6 @@ Routine choices, listed so the owner can challenge them.
 | Forecasts need a typical miss of 10% or less (added after first results, only removes forecasts) | Wide or biased models are not useful |
 | Seven notebooks instead of fourteen | One per question, no thin notebooks |
 | No FastAPI | The site reads precomputed files |
+| Map shows three classes: boundary, residential outline, location point | Several large communities (Dubai Marina, Creek Harbour, Town Square) have no administrative boundary in OpenStreetMap; outlines and points are labelled as such, never as boundaries |
+| Photographs only from Wikimedia Commons, open licences, verified subject | An area without a suitable picture shows none rather than a substitute |
+| Power BI area medians are blank below 30 records | Tiny samples would otherwise top the area rankings |

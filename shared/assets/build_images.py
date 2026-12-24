@@ -52,6 +52,11 @@ def plain(value: str) -> str:
     return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", value)).split())
 
 
+def author(name: str) -> str:
+    profile = re.fullmatch(r"https?://pixabay\.com/users/(.+?)(?:-\d+)?/?", name)
+    return f"{profile.group(1)} (Pixabay)" if profile else name or "Unknown"
+
+
 def area_shapes() -> dict:
     path = ROOT / "shared" / "geography" / "areas.geojson"
     return {f["properties"]["area_key"]: shape(f["geometry"]) for f in json.loads(path.read_text(encoding="utf-8"))["features"]}
@@ -93,7 +98,7 @@ def photographs() -> None:
         lat, lon = coordinates.get("lat"), coordinates.get("lon")
         out.append({
             "id": item["id"], "file": file, "subject": item["subject"], "areaKeys": item["areaKeys"], "title": item["title"],
-            "artist": value("Artist") or "Unknown", "licence": licence, "licenceUrl": meta.get("LicenseUrl", {}).get("value", ""),
+            "artist": author(value("Artist")), "licence": licence, "licenceUrl": meta.get("LicenseUrl", {}).get("value", ""),
             "source": info["descriptionurl"], "taken": value("DateTimeOriginal")[:10], "lat": lat, "lon": lon,
             "verification": verify(lat, lon, item["areaKeys"], shapes),
         })

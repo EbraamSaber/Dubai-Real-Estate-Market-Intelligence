@@ -75,7 +75,7 @@ export function scatterOption(points: ScatterPoint[], groups: string[], xName: s
       },
     },
     xAxis: { type: "value", name: xName, nameLocation: "middle", nameGap: 28, scale: true, ...AXIS },
-    yAxis: { type: "value", name: yName, scale: true, ...AXIS },
+    yAxis: { type: "value", name: yName, scale: true, ...AXIS, nameTextStyle: { color: C.muted, align: "left" } },
     series: groups.map((g, i) => ({
       type: "scatter" as const, name: g, symbolSize: 11,
       itemStyle: { color: SERIES[i % SERIES.length], borderColor: "#fff", borderWidth: 1.5 },
