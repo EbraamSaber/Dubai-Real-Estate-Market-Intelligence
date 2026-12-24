@@ -66,7 +66,7 @@ const Data: FC = () => (
 );
 
 const MarketDivider: FC = () => (
-  <Cinematic id="downtown">
+  <Cinematic id="downtown_night">
     <div className="lux-kicker on-dark reveal">Part one</div>
     <h2 className="reveal" style={delay(1)}>Market performance</h2>
     <p className="reveal" style={delay(2)}>What sold, what was let, and at what price in the 12 months to {asOf}</p>
@@ -119,7 +119,7 @@ const PriceRent: FC = () => {
 };
 
 const PlaceDivider: FC = () => (
-  <Cinematic id="marina">
+  <Cinematic id="marina_beach">
     <div className="lux-kicker on-dark reveal">Part two</div>
     <h2 className="reveal" style={delay(1)}>Where in Dubai</h2>
     <p className="reveal" style={delay(2)}>Area by area: price, rent, yield, growth and ranking</p>

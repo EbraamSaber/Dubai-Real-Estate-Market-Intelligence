@@ -1,0 +1,14 @@
+[
+ {"id": "skyline", "title": "File:Dubai skyline unsplash.jpg", "subject": "Dubai skyline", "areaKeys": []},
+ {"id": "downtown_night", "title": "File:Downtown, Dubai (36714617205).jpg", "subject": "Downtown Dubai at night", "areaKeys": []},
+ {"id": "downtown", "title": "File:Dubai views from Burj Khalifa (48393100241).jpg", "subject": "Downtown Dubai seen from Burj Khalifa", "areaKeys": ["BURJ KHALIFA"]},
+ {"id": "marina", "title": "File:Dubai Marina (4).jpg", "subject": "Dubai Marina", "areaKeys": ["MARSA DUBAI"]},
+ {"id": "marina_beach", "title": "File:Dubai Marina beach (54865809126).jpg", "subject": "Dubai Marina beach", "areaKeys": []},
+ {"id": "palm", "title": "File:The View at the Palm, Dubai - 53384430701.jpg", "subject": "Palm Jumeirah from The View", "areaKeys": ["PALM JUMEIRAH"]},
+ {"id": "businessbay", "title": "File:2026-Dubai.Business Bay - 6 (55158256426).jpg", "subject": "Business Bay", "areaKeys": ["BUSINESS BAY"]},
+ {"id": "creek", "title": "File:DUBAI CREEK HARBOUR 5.jpg", "subject": "Dubai Creek Harbour", "areaKeys": ["AL KHAIRAN FIRST"]},
+ {"id": "arjan", "title": "File:Mircale Gardern-Great Attractions of Dubai.jpg", "subject": "Dubai Miracle Garden, Arjan", "areaKeys": ["AL BARSHAA SOUTH THIRD"]},
+ {"id": "intcity", "title": "File:International City - Spain Building by fadi fayyadh al toubeh - panoramio.jpg", "subject": "International City, Spain cluster", "areaKeys": ["AL WARSAN FIRST"]},
+ {"id": "jlt", "title": "File:Jumeirah Lakes Towers Park @ Dubai.jpg", "subject": "Jumeirah Lakes Towers park", "areaKeys": ["AL THANYAH FIFTH"]},
+ {"id": "motorcity", "title": "File:Dubai Motor City neighborhood.jpg", "subject": "Motor City neighbourhood", "areaKeys": ["AL HEBIAH FIRST"]}
+]

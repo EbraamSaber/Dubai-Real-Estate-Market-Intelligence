@@ -201,7 +201,8 @@ def powerbi(con) -> None:
         "dim_bedrooms": """SELECT bedrooms, CASE bedrooms WHEN 0 THEN 'Studio' WHEN 5 THEN '5 or more'
                                  ELSE bedrooms::VARCHAR END AS bedroom_label FROM range(0, 6) t(bedrooms)""",
         "dim_band": """SELECT DISTINCT size_band(sqft) AS band FROM range(100, 4000, 100) t(sqft) UNION ALL SELECT 'any'""",
-        "area_score": """SELECT k.area_key, k.home_type, s.score, s.rank, s.rank_p05, s.rank_p95, k.gross_yield_pct,
+        "area_score": """SELECT k.area_key, k.home_type, s.score, s.rank, s.rank_p05, s.rank_p95, s.rank_6m_earlier,
+                                k.gross_yield_pct,
                                 k.price_growth_pct, k.rent_growth_pct, k.sales, k.volatility_pct, c.cluster_name
                          FROM area_kpi k LEFT JOIN score_area s USING (area_key, home_type)
                          LEFT JOIN cluster_area c USING (area_key, home_type) WHERE k.sales >= 30""",
@@ -221,6 +222,12 @@ def powerbi(con) -> None:
     }
     for name, sql in tables.items():
         con.execute(f"COPY ({sql}) TO '{(POWERBI / (name + '.parquet')).as_posix()}' (FORMAT parquet)")
+    # ranking sensitivity: the weight scenarios plus the six-month window shift, in one table
+    sensitivity = records(con, "SELECT scenario, spearman, max_rank_move FROM score_sensitivity", digits=3)
+    sensitivity += [{"scenario": f"Window 6 months earlier ({home.lower()}s)", "spearman": value, "max_rank_move": None}
+                    for home, value in time_stability(con).items()]
+    frame = pd.DataFrame(sensitivity).astype({"max_rank_move": "Int64", "spearman": "float64"})
+    con.execute(f"COPY (SELECT * FROM frame) TO '{(POWERBI / 'score_sensitivity.parquet').as_posix()}' (FORMAT parquet)")
 
 
 def run(database: Path = DATABASE) -> None:

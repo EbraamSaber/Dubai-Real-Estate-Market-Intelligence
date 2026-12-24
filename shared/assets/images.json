@@ -1,1 +1,200 @@
-[]
+[
+ {
+  "id": "skyline",
+  "file": "skyline.jpg",
+  "subject": "Dubai skyline",
+  "areaKeys": [],
+  "title": "File:Dubai skyline unsplash.jpg",
+  "artist": "Robert Bock",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Dubai_skyline_unsplash.jpg",
+  "taken": "2016-04-30",
+  "lat": null,
+  "lon": null,
+  "verification": "City view; identified by its Wikimedia Commons title and category"
+ },
+ {
+  "id": "downtown_night",
+  "file": "downtown_night.jpg",
+  "subject": "Downtown Dubai at night",
+  "areaKeys": [],
+  "title": "File:Downtown, Dubai (36714617205).jpg",
+  "artist": "https://pixabay.com/users/bulletrain743-3598825/",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Downtown,_Dubai_(36714617205).jpg",
+  "taken": "2016-10-26",
+  "lat": null,
+  "lon": null,
+  "verification": "City view; identified by its Wikimedia Commons title and category"
+ },
+ {
+  "id": "downtown",
+  "file": "downtown.jpg",
+  "subject": "Downtown Dubai seen from Burj Khalifa",
+  "areaKeys": [
+   "BURJ KHALIFA"
+  ],
+  "title": "File:Dubai views from Burj Khalifa (48393100241).jpg",
+  "artist": "Raita Futo from Tokyo, Japan",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dubai_views_from_Burj_Khalifa_(48393100241).jpg",
+  "taken": "2017-09-08",
+  "lat": 25.194769,
+  "lon": 55.277838,
+  "verification": "Camera position is inside the area"
+ },
+ {
+  "id": "marina",
+  "file": "marina.jpg",
+  "subject": "Dubai Marina",
+  "areaKeys": [
+   "MARSA DUBAI"
+  ],
+  "title": "File:Dubai Marina (4).jpg",
+  "artist": "Radosław Botev",
+  "licence": "CC BY 3.0 pl",
+  "licenceUrl": "https://creativecommons.org/licenses/by/3.0/pl/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Dubai_Marina_(4).jpg",
+  "taken": "2024-07-24",
+  "lat": 25.084123,
+  "lon": 55.146003,
+  "verification": "Camera position is 0.1 km from the area shape"
+ },
+ {
+  "id": "marina_beach",
+  "file": "marina_beach.jpg",
+  "subject": "Dubai Marina beach",
+  "areaKeys": [],
+  "title": "File:Dubai Marina beach (54865809126).jpg",
+  "artist": "kishjar? from Moscow, Russia",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dubai_Marina_beach_(54865809126).jpg",
+  "taken": "Taken on 1",
+  "lat": 25.083325,
+  "lon": 55.135273,
+  "verification": "City view; identified by its Wikimedia Commons title and category"
+ },
+ {
+  "id": "palm",
+  "file": "palm.jpg",
+  "subject": "Palm Jumeirah from The View",
+  "areaKeys": [
+   "PALM JUMEIRAH"
+  ],
+  "title": "File:The View at the Palm, Dubai - 53384430701.jpg",
+  "artist": "dconvertini",
+  "licence": "CC BY-SA 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:The_View_at_the_Palm,_Dubai_-_53384430701.jpg",
+  "taken": "Taken on 1",
+  "lat": 25.114231,
+  "lon": 55.138814,
+  "verification": "Camera position is inside the area"
+ },
+ {
+  "id": "businessbay",
+  "file": "businessbay.jpg",
+  "subject": "Business Bay",
+  "areaKeys": [
+   "BUSINESS BAY"
+  ],
+  "title": "File:2026-Dubai.Business Bay - 6 (55158256426).jpg",
+  "artist": "Werner Bayer",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:2026-Dubai.Business_Bay_-_6_(55158256426).jpg",
+  "taken": "2026-01-27",
+  "lat": 25.186875,
+  "lon": 55.271905,
+  "verification": "Camera position is inside the area"
+ },
+ {
+  "id": "creek",
+  "file": "creek.jpg",
+  "subject": "Dubai Creek Harbour",
+  "areaKeys": [
+   "AL KHAIRAN FIRST"
+  ],
+  "title": "File:DUBAI CREEK HARBOUR 5.jpg",
+  "artist": "SHARON VISHAKHAM",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:DUBAI_CREEK_HARBOUR_5.jpg",
+  "taken": "2024-01-18",
+  "lat": 25.202375,
+  "lon": 55.341883,
+  "verification": "Camera position is inside the area"
+ },
+ {
+  "id": "arjan",
+  "file": "arjan.jpg",
+  "subject": "Dubai Miracle Garden, Arjan",
+  "areaKeys": [
+   "AL BARSHAA SOUTH THIRD"
+  ],
+  "title": "File:Mircale Gardern-Great Attractions of Dubai.jpg",
+  "artist": "Alfiemark",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mircale_Gardern-Great_Attractions_of_Dubai.jpg",
+  "taken": "2020-02-08",
+  "lat": 25.060007,
+  "lon": 55.242276,
+  "verification": "Camera position is inside the area"
+ },
+ {
+  "id": "intcity",
+  "file": "intcity.jpg",
+  "subject": "International City, Spain cluster",
+  "areaKeys": [
+   "AL WARSAN FIRST"
+  ],
+  "title": "File:International City - Spain Building by fadi fayyadh al toubeh - panoramio.jpg",
+  "artist": "Fadi Fayad Al Taoba",
+  "licence": "CC BY 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:International_City_-_Spain_Building_by_fadi_fayyadh_al_toubeh_-_panoramio.jpg",
+  "taken": "Taken on 1",
+  "lat": 25.166144,
+  "lon": 55.407529,
+  "verification": "Camera position is inside the area"
+ },
+ {
+  "id": "jlt",
+  "file": "jlt.jpg",
+  "subject": "Jumeirah Lakes Towers park",
+  "areaKeys": [
+   "AL THANYAH FIFTH"
+  ],
+  "title": "File:Jumeirah Lakes Towers Park @ Dubai.jpg",
+  "artist": "Guilhem Vellut",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Jumeirah_Lakes_Towers_Park_@_Dubai.jpg",
+  "taken": "Taken on 1",
+  "lat": null,
+  "lon": null,
+  "verification": "No camera coordinates; identified by its Wikimedia Commons title and category"
+ },
+ {
+  "id": "motorcity",
+  "file": "motorcity.jpg",
+  "subject": "Motor City neighbourhood",
+  "areaKeys": [
+   "AL HEBIAH FIRST"
+  ],
+  "title": "File:Dubai Motor City neighborhood.jpg",
+  "artist": "أمين علوان",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dubai_Motor_City_neighborhood.jpg",
+  "taken": "2018-09-24",
+  "lat": 25.041793,
+  "lon": 55.249343,
+  "verification": "Camera position is 0.2 km from the area shape"
+ }
+]
