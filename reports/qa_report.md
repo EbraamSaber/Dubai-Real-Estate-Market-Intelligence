@@ -8,15 +8,23 @@ Date: 24 December 2026. Tested by the AI assistant that built it, not by an inde
 |---|---|
 | Presentation | Built and tested in headless Edge |
 | Web dashboard | Built and tested in headless Edge |
-| Power BI | Generated; **not validated in Power BI Desktop** |
+| Power BI | Opened, refreshed, saved and reopened in Power BI Desktop 2.161 |
 | Interactive map (dashboard and slides) | Works with an internet connection for the background |
 
 ## Tested
 
 **Data and code**
-- 48 automated tests pass (`python -m pytest`), including agreement between pandas, SQL and the exported files, map classes and coordinates, and static Power BI checks.
+- 53 automated tests pass (`python -m pytest`), including agreement between pandas, SQL and the exported files, map classes and coordinates, and static Power BI checks.
 - Headline figures recomputed from the Power BI Parquet tables, following the DAX definitions in SQL, match the dashboard data for all homes, apartments and villas.
 - TypeScript compiles for both web applications.
+
+**Power BI Desktop**
+- Cold open of the saved project: all 11 tables loaded, 12 relationships ready, no warnings.
+- Rows, non-blank values and totals of every column equal the Parquet files (106 comparisons).
+- All 30 measures return a value. Area sales, price, price per sq ft, rent and yield equal the website.
+- Six filters give the same counts as SQL (run as DAX filters).
+- All seven pages captured with data: [screenshots](../visuals/powerbi/).
+- Found and fixed there: two measure names that collided with columns; a DAX variable named like a function; maps with no colour scale; a forecast chart that averaged rents with prices; cut-off slicers; a doubled "bn" on an axis.
 
 **Web dashboard**
 - 8 pages at 1366 px and 390 px: no console errors, failed loads or sideways overflow.
@@ -42,7 +50,7 @@ Date: 24 December 2026. Tested by the AI assistant that built it, not by an inde
 
 ## Not verified
 
-- **Power BI:** opening, refresh, DAX results, layout, theme, shape maps, slicers and cross-filtering. Desktop showed a blank report when started with the project and was then closed. See [power_bi/README.md](../power_bi/README.md) for the steps and expected numbers.
+- **Power BI:** clicking through slicers and cross-filtering, the Power BI service, mobile layout, printing and export.
 - Browsers other than Edge (Chromium); real phones or tablets.
 - Full screen, touch swipe and a projector at another aspect ratio.
 - Screen reader or keyboard-only audit.
@@ -54,5 +62,6 @@ Date: 24 December 2026. Tested by the AI assistant that built it, not by an inde
 - Villa orange is 2.88:1 against white, slightly under the 3:1 guideline for chart marks. It is the project's existing colour. Legends and hover values identify the series, and dashboard charts offer a table.
 - The map background comes from the free OpenFreeMap service, which gives no uptime guarantee. Without it the shapes draw on a plain background.
 - No suitable verified photograph was found for several ranked areas, including Jumeirah Village Triangle, Down Town Jabal Ali, International City Phase 3 and Jumeirah Village Circle. The area comparison shows the best-ranked areas that do have one, not the top four.
-- The Power BI project needs the Parquet files written by the pipeline; they are not in the repository.
+- The Power BI project needs the Parquet files written by the pipeline; they are not in the repository. On a new computer it shows "no data" warnings until it is refreshed and saved once.
+- Some Power BI tables show raw column names, and the rent-by-bedrooms table has a blank row for records without a bedroom count.
 - No `.pbix` file is supplied.

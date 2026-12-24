@@ -107,7 +107,11 @@ Details: [reports/model_evaluation.md](reports/model_evaluation.md).
 |---|---|
 | ![Investment page](visuals/dashboard/desktop_investment.png) | ![Forecast page](visuals/dashboard/desktop_forecast.png) |
 
-**Power BI:** no screenshots yet. The report files are generated but have not been validated in Power BI Desktop; see [power_bi/README.md](power_bi/README.md). What was tested across all products is in [reports/qa_report.md](reports/qa_report.md).
+| Power BI: market overview | Power BI: geography |
+|---|---|
+| ![Power BI overview](visuals/powerbi/1_market_overview.png) | ![Power BI geography](visuals/powerbi/5_geography.png) |
+
+The Power BI project was checked in Power BI Desktop. It needs one refresh and save on a new computer; see [power_bi/README.md](power_bi/README.md). What was tested across all products is in [reports/qa_report.md](reports/qa_report.md).
 
 ## Install and reproduce
 
@@ -155,7 +159,7 @@ A later download brings newer and revised records, so figures will differ from t
 ## Future improvements
 
 1. Replace republished files with official downloads.
-2. Validate the Power BI report and add screenshots.
+2. Give the Power BI tables readable column headings and click-test slicers and cross-filtering.
 3. Add service charges to estimate net yield.
 4. Add project supply and handover dates.
 5. Re-test forecasts as new months arrive.

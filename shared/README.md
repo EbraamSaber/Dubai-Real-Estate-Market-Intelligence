@@ -15,7 +15,7 @@ One source for the dashboard, the presentation and (for geography, colours and p
 
 ## Colours
 
-Navy `#0f2438`, cream `#f8f7f3`, gold `#c9a45c`, apartments blue `#257de0`, villas orange `#f47230`. The Power BI theme in `power_bi/theme/DubaiPremium.json` uses the same values.
+Navy `#0f2438`, cream `#f8f7f3`, gold `#c9a45c`, apartments blue `#257de0`, villas orange `#f47230`. The Power BI theme in `power_bi/theme/DubaiPremium.json` uses the same family on dark translucent panels, with a slightly lighter blue (`#338ced`) for contrast.
 
 ## Photographs
 

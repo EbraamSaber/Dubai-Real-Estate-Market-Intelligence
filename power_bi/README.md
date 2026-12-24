@@ -1,31 +1,41 @@
 # Power BI report
 
-**Status: not validated in Power BI Desktop.** The report has never been loaded or drawn there, and its DAX has not been run.
+**Status: opened, refreshed and checked in Power BI Desktop 2.161 on 24 December 2026.** All seven pages draw with data.
 
-| Checked | How |
+![Market Overview page](../visuals/powerbi/1_market_overview.png)
+
+Other pages: [Sales](../visuals/powerbi/2_sales.png), [Rental](../visuals/powerbi/3_rental.png), [Investment](../visuals/powerbi/4_investment.png), [Geography](../visuals/powerbi/5_geography.png), [Forecasts](../visuals/powerbi/6_forecasts.png), [Methodology](../visuals/powerbi/7_methodology.png).
+
+## Open it on a new computer
+
+The repository holds the report and the model, **not the data**. Until you refresh and save once, Power BI shows two warnings ("relationships ... need to be refreshed manually" and "tables have incomplete or no data") and the pages are empty. This is expected.
+
+1. Run the data pipeline, which writes `data/processed/powerbi/*.parquet`.
+2. Open `power_bi/Dubai_Real_Estate.pbip` in Power BI Desktop.
+3. If the project is not at its original path, open **Transform data > Edit parameters > DataFolder** and point it at your `data/processed/powerbi`.
+4. Select **Refresh** and wait for it to finish (about two minutes on the machine used here).
+5. **Save** (Ctrl+S). This writes the data to `.pbi/cache.abf`, so later openings have data and no warnings.
+
+`.pbi/` is excluded from Git because the cache holds row-level data. No `.pbix` is supplied; use **File > Save as** if you want one file.
+
+## What was checked in Desktop
+
+| Check | Result |
 |---|---|
-| Project files | 85 files pass Microsoft's published JSON schemas |
-| Internal consistency | `tests/test_powerbi.py`: every visual field exists in the model, relationships join real columns, visuals fit the page, map and picture files exist |
-| Data behind the report | Headline figures recomputed in SQL from the model's Parquet files match the dashboard (all homes, apartments, villas) |
-| **Not checked** | Opening the project, refresh, DAX results, page layout, theme, shape maps, slicers, cross-filtering |
+| Tables | 11 of 11 loaded. Rows, non-blank values and totals equal the Parquet files (106 comparisons) |
+| Relationships | 12 of 12 active, many-to-one, single direction, no errors |
+| Measures | All 30 return a value with no filter |
+| Area figures | Sales, price, price per sq ft, rent and yield equal the website for every area compared |
+| Filters | Home type, area, bedrooms, ready status, year and rent bedrooms give the same counts as SQL. These were run as DAX filters, not by clicking each slicer |
+| Reopen | After saving, closing and reopening: no warnings and no refresh needed |
 
-On 24 December 2026, Power BI Desktop 2.161 was started with the project but showed a blank report with no tables; it was then closed before the File > Open route could be completed. The cause is not known.
-
-## Open it
-
-1. In Power BI Desktop, go to **File > Options and settings > Options > Preview features**. If **Power BI Project (.pbip) save option** or **enhanced report format (PBIR)** are listed, enable them and restart.
-2. **File > Open report > Browse this device**, then choose `power_bi/Dubai_Real_Estate.pbip`.
-3. If the folder has moved, or on another computer, open **Transform data > Edit parameters > DataFolder** and point it at `data/processed/powerbi`. Those files are written by the pipeline and are not in the repository.
-4. Select **Refresh**. The data is not stored in the project files.
-5. To keep a single file, use **File > Save as > .pbix**.
-
-No `.pbix` is supplied, because one can only be produced by Power BI Desktop.
+Not checked: publishing to the Power BI service, the mobile layout, printing and export, and clicking through cross-filtering between visuals.
 
 ## Check the numbers
 
 With no slicers selected, December 2025 to November 2026:
 
-| Measure | Expected | Where |
+| Measure | Value | Where |
 |---|---:|---|
 | Sales (12M) | 142,101 | Market Overview |
 | Sales Value (12M) | AED 288.8 billion | Market Overview |
@@ -37,18 +47,18 @@ With no slicers selected, December 2025 to November 2026:
 | Map coverage | 89 boundary, 19 outline, 27 point, 58 unmapped | Methodology |
 | Top apartment score | Jumeirah Village Triangle, 75.3 | Investment |
 
-If all match and every page draws, record the date here and change the status. If something differs or shows an error, note the page and the message.
-
-## Pages
+## Pages and design
 
 Market Overview, Sales Analysis, Rental Analysis, Investment Opportunities, Geographic Analysis, Forecasts, Methodology & Data Quality. Measures are listed in [measures.md](measures.md).
 
-The Geographic Analysis page uses two **Shape map** visuals with the verified area shapes (`dubai_areas.json`, matched on the area name). Points are left out, because a point is not a boundary. If a map stays empty: select it, open **Format > Map settings**, choose **Custom map**, add `Dubai_Real_Estate.Report/StaticResources/RegisteredResources/dubai_areas.json`, and check that `dim_area[area]` is in **Location**.
+Each page uses a credited Dubai photograph as its full background, darkened enough for the text to stay readable, with translucent panels over it. The theme is [theme/DubaiPremium.json](theme/DubaiPremium.json).
 
-## Theme
+The Geographic Analysis page uses two **Shape map** visuals with the verified area shapes (`dubai_areas.json`, matched on the area name). Darker blue is higher; grey shapes have too little data. Points are left out, because a point is not a boundary.
 
-[theme/DubaiPremium.json](theme/DubaiPremium.json) holds the colours and fonts shared with the dashboard and slides. It is already attached to the report; for another report use **View > Themes > Browse for themes**.
+The Forecasts page opens on annual rent for Dubai apartments. Its chart averages whatever is selected, so choose one measure and one series.
 
 ## Regenerating
 
-`python power_bi/build_pbip.py` rewrites the report definition. **It overwrites edits made in Power BI Desktop**, so save a copy first. It is deliberately not part of the pipeline.
+`python power_bi/build_pbip.py` rewrites the report pages, theme and pictures. **It overwrites page edits made in Power BI Desktop**, so save a copy first. It is deliberately not part of the pipeline.
+
+The model is now stored the way Desktop saved it (`SemanticModel/definition/`, TMDL), and the script leaves it alone. To regenerate the model from the script, delete that folder first, then refresh and save in Desktop. `tests/test_powerbi.py` checks that the saved model and the script still have the same tables, columns, measures and relationships. It does not compare DAX text.
