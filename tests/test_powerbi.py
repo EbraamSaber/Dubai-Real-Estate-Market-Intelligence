@@ -1,0 +1,76 @@
+"""Static checks on the generated Power BI project.
+
+They show that the files agree with each other. They do not replace opening the report in
+Power BI Desktop: DAX is not executed and nothing is drawn.
+"""
+import json
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+REPORT = ROOT / "power_bi" / "Dubai_Real_Estate.Report"
+MODEL = ROOT / "power_bi" / "Dubai_Real_Estate.SemanticModel" / "model.bim"
+
+
+def read(path: Path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+@pytest.fixture(scope="module")
+def tables():
+    return {t["name"]: t for t in read(MODEL)["model"]["tables"]}
+
+
+def references(node):
+    """Every (kind, table, name) a visual asks the model for."""
+    if isinstance(node, dict):
+        for kind in ("Column", "Measure"):
+            entry = node.get(kind)
+            if isinstance(entry, dict) and "Property" in entry:
+                entity = entry["Expression"]["SourceRef"].get("Entity")
+                if entity:
+                    yield kind, entity, entry["Property"]
+        for value in node.values():
+            yield from references(value)
+    elif isinstance(node, list):
+        for value in node:
+            yield from references(value)
+
+
+def test_visuals_only_use_fields_in_the_model(tables):
+    missing = []
+    for path in REPORT.glob("definition/pages/*/visuals/*/visual.json"):
+        for kind, table, name in references(read(path)):
+            key = "columns" if kind == "Column" else "measures"
+            if name not in {item["name"] for item in tables.get(table, {}).get(key, [])}:
+                missing.append(f"{path.parent.name}: {table}[{name}]")
+    assert not missing
+
+
+def test_relationships_join_existing_columns(tables):
+    for link in read(MODEL)["model"]["relationships"]:
+        for side in ("from", "to"):
+            columns = {c["name"] for c in tables[link[f"{side}Table"]]["columns"]}
+            assert link[f"{side}Column"] in columns, link["name"]
+
+
+def test_visuals_fit_on_their_page():
+    for path in REPORT.glob("definition/pages/*/visuals/*/visual.json"):
+        box = read(path)["position"]
+        assert box["x"] >= 0 and box["y"] >= 0, path.parent.name
+        assert box["x"] + box["width"] <= 1280 and box["y"] + box["height"] <= 720, path.parent.name
+
+
+def test_registered_resources_exist():
+    package = read(REPORT / "definition" / "report.json")["resourcePackages"][0]
+    for item in package["items"]:
+        assert (REPORT / "StaticResources" / "RegisteredResources" / item["path"]).is_file(), item["path"]
+
+
+def test_map_holds_every_shape_and_no_points():
+    shared = read(ROOT / "shared" / "geography" / "areas.geojson")["features"]
+    shapes = {f["properties"]["label"] for f in shared if f["properties"]["kind"] != "point"}
+    drawn = read(REPORT / "StaticResources" / "RegisteredResources" / "dubai_areas.json")["features"]
+    assert {f["properties"]["name"] for f in drawn} == shapes
+    assert all(f["geometry"]["type"] in ("Polygon", "MultiPolygon") for f in drawn)

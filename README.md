@@ -107,7 +107,7 @@ Details: [reports/model_evaluation.md](reports/model_evaluation.md).
 |---|---|
 | ![Investment page](visuals/dashboard/desktop_investment.png) | ![Forecast page](visuals/dashboard/desktop_forecast.png) |
 
-**Power BI:** no screenshots yet. The report files are generated but have not been opened in Power BI Desktop; see [power_bi/README.md](power_bi/README.md).
+**Power BI:** no screenshots yet. The report files are generated but have not been validated in Power BI Desktop; see [power_bi/README.md](power_bi/README.md). What was tested across all products is in [reports/qa_report.md](reports/qa_report.md).
 
 ## Install and reproduce
 

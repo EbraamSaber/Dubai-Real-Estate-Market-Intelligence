@@ -304,7 +304,7 @@ const Products: FC = () => (
           <figcaption>{text}</figcaption>
         </figure>))}
     </div>
-    <p className="note">The Power BI project uses the same colours and definitions. It is not yet visually validated in Power BI Desktop unless the QA report says so.</p>
+    <p className="note">The Power BI project uses the same colours, map shapes and definitions. It has not yet been validated in Power BI Desktop.</p>
   </Slide>
 );
 
